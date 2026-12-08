@@ -4,7 +4,7 @@
   "subtitle": "A case study connecting data, architecture, and post-training",
   "track": "LLM",
   "date": "2024-07",
-  "summary": "The Llama 3 report ties together corpus construction, a dense decoder architecture, distributed training, and post-training. It describes 8B, 70B, and 405B variants, with 405B as the largest model.",
+  "summary": "Trace a dense model family from corpus construction through context extension and assistant post-training.",
   "sections": [
     {
       "heading": "From raw text to the pretraining mixture",

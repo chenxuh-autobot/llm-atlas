@@ -4,7 +4,7 @@
   "subtitle": "Learning to respond from prompt–completion demonstrations",
   "track": "LLM",
   "date": "2022-03",
-  "summary": "Instruction SFT trains a pretrained model on examples of how a response should look. The model still predicts tokens with next-token cross-entropy, but the target sequence now comes from a demonstration paired with an instruction.",
+  "summary": "Fine-tune on prompt–response demonstrations using next-token loss on the target response.",
   "sections": [
     {
       "heading": "Prompt context and loss masking",

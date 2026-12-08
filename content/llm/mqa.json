@@ -4,7 +4,7 @@
   "subtitle": "Sharing key and value projections across query heads",
   "track": "LLM",
   "date": "2019-11",
-  "summary": "Multi-query attention gives each query head its own query projection while sharing one key and one value head across the queries.",
+  "summary": "Let all query heads share one key head and one value head.",
   "sections": [
     {
       "heading": "Why decoding is expensive",

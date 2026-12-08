@@ -4,7 +4,7 @@
   "subtitle": "Teaching transfer with natural-language task instructions",
   "track": "LLM",
   "date": "2021-09",
-  "summary": "FLAN fine-tunes a pretrained language model on many tasks written as natural-language instructions and evaluates zero-shot transfer to held-out task clusters.",
+  "summary": "Fine-tune on tasks written as instructions and evaluate transfer to held-out task families.",
   "sections": [
     {
       "heading": "What the model sees",

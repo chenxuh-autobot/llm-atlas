@@ -1,0 +1,30 @@
+{
+  "id": "process-supervision",
+  "title": "Process Supervision",
+  "subtitle": "Scoring intermediate reasoning steps",
+  "track": "LLM",
+  "date": "2023-05",
+  "summary": "Process supervision labels intermediate reasoning steps. A process reward model learns to estimate whether each step is valid.",
+  "sections": [
+    {
+      "heading": "A concrete difference in labels",
+      "body": "Suppose a derivation makes an algebra mistake early and later reaches the right numerical answer by coincidence. An outcome checker may accept the answer. A step-level annotator can identify the first invalid transformation and supply a training signal at that point."
+    },
+    {
+      "heading": "Using a learned verifier",
+      "body": "A process reward model scores a candidate’s steps. The system can aggregate those scores to compare candidate solutions. The usefulness of the score depends on the labeling protocol, step boundaries, and how well the verifier generalizes to new problems."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Let's Verify Step by Step",
+      "url": "https://arxiv.org/abs/2305.20050",
+      "pdf": "https://arxiv.org/pdf/2305.20050",
+      "locator": "The process-versus-outcome supervision setup, PRM800K, and best-of-N evaluation."
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "rlhf-summarization"
+  ]
+}

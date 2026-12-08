@@ -4,7 +4,7 @@
   "subtitle": "Estimating advantages from a group of sampled solutions",
   "track": "LLM",
   "date": "2024-02",
-  "summary": "DeepSeekMath introduces GRPO in its reinforcement-learning setup for mathematical reasoning. It compares rewards within a group of responses to the same question.",
+  "summary": "GRPO estimates an advantage by comparing responses sampled for the same prompt.",
   "sections": [
     {
       "heading": "Relative rewards",

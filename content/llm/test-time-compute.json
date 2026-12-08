@@ -4,7 +4,7 @@
   "subtitle": "Allocating a reasoning budget to search and revision",
   "track": "LLM",
   "date": "2024-08",
-  "summary": "Snell et al. study whether a model can improve math problem solving by using additional inference compute for candidate generation, verification, or revision.",
+  "summary": "Spend more inference compute on generating, verifying, or revising candidate answers.",
   "sections": [
     {
       "heading": "Two ways to spend the budget",
@@ -26,6 +26,7 @@
   "prereqs": [
     "cot",
     "chinchilla",
-    "pass-at-k"
+    "pass-at-k",
+    "process-supervision"
   ]
 }

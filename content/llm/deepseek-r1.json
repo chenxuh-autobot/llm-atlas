@@ -4,7 +4,7 @@
   "subtitle": "Training reasoning policies with verifiable outcomes",
   "track": "LLM",
   "date": "2025-01",
-  "summary": "When a math problem has an automatically verifiable answer, a model can try several solutions to the same problem and receive feedback. The DeepSeek-R1 family uses this setup to study how reinforcement learning changes problem-solving behavior.",
+  "summary": "Improve reasoning with reinforcement learning on verifiable outcomes, then transfer examples to smaller models.",
   "sections": [
     {
       "heading": "How multiple answers provide a training signal",
@@ -41,7 +41,8 @@
   ],
   "prereqs": [
     "mla",
-    "rlvr"
+    "rlvr",
+    "deepseek-v3"
   ],
   "model": {
     "name": "DeepSeek-R1",

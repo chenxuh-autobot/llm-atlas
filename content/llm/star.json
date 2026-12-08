@@ -1,0 +1,30 @@
+{
+  "id": "star",
+  "title": "STaR and Reasoning Bootstrap",
+  "subtitle": "Fine-tuning on generated rationales with correct answers",
+  "track": "LLM",
+  "date": "2022-03",
+  "summary": "STaR generates rationales, selects examples by answer correctness, and fine-tunes on the selected traces.",
+  "sections": [
+    {
+      "heading": "Generate, filter, and repeat",
+      "body": "Prompt the model to explain its answers. Retain rationales that lead to the known answer. For failed cases, STaR also tries generating a rationale with the correct answer supplied as a hint. Fine-tune on the resulting examples and repeat with the improved model."
+    },
+    {
+      "heading": "Where the signal enters",
+      "body": "The verifier determines which generated examples become supervised targets. The model then learns through token prediction on those examples. Outcome-based selection can admit traces with flawed intermediate steps when their final answers happen to be correct."
+    }
+  ],
+  "sources": [
+    {
+      "title": "STaR: Bootstrapping Reasoning With Reasoning",
+      "url": "https://arxiv.org/abs/2203.14465",
+      "pdf": "https://arxiv.org/pdf/2203.14465",
+      "locator": "Figure 1 and the method for rationale generation, rationalization, and fine-tuning."
+    }
+  ],
+  "prereqs": [
+    "sft",
+    "cot"
+  ]
+}

@@ -14,24 +14,27 @@ const llmTopics = {
   basics: {label:'Basic Concepts', entries:[
     'kneser-ney', 'nplm', 'word2vec', 'bpe', 'sentencepiece', 'lm-head', 'attention',
     'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'speculative-decoding',
-    'flashattention', 'pagedattention', 'cot', 'test-time-compute', 'mmlu', 'helm', 'gpqa', 'pass-at-k'
+    'flashattention', 'pagedattention', 'cot', 'test-time-compute', 'mmlu', 'helm', 'gpqa', 'pass-at-k',
+    'continuous-batching', 'gptq'
   ]},
   architecture: {label:'Model Architecture', entries:[
     'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
     'rmsnorm', 'mqa', 'swiglu', 'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral',
-    'transformer-normalization'
+    'transformer-normalization', 'mamba', 'deepseek-v3'
   ]},
   pretraining: {label:'Pretraining', entries:[
     'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm', 'llama', 'olmo',
-    'dclm', 'gpt4', 'llama3', 'megatron-lm', 'zero', 'gshard'
+    'dclm', 'gpt4', 'llama3', 'megatron-lm', 'zero', 'gshard', 'adamw', 'mixed-precision',
+    'pipeline-parallelism', 'deduplication', 'learning-rate-schedules', 'muon'
   ]},
   'mid-training': {label:'Mid-Training', entries:[
     'adaptive-pretraining', 'mid-training', 'olmo2-mid-training',
-    'glm-4-5-mid-training', 'glm-5-mid-training'
+    'glm-4-5-mid-training', 'glm-5-mid-training', 'yarn'
   ]},
   'post-training': {label:'Post-Training', entries:[
     'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath',
-    'sft', 'on-policy-distillation', 'galore', 'deepseek-r1', 'qwen3', 'rlvr'
+    'sft', 'on-policy-distillation', 'galore', 'deepseek-r1', 'qwen3', 'rlvr', 'ppo', 'star',
+    'process-supervision'
   ]}
 };
 const llmTopicUrl = id => trackUrl('LLM') + '/' + id;

@@ -1,0 +1,31 @@
+{
+  "id": "mamba",
+  "title": "Mamba and Selective State Spaces",
+  "subtitle": "Carrying context in an input-dependent recurrent state",
+  "track": "LLM",
+  "date": "2023-12",
+  "summary": "Mamba uses input-dependent state updates to retain or forget information as a sequence progresses.",
+  "sections": [
+    {
+      "heading": "What selection changes",
+      "body": "A state-space layer repeatedly updates a hidden state and reads it out. Mamba makes parts of this update depend on the current input. This lets a token influence what is kept in the state and what is exposed in the output."
+    },
+    {
+      "heading": "Training and generation",
+      "body": "The paper uses a parallel scan to train over full sequences. At generation time it advances the recurrent state without keeping a full per-token attention KV cache. This changes the memory and compute trade-off. Tasks that require exact access to distant details still need direct evaluation.",
+      "formula": "hₜ = Aₜ hₜ₋₁ + Bₜ xₜ\nyₜ = Cₜ hₜ"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "url": "https://arxiv.org/abs/2312.00752",
+      "pdf": "https://arxiv.org/pdf/2312.00752",
+      "locator": "Sections 3.2–3.4 for selection, the hardware-aware scan, and the block."
+    }
+  ],
+  "prereqs": [
+    "lstm",
+    "transformer"
+  ]
+}

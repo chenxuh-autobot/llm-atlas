@@ -4,7 +4,7 @@
   "subtitle": "Training dense models with inference cost in mind",
   "track": "LLM",
   "date": "2023-02",
-  "summary": "A smaller model trained on more tokens can cost less to run over the lifetime of a heavily used service. LLaMA explores this trade-off with a family of decoders trained on publicly available data sources.",
+  "summary": "Train smaller dense decoders on more tokens to balance pretraining and downstream inference costs.",
   "sections": [
     {
       "heading": "What changes in the architecture?",

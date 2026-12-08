@@ -4,7 +4,7 @@
   "subtitle": "Studying few-shot behavior in a 540-billion-parameter dense decoder",
   "track": "LLM",
   "date": "2022-04",
-  "summary": "PaLM trains dense Transformer language models up to 540 billion parameters and uses the Pathways system to train across multiple TPU pods.",
+  "summary": "Scale a dense decoder to 540 billion parameters across TPU pods and measure few-shot performance.",
   "sections": [
     {
       "heading": "Architectural choices at scale",

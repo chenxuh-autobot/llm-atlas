@@ -1,0 +1,29 @@
+{
+  "id": "pipeline-parallelism",
+  "title": "Pipeline Parallelism",
+  "subtitle": "Training across layer groups and microbatches",
+  "track": "LLM",
+  "date": "2018-11",
+  "summary": "Pipeline parallelism places layer groups on different devices and overlaps their work on different microbatches.",
+  "sections": [
+    {
+      "heading": "A two-stage example",
+      "body": "Stage one processes microbatch A and passes its activations to stage two. While stage two works on A, stage one advances microbatch B. Gradients later travel in the opposite direction. GPipe accumulates microbatch gradients before the batch update."
+    },
+    {
+      "heading": "Where idle time comes from",
+      "body": "At the start and end of a batch, some stages are idle as the pipeline fills and drains. More microbatches can reduce the fraction of time lost to these bubbles. Stage balancing and activation memory also affect the choice of schedule."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+      "url": "https://arxiv.org/abs/1811.06965",
+      "pdf": "https://arxiv.org/pdf/1811.06965",
+      "locator": "Section 2 and Figure 2 for layer partitioning, microbatches, and the pipeline schedule."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

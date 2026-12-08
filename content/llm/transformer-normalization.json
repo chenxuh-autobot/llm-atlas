@@ -4,7 +4,7 @@
   "subtitle": "Understanding the data path through a pre-norm or post-norm block",
   "track": "LLM",
   "date": "2020-02",
-  "summary": "A Transformer block applies attention and a feed-forward network in separate residual sublayers. The residual stream preserves the token width and gives each sublayer a shared state to read and update. The placement of normalization changes how information and gradients flow through that stream.",
+  "summary": "Compare where normalization sits relative to the residual connection in a Transformer block.",
   "sections": [
     {
       "heading": "LayerNorm within one token",

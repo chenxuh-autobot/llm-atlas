@@ -4,7 +4,7 @@
   "subtitle": "Controlling which keys can influence a query",
   "track": "LLM",
   "date": "2017-06",
-  "summary": "Attention masks modify the scores before softmax. A causal mask encodes the direction of generation, while a padding mask excludes artificial positions added for batching.",
+  "summary": "Causal masks hide future tokens. Padding masks hide artificial positions in a batch.",
   "sections": [
     {
       "heading": "Causal visibility",

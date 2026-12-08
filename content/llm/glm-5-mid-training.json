@@ -4,7 +4,7 @@
   "subtitle": "Scaling the long-context curriculum by sequence length and token budget",
   "track": "LLM",
   "date": "2026-02",
-  "summary": "GLM-5 extends the GLM-4.5 recipe with a staged context curriculum. The technical report lists both the maximum sequence length and the amount of training data at each step.",
+  "summary": "Use three successive context limits and token budgets to train for long-context tasks.",
   "sections": [
     {
       "heading": "Read context length and token budget separately",

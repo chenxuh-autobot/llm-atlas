@@ -4,7 +4,7 @@
   "subtitle": "Routing different inputs to different feed-forward networks",
   "track": "LLM",
   "date": "2017-01",
-  "summary": "Must every token do ten times as much work when a layer has ten times the capacity? Shazeer et al. add an expert layer to a recurrent language model and use a learned gate to select a few experts for each input.",
+  "summary": "Use a learned gate to run only a few feed-forward experts for each token.",
   "sections": [
     {
       "heading": "Following one token through the layer",

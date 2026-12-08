@@ -1,0 +1,34 @@
+{
+  "id": "ppo",
+  "title": "Proximal Policy Optimization",
+  "subtitle": "Updating a policy from scored rollouts",
+  "track": "LLM",
+  "date": "2017-07",
+  "summary": "PPO uses sampled responses and estimated advantages to update a policy while limiting large probability changes.",
+  "sections": [
+    {
+      "heading": "The probability ratio",
+      "body": "Compare the new policy’s probability for a sampled action with the rollout policy’s probability for that action under the same state. The clipped objective limits the incentive to push a beneficial ratio farther beyond the clipping range. It does not impose a hard guarantee on total policy change.",
+      "formula": "r = P_new(action"
+    },
+    {
+      "heading": "From general RL to an LLM",
+      "body": "Each generated token is an action conditioned on the prompt and preceding tokens. In InstructGPT, a learned reward model evaluates a response, while the training setup estimates advantages and penalizes divergence from a supervised reference. The rollout policy used in the ratio and the fixed reference used for regularization serve different purposes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Proximal Policy Optimization Algorithms",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "pdf": "https://arxiv.org/pdf/1707.06347",
+      "locator": "Section 3 for the clipped surrogate and Section 5 for the algorithm."
+    },
+    {
+      "title": "Training language models to follow instructions with human feedback",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "pdf": "https://arxiv.org/pdf/2203.02155",
+      "locator": "Section 3.5 for the LLM post-training application."
+    }
+  ],
+  "prereqs": []
+}

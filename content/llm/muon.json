@@ -1,0 +1,30 @@
+{
+  "id": "muon",
+  "title": "Muon",
+  "subtitle": "Orthogonalized updates for matrix parameters",
+  "track": "LLM",
+  "date": "2025-02",
+  "summary": "Muon approximately orthogonalizes momentum-based updates for weight matrices before applying them.",
+  "sections": [
+    {
+      "heading": "A matrix-aware update",
+      "body": "An optimizer such as AdamW rescales its update element by element. Muon transforms a whole matrix update using a Newton–Schulz iteration, which approximately balances its singular directions before the weight change is applied."
+    },
+    {
+      "heading": "A practical optimizer mix",
+      "body": "The scaling study adds decoupled weight decay and adjusts update magnitudes across matrix shapes. It pairs Muon with AdamW for parameters such as embeddings, output heads, and normalization weights. Optimizer comparisons need a matched token budget, model setup, and tuning protocol."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muon is Scalable for LLM Training",
+      "url": "https://arxiv.org/abs/2502.16982",
+      "pdf": "https://arxiv.org/pdf/2502.16982",
+      "locator": "Section 2 and equations (1)–(4) for matrix updates, weight decay, and scaling."
+    }
+  ],
+  "prereqs": [
+    "adamw",
+    "ffn"
+  ]
+}

@@ -4,7 +4,7 @@
   "subtitle": "Updating a policy from automatically checked outcomes",
   "track": "LLM",
   "date": "2024-11",
-  "summary": "RLVR uses an external checker to score model outputs against a verifiable outcome. For example, a math answer can be checked against a known result, or a candidate program can be tested on input–output pairs.",
+  "summary": "Update a policy using rewards from automatic checks of sampled outputs.",
   "sections": [
     {
       "heading": "Sampling, scoring, and updating",

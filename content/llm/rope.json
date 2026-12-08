@@ -4,7 +4,7 @@
   "subtitle": "Encoding relative position through rotations of queries and keys",
   "track": "LLM",
   "date": "2021-04",
-  "summary": "RoPE rotates pairs of query and key features by angles determined by token position. The resulting attention score exposes relative offsets through those rotations.",
+  "summary": "Rotate query and key features so their dot products encode relative positions.",
   "sections": [
     {
       "heading": "From absolute angles to relative offsets",

@@ -4,7 +4,7 @@
   "subtitle": "Splitting Transformer layers across accelerators",
   "track": "LLM",
   "date": "2019-09",
-  "summary": "Megatron-LM demonstrates tensor model parallelism for training multi-billion-parameter Transformers by distributing attention heads and feed-forward matrix operations across devices.",
+  "summary": "Split attention heads and feed-forward matrix operations within a layer across devices.",
   "sections": [
     {
       "heading": "Splitting the feed-forward block",
@@ -25,6 +25,7 @@
   ],
   "prereqs": [
     "gpt2",
-    "ffn"
+    "ffn",
+    "pipeline-parallelism"
   ]
 }

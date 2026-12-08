@@ -4,7 +4,7 @@
   "subtitle": "Specifying a task with examples in context",
   "track": "LLM",
   "date": "2020-05",
-  "summary": "Put a few input–output pairs in a prompt and append a new input. GPT-3 can complete the pattern. This is in-context learning, where task demonstrations occupy positions in the input sequence.",
+  "summary": "Use task demonstrations in a prompt to perform few-shot inference with fixed model weights.",
   "sections": [
     {
       "heading": "A few-shot translation prompt",

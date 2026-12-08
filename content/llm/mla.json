@@ -4,7 +4,7 @@
   "subtitle": "Caching a compressed key-value representation for each token",
   "track": "LLM",
   "date": "2024-05",
-  "summary": "DeepSeek-V2 introduces MLA, which uses a shared low-dimensional latent representation to reduce the attention cache while preserving head-specific attention operations.",
+  "summary": "Cache a compressed latent representation and use it to recover head-specific attention content.",
   "sections": [
     {
       "heading": "The cached information",

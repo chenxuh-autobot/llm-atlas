@@ -4,7 +4,7 @@
   "subtitle": "Turning text into shifted next-token targets",
   "track": "LLM",
   "date": "2018-06",
-  "summary": "An autoregressive language model assigns a probability to a sequence by multiplying the probability of each token conditioned on its preceding tokens. A decoder-only Transformer implements this factorization with causal attention and one shared vocabulary head.",
+  "summary": "Model a sequence as next-token probabilities conditioned on the tokens that came before.",
   "sections": [
     {
       "heading": "Shifted targets",

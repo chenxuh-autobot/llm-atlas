@@ -4,7 +4,7 @@
   "subtitle": "Switching the data curriculum while annealing the learning rate",
   "track": "LLM",
   "date": "2025-01",
-  "summary": "OLMo 2 separates a long broad pretraining run from shorter continuations on a more selective mixture. Its report documents both the data used during mid-training and experiments that compare different mixtures.",
+  "summary": "Anneal the learning rate while continuing base training on the more selective Dolmino mixture.",
   "sections": [
     {
       "heading": "A new mixture for the tail of base training",

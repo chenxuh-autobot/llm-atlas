@@ -1,0 +1,29 @@
+{
+  "id": "gptq",
+  "title": "GPTQ and Weight Quantization",
+  "subtitle": "Compressing trained weights for inference",
+  "track": "LLM",
+  "date": "2022-10",
+  "summary": "GPTQ compresses model weights by using calibration inputs to limit the change in each layer’s output.",
+  "sections": [
+    {
+      "heading": "Why calibrate instead of rounding independently",
+      "body": "A layer’s output depends on how weights interact with real inputs. GPTQ uses approximate second-order information from those input activations. As weights are quantized, it compensates for their error using weights that have not yet been quantized."
+    },
+    {
+      "heading": "What a 4-bit claim measures",
+      "body": "One billion 4-bit weights occupy about 0.5 GB before scales, metadata, and other runtime state. Weight quantization alone does not set the precision of activations or KV cache. Compare both output quality and latency with the serving kernels you intend to use."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "url": "https://arxiv.org/abs/2210.17323",
+      "pdf": "https://arxiv.org/pdf/2210.17323",
+      "locator": "Sections 2–3 for the layer reconstruction objective and GPTQ algorithm."
+    }
+  ],
+  "prereqs": [
+    "ffn"
+  ]
+}

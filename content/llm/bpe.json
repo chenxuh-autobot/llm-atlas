@@ -4,7 +4,7 @@
   "subtitle": "Building a subword vocabulary through frequent pair merges",
   "track": "LLM",
   "date": "2015-08",
-  "summary": "Sennrich et al. adapt byte pair encoding to segment words into reusable subword units for neural machine translation.",
+  "summary": "Build a subword vocabulary by repeatedly merging frequent adjacent symbols.",
   "sections": [
     {
       "heading": "How a vocabulary grows",

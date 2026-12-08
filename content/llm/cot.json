@@ -4,7 +4,7 @@
   "subtitle": "Demonstrating how to solve a problem in intermediate steps",
   "track": "LLM",
   "date": "2022-01",
-  "summary": "Wei et al. add worked reasoning steps to few-shot examples and prompt the model to continue with a solution to a new problem. They compare prompts with and without these steps on arithmetic, commonsense, and symbolic reasoning tasks.",
+  "summary": "Use worked demonstrations to prompt intermediate reasoning steps before the final answer.",
   "sections": [
     {
       "heading": "From answer examples to worked examples",

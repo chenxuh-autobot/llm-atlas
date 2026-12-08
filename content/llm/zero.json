@@ -4,7 +4,7 @@
   "subtitle": "Sharding redundant training state across data-parallel workers",
   "track": "LLM",
   "date": "2019-10",
-  "summary": "Data-parallel replicas ordinarily keep the same parameters, gradients, and optimizer states. ZeRO shards this model state across workers to reduce memory per device.",
+  "summary": "Shard optimizer states, gradients, and weights across data-parallel workers to reduce per-device memory.",
   "sections": [
     {
       "heading": "Three stages of partitioning",

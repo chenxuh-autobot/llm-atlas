@@ -4,7 +4,7 @@
   "subtitle": "A targeted base-model stage between broad pretraining and post-training",
   "track": "LLM",
   "date": "2025-01",
-  "summary": "Mid-training starts from an existing base-model checkpoint and applies a targeted curriculum before the main assistant post-training pipeline. Teams use the stage to change what the base model can learn from or sustain, such as denser technical text, longer contexts, or traces that span several steps.",
+  "summary": "Continue training a base checkpoint on a targeted curriculum before assistant post-training.",
   "sections": [
     {
       "heading": "What changes at this stage",

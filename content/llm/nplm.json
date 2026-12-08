@@ -4,7 +4,7 @@
   "subtitle": "Learning word embeddings and next-word probabilities together",
   "track": "LLM",
   "date": "2000-11",
-  "summary": "Bengio et al. jointly learn word vectors and a neural function that predicts the next word from a fixed window of preceding words.",
+  "summary": "Learn word vectors jointly with a neural next-word predictor.",
   "sections": [
     {
       "heading": "Sharing strength across contexts",

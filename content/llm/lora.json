@@ -4,7 +4,7 @@
   "subtitle": "Fine-tuning with a low-rank update to frozen weights",
   "track": "LLM",
   "date": "2021-06",
-  "summary": "LoRA freezes pretrained matrices and learns an additive update factored into two small matrices. This reduces the number of trainable parameters.",
+  "summary": "Freeze the base weights and learn a low-rank matrix update for each adapted projection.",
   "sections": [
     {
       "heading": "Representing the update",

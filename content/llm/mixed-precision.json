@@ -1,0 +1,35 @@
+{
+  "id": "mixed-precision",
+  "title": "Mixed-Precision Training",
+  "subtitle": "Separating compute, accumulation, and storage precision",
+  "track": "LLM",
+  "date": "2017-10",
+  "summary": "Mixed precision uses faster low-precision operations while keeping numerically sensitive parts of training in higher precision.",
+  "sections": [
+    {
+      "heading": "Why two precisions help",
+      "body": "A matrix multiplication can use FP16 inputs and accumulate products at higher precision. The original recipe keeps a full-precision copy of the weights so small updates can accumulate over many steps even when the compute copy cannot represent each change."
+    },
+    {
+      "heading": "Loss scaling and related formats",
+      "body": "FP16 gradients can underflow. Scale the loss before backpropagation and unscale gradients before the update. BF16 uses a wider exponent range than FP16, and FP8 training commonly uses explicit scaling and higher-precision accumulation. The precision choices for weights, gradient accumulation, and optimizer state can differ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mixed Precision Training",
+      "url": "https://arxiv.org/abs/1710.03740",
+      "pdf": "https://arxiv.org/pdf/1710.03740",
+      "locator": "Sections 2.1–2.3 for master weights, loss scaling, and arithmetic precision."
+    },
+    {
+      "title": "DeepSeek-V3 Technical Report",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "pdf": "https://arxiv.org/pdf/2412.19437",
+      "locator": "Section 3.3 for a later example of mixed FP8 training."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

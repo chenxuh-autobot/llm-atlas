@@ -4,7 +4,7 @@
   "subtitle": "Combining local and task-specific global attention",
   "track": "LLM",
   "date": "2020-04",
-  "summary": "Longformer lets most tokens attend within a sliding window. Selected global tokens can read and be read from throughout the document.",
+  "summary": "Extend document attention with sliding windows and selected global positions.",
   "sections": [
     {
       "heading": "A sparse attention pattern",

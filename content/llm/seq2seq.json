@@ -4,7 +4,7 @@
   "subtitle": "Encoding one sequence and generating another",
   "track": "LLM",
   "date": "2014-09",
-  "summary": "Sutskever et al. use an LSTM encoder and an LSTM decoder to translate between variable-length sequences.",
+  "summary": "Encode a source sequence with an LSTM and generate its target one token at a time.",
   "sections": [
     {
       "heading": "A fixed-size interface",

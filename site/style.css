@@ -32,7 +32,7 @@ main {min-height:calc(100vh - 175px)}
 h1,h2,h3,p {margin:0}
 h1 {font:600 clamp(38px,4.1vw,65px)/1.18 var(--serif);letter-spacing:-.045em}
 .hero p,.lede {color:var(--muted);margin-top:13px}
-.stats {display:flex;gap:26px;align-items:end;white-space:nowrap}
+.stats {display:flex;flex-wrap:wrap;gap:26px;align-items:end;white-space:nowrap}
 .stats div {padding-left:19px;border-left:1px solid var(--line)}
 .stats strong {display:block;font:normal 33px/1.1 var(--serif);font-variant-numeric:tabular-nums}
 .stats span {font-size:13px;color:var(--muted)}
@@ -163,7 +163,7 @@ td a {color:var(--green);text-decoration:underline}
  .repository{order:1}.mast nav{order:2;width:100%;gap:24px;height:40px}
  .hero{padding:27px 0 20px;align-items:start;flex-direction:column;gap:15px}
  .hero p{font-size:15px;margin-top:8px}
- .stats{gap:18px}.stats div{display:flex;gap:6px;align-items:baseline;padding-left:10px}
+ .stats{gap:clamp(8px,3vw,18px)}.stats div{display:flex;gap:5px;align-items:baseline;padding-left:8px}
  .stats strong{font-size:21px}.stats span{font-size:12px}
  .workspace{display:block}
  .maphead,.indexhead{min-height:0;padding:13px 15px}

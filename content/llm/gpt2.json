@@ -4,7 +4,7 @@
   "subtitle": "Evaluating zero-shot transfer through autoregressive generation",
   "track": "LLM",
   "date": "2019-02",
-  "summary": "GPT-2 scales decoder-only language modeling on WebText and investigates whether tasks can be elicited by formatting them as continuations of a prompt.",
+  "summary": "Probe zero-shot transfer by presenting tasks as continuations of a text prompt.",
   "sections": [
     {
       "heading": "The same objective across tasks",

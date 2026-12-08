@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-v3",
+  "title": "DeepSeek-V3 and Multi-Token Prediction",
+  "subtitle": "Adding a second prediction target and balancing expert load",
+  "track": "LLM",
+  "date": "2024-12",
+  "summary": "DeepSeek-V3 combines sparse experts and MLA with a training objective that predicts an additional future token.",
+  "sections": [
+    {
+      "heading": "An extra target in the causal chain",
+      "body": "The main head predicts xₜ₊₁ from the prefix through xₜ. In V3, the auxiliary module also receives the ground-truth xₜ₊₁ embedding when learning to predict xₜ₊₂. This adds supervision while preserving the causal dependence between the predictions."
+    },
+    {
+      "heading": "Expert balancing and deployment",
+      "body": "V3 adjusts per-expert routing biases based on recent load, using the biases for expert selection. The report also includes a small sequence-level balancing loss. The auxiliary prediction module can be discarded for ordinary decoding or used to propose a token during speculative decoding."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek-V3 Technical Report",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "pdf": "https://arxiv.org/pdf/2412.19437",
+      "locator": "Sections 2.1.2 and 2.2, Figure 3, and Sections 4.5.1–4.5.2 for ablations."
+    }
+  ],
+  "prereqs": [
+    "mla",
+    "mixtral",
+    "mixed-precision"
+  ]
+}

@@ -4,7 +4,7 @@
   "subtitle": "Training low-rank adapters with a frozen 4-bit base model",
   "track": "LLM",
   "date": "2023-05",
-  "summary": "QLoRA combines low-rank adaptation with a quantized base model to reduce the memory required to fine-tune large language models.",
+  "summary": "Train low-rank adapters on a frozen 4-bit base model to reduce fine-tuning memory.",
   "sections": [
     {
       "heading": "Four-bit storage and higher-precision computation",

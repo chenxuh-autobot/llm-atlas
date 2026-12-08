@@ -4,7 +4,7 @@
   "subtitle": "Allocating a fixed compute budget across parameters and data",
   "track": "LLM",
   "date": "2022-03",
-  "summary": "The same training budget can support a larger model trained on fewer tokens or a smaller one trained on more tokens. Hoffmann et al. vary model size and training length to estimate how to allocate that budget.",
+  "summary": "Find the model size and training-token budget that minimize loss at fixed compute.",
   "sections": [
     {
       "heading": "Finding the minimum at a fixed budget",

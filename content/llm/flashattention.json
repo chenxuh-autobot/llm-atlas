@@ -4,7 +4,7 @@
   "subtitle": "Reducing memory traffic while computing exact attention",
   "track": "LLM",
   "date": "2022-05",
-  "summary": "FlashAttention tiles the attention computation around fast on-chip memory. It avoids materializing the full attention matrix in high-bandwidth GPU memory.",
+  "summary": "Compute exact attention in tiles to reduce transfers to and from GPU memory.",
   "sections": [
     {
       "heading": "Online softmax",

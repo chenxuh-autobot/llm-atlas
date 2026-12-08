@@ -4,7 +4,7 @@
   "subtitle": "Connecting sequence positions with self-attention",
   "track": "LLM",
   "date": "2017-06",
-  "summary": "In translation, a target word can depend on distant parts of the source sentence. The Transformer uses attention to exchange information across positions and lets a training layer process those positions in parallel.",
+  "summary": "Use attention to exchange information across positions and train each layer in parallel over the sequence.",
   "sections": [
     {
       "heading": "How attention reads context",

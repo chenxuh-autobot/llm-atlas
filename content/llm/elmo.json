@@ -4,7 +4,7 @@
   "subtitle": "Building token representations from both directions of a sentence",
   "track": "LLM",
   "date": "2018-02",
-  "summary": "ELMo derives contextual word representations from a pretrained bidirectional language model and lets downstream tasks mix its layers.",
+  "summary": "Combine layers of a bidirectional language model to represent a word in its current sentence.",
   "sections": [
     {
       "heading": "Context changes the representation",

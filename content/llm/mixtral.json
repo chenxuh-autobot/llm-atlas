@@ -4,7 +4,7 @@
   "subtitle": "Selecting two of eight experts in each layer",
   "track": "LLM",
   "date": "2024-01",
-  "summary": "Mixtral puts eight feed-forward experts in each decoder layer. A router selects two experts at each token position, then combines their outputs using routing weights.",
+  "summary": "Route each token through two of eight feed-forward experts in each decoder layer.",
   "sections": [
     {
       "heading": "How the 8×7B name relates to the parameter count",

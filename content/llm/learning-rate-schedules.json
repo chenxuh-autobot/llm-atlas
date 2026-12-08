@@ -1,0 +1,29 @@
+{
+  "id": "learning-rate-schedules",
+  "title": "Learning-Rate Schedules",
+  "subtitle": "Warmup, cosine decay, and WSD",
+  "track": "LLM",
+  "date": "2024-04",
+  "summary": "A learning-rate schedule sets the update scale over training. Warmup–stable–decay separates steady training from a final cooldown.",
+  "sections": [
+    {
+      "heading": "Reading the three phases",
+      "body": "Warmup raises the learning rate progressively. The stable phase holds it near the target rate for most of the run. The decay phase reduces it for the final segment. Cosine schedules commonly decrease the rate throughout the main run after warmup."
+    },
+    {
+      "heading": "Why a stable phase can help",
+      "body": "A long stable phase makes it possible to save a checkpoint and start cooldown experiments at different token budgets. When comparing a data change during mid-training, match the schedule as well as compute where possible because decay can change loss on its own."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies",
+      "url": "https://arxiv.org/abs/2404.06395",
+      "pdf": "https://arxiv.org/pdf/2404.06395",
+      "locator": "The training strategy section on warmup–stable–decay and comparisons with cosine decay."
+    }
+  ],
+  "prereqs": [
+    "adamw"
+  ]
+}

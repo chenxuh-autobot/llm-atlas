@@ -4,7 +4,7 @@
   "subtitle": "Learning the teacher’s next-token distribution on student-generated prefixes",
   "track": "LLM",
   "date": "2023-06",
-  "summary": "Sequence distillation can train a student on a fixed set of teacher-written answers. In on-policy distillation, the student samples the prefixes it will learn on, and a frozen teacher evaluates those same prefixes.",
+  "summary": "Train on student-generated prefixes using the frozen teacher’s next-token distributions.",
   "sections": [
     {
       "heading": "One update",

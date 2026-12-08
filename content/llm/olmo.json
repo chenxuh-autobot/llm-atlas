@@ -4,7 +4,7 @@
   "subtitle": "Publishing the artifacts needed to study language model training",
   "track": "LLM",
   "date": "2024-02",
-  "summary": "OLMo releases model checkpoints alongside training data, code, and evaluation artifacts. This makes more of the training process available for inspection.",
+  "summary": "Release training data, code, checkpoints, and evaluations to make base-model research reproducible.",
   "sections": [
     {
       "heading": "A checkpoint with provenance",

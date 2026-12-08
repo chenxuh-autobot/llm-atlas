@@ -4,7 +4,7 @@
   "subtitle": "Routing each token to a single expert",
   "track": "LLM",
   "date": "2021-01",
-  "summary": "Switch replaces some Transformer feed-forward layers with expert layers. The router predicts expert probabilities for each token, executes the highest-scoring expert, and scales that expert’s output by its routing probability.",
+  "summary": "Route each token to its highest-scoring expert and account for capacity limits.",
   "sections": [
     {
       "heading": "Why capacity limits matter",

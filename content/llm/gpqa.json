@@ -4,7 +4,7 @@
   "subtitle": "Expert-written graduate-level questions for knowledge and reasoning evaluation",
   "track": "LLM",
   "date": "2023-11",
-  "summary": "GPQA uses expert-written multiple-choice questions in biology, physics, and chemistry. Expert review and attempted solutions by non-experts help the authors test whether the questions are hard to answer with ordinary search.",
+  "summary": "Evaluate models on expert-written graduate science questions designed to resist simple web lookup.",
   "sections": [
     {
       "heading": "What Google-proof means in the paper",

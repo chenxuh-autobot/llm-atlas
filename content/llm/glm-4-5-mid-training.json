@@ -4,7 +4,7 @@
   "subtitle": "Building cross-file, reasoning, and long-context capabilities before assistant tuning",
   "track": "LLM",
   "date": "2025-08",
-  "summary": "The GLM-4.5 report, coauthored by Jie Tang, describes a dedicated mid-training curriculum between broad pretraining and expert post-training. It changes both the data fed to the model and how much of each example the model can see.",
+  "summary": "Add repository-level code, synthetic reasoning, and agent trajectories while extending the sequence length to 128K.",
   "sections": [
     {
       "heading": "Repository-level and synthetic reasoning data",
@@ -30,6 +30,7 @@
   ],
   "prereqs": [
     "mid-training",
-    "llama3"
+    "llama3",
+    "muon"
   ]
 }

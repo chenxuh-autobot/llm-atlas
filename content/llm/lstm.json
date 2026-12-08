@@ -4,7 +4,7 @@
   "subtitle": "Preserving information across recurrent time steps",
   "track": "LLM",
   "date": "1997-11",
-  "summary": "Hochreiter and Schmidhuber design a recurrent memory cell to help gradients and stored information persist across long intervals.",
+  "summary": "Use a gated memory cell to preserve information and gradients through recurrent steps.",
   "sections": [
     {
       "heading": "A path through time",

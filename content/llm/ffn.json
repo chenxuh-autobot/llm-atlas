@@ -4,7 +4,7 @@
   "subtitle": "The dense MLP in a Transformer block",
   "track": "LLM",
   "date": "2017-06",
-  "summary": "After attention mixes information across positions, the Transformer processes each position’s representation with a feed-forward network. The original FFN applies a linear projection, ReLU, and a second linear projection.",
+  "summary": "Apply the same feed-forward transformation independently to every position.",
   "sections": [
     {
       "heading": "Tracking the dimensions",

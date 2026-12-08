@@ -1,0 +1,29 @@
+{
+  "id": "yarn",
+  "title": "YaRN and Context Extension",
+  "subtitle": "Adjusting RoPE for longer sequences",
+  "track": "LLM",
+  "date": "2023-08",
+  "summary": "YaRN modifies RoPE frequencies and attention scaling to extend the context window of an existing model.",
+  "sections": [
+    {
+      "heading": "Keeping useful positional distinctions",
+      "body": "Position interpolation maps positions from a long sequence into a shorter positional range. YaRN treats frequency bands differently so some information useful for distinguishing nearby positions is preserved instead of uniformly compressing every band."
+    },
+    {
+      "heading": "Window size and usable context",
+      "body": "A positional change increases the lengths the model can accept. Evaluation still needs to check whether it retrieves and combines evidence across long sequences. That depends on the curriculum and task as well as the position encoding."
+    }
+  ],
+  "sources": [
+    {
+      "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+      "url": "https://arxiv.org/abs/2309.00071",
+      "pdf": "https://arxiv.org/pdf/2309.00071",
+      "locator": "The RoPE interpolation, frequency scaling, and YaRN sections."
+    }
+  ],
+  "prereqs": [
+    "rope"
+  ]
+}

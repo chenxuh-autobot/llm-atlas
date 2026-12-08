@@ -1,0 +1,29 @@
+{
+  "id": "deduplication",
+  "title": "Training Data Deduplication",
+  "subtitle": "Controlling repeated text before pretraining",
+  "track": "LLM",
+  "date": "2021-07",
+  "summary": "Deduplication removes repeated passages or near-identical documents so repeated material does not dominate training.",
+  "sections": [
+    {
+      "heading": "Exact spans and near-duplicate documents",
+      "body": "Exact substring matching detects copied text even when pages have different wrappers. Near-duplicate document matching looks for high overlap in short token sequences, which can catch versions of an article with small edits."
+    },
+    {
+      "heading": "Why it affects evaluation",
+      "body": "Copies change how often the model sees a particular passage. Removing duplicates can reduce verbatim memorization. To measure benchmark contamination, separately compare training candidates with held-out evaluation material because deduplication within the training corpus only compares training items with one another."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deduplicating Training Data Makes Language Models Better",
+      "url": "https://arxiv.org/abs/2107.06499",
+      "pdf": "https://arxiv.org/pdf/2107.06499",
+      "locator": "ExactSubstr and NearDup methods, plus the memorization and train–validation overlap analyses."
+    }
+  ],
+  "prereqs": [
+    "causal-lm"
+  ]
+}

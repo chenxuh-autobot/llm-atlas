@@ -4,7 +4,7 @@
   "subtitle": "Comparing projected gradients, block updates, and low-rank adapters",
   "track": "LLM",
   "date": "2024-03",
-  "summary": "Adam stores a first and a second moment for each parameter it tracks. GaLore and BAdam reduce the memory footprint of optimizer state while allowing the base model’s weights to change over training.",
+  "summary": "Reduce optimizer memory by projecting gradients or updating one parameter block at a time.",
   "sections": [
     {
       "heading": "GaLore projects gradients",
@@ -36,6 +36,7 @@
   ],
   "prereqs": [
     "lora",
-    "zero"
+    "zero",
+    "adamw"
   ]
 }

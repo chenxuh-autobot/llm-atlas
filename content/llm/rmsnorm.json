@@ -4,7 +4,7 @@
   "subtitle": "Normalizing by root mean square without mean subtraction",
   "track": "LLM",
   "date": "2019-10",
-  "summary": "RMSNorm rescales activations using the root mean square of their features and learns a gain for each feature. It simplifies the normalization used in a Transformer block.",
+  "summary": "Rescale a token’s features by their root mean square without subtracting their mean.",
   "sections": [
     {
       "heading": "The normalization formula",

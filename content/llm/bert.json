@@ -4,7 +4,7 @@
   "subtitle": "Bidirectional encoders and masked language modeling",
   "track": "LLM",
   "date": "2018-10",
-  "summary": "In “She deposited cash at the bank,” the words to the left of “bank” help disambiguate it. In “At the bank, she deposited cash,” the clue is on the right. BERT uses a bidirectional Transformer to capture both kinds of context and recover the original tokens at selected positions.",
+  "summary": "Train a bidirectional Transformer encoder to recover selected tokens from their context.",
   "sections": [
     {
       "heading": "Where does supervision come from?",

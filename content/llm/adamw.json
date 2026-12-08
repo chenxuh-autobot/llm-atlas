@@ -1,0 +1,36 @@
+{
+  "id": "adamw",
+  "title": "Adam and AdamW",
+  "subtitle": "Adaptive updates and decoupled weight decay",
+  "track": "LLM",
+  "date": "2017-11",
+  "summary": "Adam rescales gradients using running moments. AdamW applies weight decay separately from that adaptive update.",
+  "sections": [
+    {
+      "heading": "Inside one Adam update",
+      "body": "The first moment is an exponential moving average of gradients. The second is an exponential moving average of squared gradients. After bias correction, the update divides the first moment by the square root of the second plus a small stabilizer."
+    },
+    {
+      "heading": "What AdamW decouples",
+      "body": "An L₂ penalty enters the loss gradient and is therefore affected by Adam’s adaptive scaling. AdamW instead shrinks the weights directly. For learning rate η and decay λ, every parameter to which decay is applied receives the same multiplicative shrinkage before accounting for its Adam update.",
+      "formula": "w_new = (1 − ηλ)w − η m̂ / (√v̂ + ε)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Adam: A Method for Stochastic Optimization",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "pdf": "https://arxiv.org/pdf/1412.6980",
+      "locator": "Section 2 and Algorithm 1 for moment estimates and bias correction."
+    },
+    {
+      "title": "Decoupled Weight Decay Regularization",
+      "url": "https://arxiv.org/abs/1711.05101",
+      "pdf": "https://arxiv.org/pdf/1711.05101",
+      "locator": "Section 2 and Algorithm 2 for the distinction between an L₂ penalty and decoupled decay."
+    }
+  ],
+  "prereqs": [
+    "nplm"
+  ]
+}

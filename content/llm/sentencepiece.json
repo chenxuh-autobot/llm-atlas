@@ -4,7 +4,7 @@
   "subtitle": "Training a reversible tokenizer directly on raw text",
   "track": "LLM",
   "date": "2018-08",
-  "summary": "SentencePiece learns subword units from raw sentences and handles whitespace explicitly. Its implementation supports both BPE and unigram language model segmentation.",
+  "summary": "Learn reversible subword segmentation directly from raw text, with explicit whitespace handling.",
   "sections": [
     {
       "heading": "Keeping whitespace in the representation",

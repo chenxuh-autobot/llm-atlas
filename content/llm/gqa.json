@@ -4,7 +4,7 @@
   "subtitle": "Sharing keys and values within groups of query heads",
   "track": "LLM",
   "date": "2023-05",
-  "summary": "Grouped-query attention places several query heads in each group and gives each group one set of key and value projections. The number of groups controls cache size.",
+  "summary": "Share a key-value head within each group of query heads to shrink the cache.",
   "sections": [
     {
       "heading": "The two endpoints",

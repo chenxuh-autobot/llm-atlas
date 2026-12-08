@@ -4,7 +4,7 @@
   "subtitle": "Converting next-token scores into a generated sequence",
   "track": "LLM",
   "date": "2019-04",
-  "summary": "Each decoding step starts from the latest vocabulary logits. Greedy decoding chooses the most likely token, while sampling draws from a distribution that can be reshaped or truncated.",
+  "summary": "Transform the latest logits with temperature or truncate the distribution before sampling a token.",
   "sections": [
     {
       "heading": "Temperature controls concentration",

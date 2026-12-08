@@ -4,7 +4,7 @@
   "subtitle": "Casting many NLP tasks as text-to-text generation",
   "track": "LLM",
   "date": "2019-10",
-  "summary": "T5 uses one encoder–decoder interface for tasks such as translation, classification, and summarization, then studies the effect of data, objectives, architecture, and transfer setup.",
+  "summary": "Use a text-to-text encoder–decoder for many tasks and pretrain by reconstructing missing spans.",
   "sections": [
     {
       "heading": "One interface, different targets",

@@ -4,7 +4,7 @@
   "subtitle": "Draft with a small model, verify with the target model in parallel",
   "track": "LLM",
   "date": "2022-11",
-  "summary": "Ordinary autoregressive sampling calls the target model once per generated token. Speculative decoding uses a faster draft model to propose a run of tokens, then obtains the target model’s conditional probabilities for those positions in one forward pass.",
+  "summary": "Propose several tokens with a draft model and verify them in one target-model pass.",
   "sections": [
     {
       "heading": "How verification preserves sampling",

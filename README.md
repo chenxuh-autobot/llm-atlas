@@ -25,11 +25,11 @@ Use the **Topic** selector on the LLM map to browse a smaller graph and index. E
 
 | Topic | What to read |
 | --- | --- |
-| [Basic Concepts](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/basics) | Tokenization, embeddings, attention, next-token prediction, sampling, serving, and evaluation. |
-| [Model Architecture](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/architecture) | Recurrent and encoder–decoder models, Transformer blocks, sparse experts, and attention variants. |
-| [Pretraining](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/pretraining) | Base models, data quality, compute allocation, and distributed training. |
-| [Mid-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/mid-training) | [Concept and worked example](content/llm/mid-training.json), [OLMo 2's data curriculum](content/llm/olmo2-mid-training.json), and the staged context curricula in [GLM-4.5](content/llm/glm-4-5-mid-training.json) and [GLM-5](content/llm/glm-5-mid-training.json). |
-| [Post-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/post-training) | Instruction tuning, preference optimization, reinforcement learning, and distillation. |
+| [Basic Concepts](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/basics) | Tokenization, attention, sampling, and serving. Compare [continuous batching](content/llm/continuous-batching.json), [KV-cache allocation](content/llm/pagedattention.json), and [weight quantization](content/llm/gptq.json). |
+| [Model Architecture](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/architecture) | Recurrent and encoder–decoder models, Transformers, and sparse experts. See [Mamba](content/llm/mamba.json) for selective state spaces and [DeepSeek-V3](content/llm/deepseek-v3.json) for multi-token prediction. |
+| [Pretraining](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/pretraining) | Data quality, [AdamW](content/llm/adamw.json), [learning-rate schedules](content/llm/learning-rate-schedules.json), [mixed precision](content/llm/mixed-precision.json), and [pipeline parallelism](content/llm/pipeline-parallelism.json). |
+| [Mid-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/mid-training) | [Targeted training curricula](content/llm/mid-training.json) and [context extension with YaRN](content/llm/yarn.json). See [OLMo 2](content/llm/olmo2-mid-training.json) and [GLM-5](content/llm/glm-5-mid-training.json) for concrete recipes. |
+| [Post-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/post-training) | Instruction tuning, preference optimization, and distillation. Compare [PPO](content/llm/ppo.json), [STaR](content/llm/star.json), and [process supervision](content/llm/process-supervision.json). |
 
 ### Follow a token through an LLM
 
@@ -67,7 +67,7 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 | --- | --- |
 | `id`, `track` | A stable ID matching the filename, with lowercase letters, digits, or hyphens. Use LLM, VLM, VLA, or Agent as the track and put the file in its lowercase directory. |
 | `date` | The month the cited paper first appeared, formatted as YYYY-MM. For a preprint, use the month of its first version. |
-| `title`, `subtitle`, `summary` | The topic name, a short description, and the research motivation. |
+| `title`, `subtitle`, `summary` | The topic name, a short subtitle, and a concise summary of how the method works or what it contributes. |
 | `sections` | A `heading` and plain-text `body` for each section. An optional `formula` provides a formula or worked calculation and can include line breaks. |
 | `prereqs` | IDs of existing entries to read first. Cross-track IDs are supported. Use an empty array for a starting point. |
 | `sources` | The original paper `title`, landing-page `url`, online `pdf`, and a `locator` such as a section, figure, table, or page. |

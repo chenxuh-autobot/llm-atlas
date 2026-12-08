@@ -4,7 +4,7 @@
   "subtitle": "Turning human comparisons into a reward for generated text",
   "track": "LLM",
   "date": "2020-09",
-  "summary": "Stiennon et al. collect human judgments comparing candidate summaries. A learned reward model turns those comparisons into a training signal for a summarization policy.",
+  "summary": "Learn a reward model from comparisons between summaries and use it to improve a generation policy.",
   "sections": [
     {
       "heading": "From comparisons to a scalar reward",

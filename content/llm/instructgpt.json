@@ -4,7 +4,7 @@
   "subtitle": "Learning from human demonstrations and preferences",
   "track": "LLM",
   "date": "2022-03",
-  "summary": "Given “Summarize this in one sentence,” a pretrained model is trained to predict plausible continuations. InstructGPT collects demonstrations and ranked responses to turn judgments about suitable answers into training signals.",
+  "summary": "Train with human demonstrations, a learned reward model, and reinforcement learning from ranked responses.",
   "sections": [
     {
       "heading": "What data does each stage use?",
@@ -31,6 +31,7 @@
   ],
   "prereqs": [
     "rlhf-summarization",
-    "sft"
+    "sft",
+    "ppo"
   ]
 }

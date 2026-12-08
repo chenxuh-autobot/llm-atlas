@@ -4,7 +4,7 @@
   "subtitle": "Learning soft alignments in translation",
   "track": "LLM",
   "date": "2014-09",
-  "summary": "Compressing an entire source sentence into one fixed-length vector can lose details in long sentences. Bahdanau et al. let the decoder revisit representations of individual source positions at each translation step.",
+  "summary": "Let the decoder reweight source positions at every translation step.",
   "sections": [
     {
       "heading": "Which parts of the source matter at each step?",

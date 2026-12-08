@@ -4,7 +4,7 @@
   "subtitle": "Training reusable word vectors from neighboring words",
   "track": "LLM",
   "date": "2013-01",
-  "summary": "Mikolov et al. propose two efficient prediction objectives for learning static word embeddings from a large corpus.",
+  "summary": "Learn static word vectors by predicting a word from neighbors or neighbors from a word.",
   "sections": [
     {
       "heading": "CBOW and Skip-gram",

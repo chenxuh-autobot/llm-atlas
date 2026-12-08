@@ -4,7 +4,7 @@
   "subtitle": "Reusing the history during autoregressive decoding",
   "track": "LLM",
   "date": "2019-11",
-  "summary": "Appending a token to a causal prefix leaves earlier positions’ hidden states unchanged in ordinary inference. A key–value cache stores each layer’s projected keys and values for those positions.",
+  "summary": "Reuse earlier tokens’ keys and values while computing attention for each new position.",
   "sections": [
     {
       "heading": "Prefill and decode",

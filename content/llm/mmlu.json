@@ -4,7 +4,7 @@
   "subtitle": "Evaluating language models with multiple-choice questions across disciplines",
   "track": "LLM",
   "date": "2020-09",
-  "summary": "When pretraining loss falls, which subjects improve? MMLU evaluates multiple-choice questions from 57 subjects in one framework and reports results by subject.",
+  "summary": "Measure multiple-choice accuracy across 57 subjects under a specified prompting protocol.",
   "sections": [
     {
       "heading": "What makes two scores comparable?",

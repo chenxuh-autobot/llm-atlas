@@ -4,7 +4,7 @@
   "subtitle": "From integer token IDs to vectors and back to vocabulary scores",
   "track": "LLM",
   "date": "2016-08",
-  "summary": "A tokenizer produces discrete IDs. The input embedding maps each ID to a learned vector, while the language modeling head maps a final hidden state to one logit per vocabulary item.",
+  "summary": "Look up a vector for each input token, then project hidden states into vocabulary logits.",
   "sections": [
     {
       "heading": "Input lookup and output classifier",

@@ -4,7 +4,7 @@
   "subtitle": "Allocating KV-cache blocks on demand during serving",
   "track": "LLM",
   "date": "2023-09",
-  "summary": "PagedAttention stores each request’s key-value cache in blocks that can reside in noncontiguous GPU memory. vLLM uses the method to support efficient batching and sharing.",
+  "summary": "Allocate KV-cache storage in reusable blocks as requests grow.",
   "sections": [
     {
       "heading": "Virtual sequence order",
@@ -24,6 +24,7 @@
     }
   ],
   "prereqs": [
-    "mqa"
+    "mqa",
+    "continuous-batching"
   ]
 }

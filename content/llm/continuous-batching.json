@@ -1,0 +1,29 @@
+{
+  "id": "continuous-batching",
+  "title": "Continuous Batching",
+  "subtitle": "Scheduling generation one decoding iteration at a time",
+  "track": "LLM",
+  "date": "2022-07",
+  "summary": "Continuous batching lets finished requests leave and queued requests join between decoding steps.",
+  "sections": [
+    {
+      "heading": "A three-request example",
+      "body": "A and B share a batch. If A finishes first, the server can replace A with C while B continues. Each request retains its own KV cache and stopping condition. This improves device utilization when request lengths vary."
+    },
+    {
+      "heading": "Scheduling and memory are separate choices",
+      "body": "Orca schedules individual iterations. PagedAttention deals with where requests store their keys and values. A serving system can combine both, and its batching policy still trades off throughput, queueing delay, and time to first token."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "pdf": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+      "locator": "Iteration-level scheduling and selective batching."
+    }
+  ],
+  "prereqs": [
+    "kv-cache"
+  ]
+}

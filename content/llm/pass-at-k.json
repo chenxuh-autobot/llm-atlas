@@ -4,7 +4,7 @@
   "subtitle": "Measuring whether any of several sampled solutions succeeds",
   "track": "LLM",
   "date": "2021-07",
-  "summary": "Pass@k measures the probability that at least one of k sampled attempts passes a verifier. The Codex paper uses unit tests as the verifier for generated programs.",
+  "summary": "Estimate the chance that at least one of k sampled attempts passes a verifier.",
   "sections": [
     {
       "heading": "The probability for one problem",

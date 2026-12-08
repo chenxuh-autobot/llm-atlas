@@ -4,7 +4,7 @@
   "subtitle": "Reusing attention context across segment boundaries",
   "track": "LLM",
   "date": "2019-01",
-  "summary": "Transformer-XL caches hidden states from the preceding segment so the current segment can attend to information beyond its own boundary.",
+  "summary": "Extend context across segments by reusing hidden states with relative positions.",
   "sections": [
     {
       "heading": "Segment recurrence",

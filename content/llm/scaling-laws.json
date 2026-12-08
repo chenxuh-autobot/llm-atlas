@@ -4,7 +4,7 @@
   "subtitle": "Estimating the effects of scale from loss curves",
   "track": "LLM",
   "date": "2020-01",
-  "summary": "Kaplan et al. vary parameter count, training data, and compute budget to see how test cross-entropy changes. Over the measured range, loss falls roughly as a power law with a resource when the other resources are sufficiently large.",
+  "summary": "Fit power-law trends relating language modeling loss to parameters, data, and compute.",
   "sections": [
     {
       "heading": "What does the experiment hold fixed?",

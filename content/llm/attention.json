@@ -4,7 +4,7 @@
   "subtitle": "Mixing token information with learned queries, keys, and values",
   "track": "LLM",
   "date": "2017-06",
-  "summary": "Each token produces a query, a key, and a value. The query determines what that position looks for. Keys determine how strongly each source position matches it. Values carry the information that is mixed into the output.",
+  "summary": "Queries score keys to determine how their values are mixed.",
   "sections": [
     {
       "heading": "From token matrix to output",

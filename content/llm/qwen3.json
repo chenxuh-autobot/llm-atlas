@@ -4,7 +4,7 @@
   "subtitle": "Training one model to support thinking and direct-answer modes",
   "track": "LLM",
   "date": "2025-05",
-  "summary": "The Qwen3 report describes dense and MoE variants with a post-training pipeline that combines long reasoning with direct-answer behavior. A chat-template setting controls the interaction mode.",
+  "summary": "Train one model for deliberate reasoning and direct answers, then select the mode through its chat template.",
   "sections": [
     {
       "heading": "How the modes are trained",

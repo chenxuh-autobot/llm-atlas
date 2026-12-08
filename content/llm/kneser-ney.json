@@ -4,7 +4,7 @@
   "subtitle": "Estimating unseen n-grams from the contexts a word appears in",
   "track": "LLM",
   "date": "1995-05",
-  "summary": "An n-gram model estimates the next word from a short suffix of the history. Kneser and Ney improve the lower-order distribution used when the full history is rare or unseen.",
+  "summary": "Estimate unseen n-grams using lower-order probabilities that reflect how many contexts a word continues.",
   "sections": [
     {
       "heading": "Discount and back off",

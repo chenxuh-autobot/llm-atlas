@@ -4,7 +4,7 @@
   "subtitle": "Continuing a language-modeling objective on more relevant text",
   "track": "LLM",
   "date": "2020-04",
-  "summary": "Gururangan et al. study how a broad pretrained RoBERTa checkpoint adapts when its masked language modeling continues on text drawn from a target domain or task. This is an earlier example of multi-stage pretraining.",
+  "summary": "Continue language modeling on unlabeled text from a target domain or task before supervised adaptation.",
   "sections": [
     {
       "heading": "Domain adaptation versus task adaptation",

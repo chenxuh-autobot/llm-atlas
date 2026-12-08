@@ -4,7 +4,7 @@
   "subtitle": "Evaluating language models across scenarios and metrics",
   "track": "LLM",
   "date": "2022-11",
-  "summary": "Holistic Evaluation of Language Models organizes evaluations by use scenario and measures dimensions such as accuracy, calibration, robustness, and efficiency under standardized conditions.",
+  "summary": "Compare models across standardized scenarios and metrics, including accuracy, calibration, robustness, and efficiency.",
   "sections": [
     {
       "heading": "A scenario is an evaluation setup",

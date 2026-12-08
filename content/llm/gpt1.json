@@ -4,7 +4,7 @@
   "subtitle": "Generative pretraining for language understanding",
   "track": "LLM",
   "date": "2018-06",
-  "summary": "GPT learns next-token prediction on unlabeled text and then fine-tunes the decoder on labeled tasks. Each token in a book can provide a training target for its preceding context.",
+  "summary": "Pretrain a causal decoder on text, then fine-tune it on labeled language understanding tasks.",
   "sections": [
     {
       "heading": "Two training signals for the same model",

@@ -4,7 +4,7 @@
   "subtitle": "Learning directly from pairs of responses",
   "track": "LLM",
   "date": "2023-05",
-  "summary": "Direct Preference Optimization (DPO) starts from comparisons between two responses to the same prompt. It rewrites a reward optimization problem with a reference-policy constraint as a pairwise classification objective for the language model.",
+  "summary": "Learn from preferred and rejected responses by adjusting their log-probability margin against a reference policy.",
   "sections": [
     {
       "heading": "What goes into one training example?",

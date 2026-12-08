@@ -4,7 +4,7 @@
   "subtitle": "Gating a feed-forward projection with a learned input-dependent signal",
   "track": "LLM",
   "date": "2020-02",
-  "summary": "SwiGLU is a gated feed-forward variant that multiplies one input projection by another projection passed through Swish.",
+  "summary": "Gate a feed-forward projection by multiplying it with a second projection passed through Swish.",
   "sections": [
     {
       "heading": "Two input branches",
