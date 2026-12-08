@@ -25,7 +25,8 @@
     "models": [
       {
         "name": "GPT-J 6B",
-        "parametersB": 6.0
+        "parametersB": 6.0,
+        "representative": true
       }
     ]
   },
@@ -40,7 +41,8 @@
         "name": "GPT-NeoX 20B",
         "parametersB": 20.0,
         "report": "https://arxiv.org/abs/2204.06745",
-        "pdf": "https://arxiv.org/pdf/2204.06745"
+        "pdf": "https://arxiv.org/pdf/2204.06745",
+        "representative": true
       }
     ]
   }

@@ -9,7 +9,8 @@
       {
         "name": "Nemotron 3 Nano",
         "parametersB": 30.0,
-        "activeB": 3.0
+        "activeB": 3.0,
+        "representative": true
       }
     ]
   },
@@ -37,7 +38,8 @@
       {
         "name": "Nemotron 3 Ultra",
         "parametersB": 550.0,
-        "activeB": 55.0
+        "activeB": 55.0,
+        "representative": true
       }
     ]
   }

@@ -11,7 +11,8 @@
         "parametersB": 314.0,
         "entry": "grok1",
         "featured": true,
-        "note": "The developer reports that approximately one quarter of the parameters are active per token."
+        "note": "The developer reports that approximately one quarter of the parameters are active per token.",
+        "representative": true
       }
     ]
   }

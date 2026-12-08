@@ -51,7 +51,8 @@
         "entry": "kimi-k2",
         "report": "https://arxiv.org/abs/2507.20534",
         "pdf": "https://arxiv.org/pdf/2507.20534",
-        "reportTitle": "Kimi K2: Open Agentic Intelligence"
+        "reportTitle": "Kimi K2: Open Agentic Intelligence",
+        "representative": true
       }
     ]
   },
@@ -83,7 +84,8 @@
         "parametersB": 48.0,
         "activeB": 3.0,
         "report": "https://arxiv.org/abs/2510.26692",
-        "pdf": "https://arxiv.org/pdf/2510.26692"
+        "pdf": "https://arxiv.org/pdf/2510.26692",
+        "representative": true
       }
     ]
   },
@@ -120,7 +122,8 @@
           "VLM"
         ],
         "report": "https://arxiv.org/abs/2602.02276",
-        "pdf": "https://arxiv.org/pdf/2602.02276"
+        "pdf": "https://arxiv.org/pdf/2602.02276",
+        "representative": true
       }
     ]
   },
@@ -176,7 +179,8 @@
           "VLM"
         ],
         "report": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
-        "pdf": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf"
+        "pdf": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf",
+        "representative": true
       }
     ]
   },

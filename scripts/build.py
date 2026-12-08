@@ -104,6 +104,8 @@ def read_timelines(entries):
                         require(link.scheme == "https" and link.netloc, f"{path}: invalid {field}")
                 total = record["parametersB"]
                 require(positive_number(total), f"{path}: invalid total for {record['name']}")
+                if "representative" in record:
+                    require(type(record["representative"]) is bool, f"{path}: representative must be a boolean")
                 if "activeB" in record:
                     require(positive_number(record["activeB"]) and positive_number(total) and record["activeB"] <= total,
                             f"{path}: invalid active parameters for {record['name']}")
@@ -124,7 +126,7 @@ def read_timelines(entries):
             "pali": "Google", "paligemma": "Google", "qwen-vl": "Alibaba Qwen", "chameleon": "Meta",
             "idefics2": "Hugging Face", "qwen2-vl": "Alibaba Qwen", "deepseek-vl2": "DeepSeek",
             "qwen3-vl": "Alibaba Qwen", "rt1": "Google", "rt2": "Google DeepMind", "openvla": "Stanford and collaborators",
-            "pi0": "Physical Intelligence", "gpt2": "OpenAI", "gpt3": "OpenAI", "llama": "Meta",
+            "pi0": "Physical Intelligence", "smolvla": "Hugging Face", "gpt2": "OpenAI", "gpt3": "OpenAI", "llama": "Meta",
             "llama3": "Meta", "mla": "DeepSeek", "deepseek-r1": "DeepSeek", "mixtral": "Mistral AI",
             "qwen3": "Alibaba Qwen"}
     for item in entries:
@@ -137,14 +139,16 @@ def read_timelines(entries):
                 "date": item["date"], "dateBasis": "Paper date", "parametersB": model["parametersB"],
                 "url": item["sources"][0]["url"], "sizeUrl": source.get("pdf", source["url"]),
                 "report": item["sources"][0]["url"],
-                "note": model["note"], "entry": key
+                "note": model["note"], "entry": key, "representative": key == "transformer"
             })
             if "pdf" in item["sources"][0]:
                 timelines[track][-1]["pdf"] = item["sources"][0]["pdf"]
+            if key == "smolvla":
+                timelines[track][-1]["id"] = "smolvla-smolvla"  # Keep the published model URL.
     for track, records in timelines.items():
         ids = set()
         for record in records:
-            identifier = re.sub(r"[^a-z0-9]+", "-", record["organization"].lower() + "-" + record["name"].lower()).strip("-")
+            identifier = record.get("id") or re.sub(r"[^a-z0-9]+", "-", record["organization"].lower() + "-" + record["name"].lower()).strip("-")
             require(identifier and identifier not in ids, f"{track}: duplicate model ID {identifier}")
             record["id"] = identifier
             ids.add(identifier)

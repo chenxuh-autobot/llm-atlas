@@ -11,7 +11,8 @@
         "parametersB": 176.0,
         "featured": true,
         "report": "https://arxiv.org/abs/2211.05100",
-        "pdf": "https://arxiv.org/pdf/2211.05100"
+        "pdf": "https://arxiv.org/pdf/2211.05100",
+        "representative": true
       }
     ]
   }

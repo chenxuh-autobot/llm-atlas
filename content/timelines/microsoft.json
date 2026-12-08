@@ -38,7 +38,8 @@
     "models": [
       {
         "name": "Phi-2",
-        "parametersB": 2.7
+        "parametersB": 2.7,
+        "representative": true
       }
     ]
   },
@@ -53,7 +54,8 @@
         "name": "Phi-3 Mini",
         "parametersB": 3.8,
         "report": "https://arxiv.org/abs/2404.14219",
-        "pdf": "https://arxiv.org/pdf/2404.14219"
+        "pdf": "https://arxiv.org/pdf/2404.14219",
+        "representative": true
       }
     ]
   },
@@ -138,7 +140,8 @@
         "name": "Phi-4",
         "parametersB": 14.0,
         "report": "https://arxiv.org/abs/2412.08905",
-        "pdf": "https://arxiv.org/pdf/2412.08905"
+        "pdf": "https://arxiv.org/pdf/2412.08905",
+        "representative": true
       }
     ]
   },

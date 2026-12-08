@@ -13,7 +13,8 @@
         "featured": true,
         "report": "https://openai.com/index/language-unsupervised/",
         "pdf": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
-        "reportTitle": "Improving Language Understanding by Generative Pre-Training"
+        "reportTitle": "Improving Language Understanding by Generative Pre-Training",
+        "representative": true
       }
     ]
   },
@@ -90,7 +91,8 @@
         "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
         "reportTitle": "Language Models are Unsupervised Multitask Learners",
         "sizeUrl": "https://github.com/openai/gpt-2",
-        "note": "The parameter count follows the official GPT-2 checkpoint size labels."
+        "note": "The parameter count follows the official GPT-2 checkpoint size labels.",
+        "representative": true
       }
     ]
   },
@@ -150,7 +152,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2005.14165",
         "pdf": "https://arxiv.org/pdf/2005.14165",
-        "reportTitle": "Language Models are Few-Shot Learners"
+        "reportTitle": "Language Models are Few-Shot Learners",
+        "representative": true
       }
     ]
   },
@@ -180,7 +183,8 @@
         "report": "https://deploymentsafety.openai.com/gpt-oss/architecture",
         "pdf": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
         "reportTitle": "gpt-oss Model Card",
-        "sizeUrl": "https://deploymentsafety.openai.com/gpt-oss/architecture"
+        "sizeUrl": "https://deploymentsafety.openai.com/gpt-oss/architecture",
+        "representative": true
       }
     ]
   }

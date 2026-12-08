@@ -59,7 +59,8 @@
         "parametersB": 175.0,
         "featured": true,
         "report": "https://arxiv.org/abs/2205.01068",
-        "pdf": "https://arxiv.org/pdf/2205.01068"
+        "pdf": "https://arxiv.org/pdf/2205.01068",
+        "representative": true
       }
     ]
   },
@@ -95,7 +96,8 @@
         "parametersB": 65.2,
         "featured": true,
         "report": "https://arxiv.org/abs/2302.13971",
-        "pdf": "https://arxiv.org/pdf/2302.13971"
+        "pdf": "https://arxiv.org/pdf/2302.13971",
+        "representative": true
       }
     ]
   },
@@ -122,7 +124,8 @@
         "name": "Llama 2 70B",
         "parametersB": 70.0,
         "report": "https://arxiv.org/abs/2307.09288",
-        "pdf": "https://arxiv.org/pdf/2307.09288"
+        "pdf": "https://arxiv.org/pdf/2307.09288",
+        "representative": true
       }
     ]
   },
@@ -211,7 +214,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2407.21783",
         "pdf": "https://arxiv.org/pdf/2407.21783",
-        "reportTitle": "The Llama 3 Herd of Models"
+        "reportTitle": "The Llama 3 Herd of Models",
+        "representative": true
       }
     ]
   },
@@ -289,7 +293,8 @@
           "LLM",
           "VLM"
         ],
-        "sizeUrl": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+        "sizeUrl": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+        "representative": true
       }
     ]
   }

@@ -8,7 +8,8 @@
     "models": [
       {
         "name": "ChatGLM-6B",
-        "parametersB": 6.2
+        "parametersB": 6.2,
+        "representative": true
       }
     ]
   },
@@ -74,7 +75,8 @@
         "entry": "glm-4-5-mid-training",
         "report": "https://arxiv.org/abs/2508.06471",
         "pdf": "https://arxiv.org/pdf/2508.06471",
-        "reportTitle": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+        "reportTitle": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+        "representative": true
       }
     ]
   },
@@ -107,7 +109,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2602.15763",
         "pdf": "https://arxiv.org/pdf/2602.15763",
-        "reportTitle": "GLM-5: from Vibe Coding to Agentic Engineering"
+        "reportTitle": "GLM-5: from Vibe Coding to Agentic Engineering",
+        "representative": true
       }
     ]
   },

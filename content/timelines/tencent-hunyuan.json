@@ -14,7 +14,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2411.02265",
         "pdf": "https://arxiv.org/pdf/2411.02265",
-        "reportTitle": "Hunyuan-Large Technical Report"
+        "reportTitle": "Hunyuan-Large Technical Report",
+        "representative": true
       }
     ]
   },
@@ -30,7 +31,8 @@
         "parametersB": 80.0,
         "activeB": 13.0,
         "report": "https://arxiv.org/abs/2609.27284",
-        "pdf": "https://arxiv.org/pdf/2609.27284"
+        "pdf": "https://arxiv.org/pdf/2609.27284",
+        "representative": true
       }
     ]
   },
@@ -128,7 +130,8 @@
       {
         "name": "Hy3",
         "parametersB": 295.0,
-        "activeB": 21.0
+        "activeB": 21.0,
+        "representative": true
       }
     ]
   },
@@ -226,7 +229,8 @@
         ],
         "note": "The date marks the open-weight release.",
         "report": "https://github.com/Tencent-Hunyuan/Hy4#system-card",
-        "reportTitle": "Hy4 System Card on the official model repository"
+        "reportTitle": "Hy4 System Card on the official model repository",
+        "representative": true
       }
     ]
   }

@@ -12,7 +12,8 @@
       },
       {
         "name": "Yi-34B",
-        "parametersB": 34.0
+        "parametersB": 34.0,
+        "representative": true
       }
     ]
   },

@@ -20,7 +20,8 @@
         "name": "Seed-OSS-36B Instruct",
         "parametersB": 36.0,
         "entry": "seed-oss",
-        "featured": true
+        "featured": true,
+        "representative": true
       }
     ]
   }

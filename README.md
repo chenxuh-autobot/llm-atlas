@@ -141,11 +141,11 @@ New entries automatically appear in their track map, milestones, and search. For
 
 ## Read the model timelines
 
-Each track has a separate chart. Filter by developer, year, or model name. Select a point for the variant and open **Model details** to see its sources and available technical report. The chart and expandable data table use the same filters, and the current plot is downloadable as SVG.
+Each track has a separate chart. The LLM chart highlights representative releases from each developer. Every plotted model is labeled with its exact variant and developer. Filter by developer, year, or model name. Select a point or label and open **Model details** to see its sources and available technical report. The chart and expandable data table use the same filters, and the current plot is downloadable as SVG.
 
 The horizontal axis uses the publicly documented release, paper, or checkpoint date identified on each record. Month-level dates are positioned at the start of the month. The vertical axis uses disclosed total parameter counts on a logarithmic scale. The detail page identifies the source and includes active parameters for sparse models when available. The catalog requires a sourced total for every plotted model. General-purpose multimodal models can appear in both the LLM and VLM charts. The LLM chart includes the original Transformer as an architectural precursor.
 
-The [timeline catalog](content/timelines) groups variant records by developer and model family. Each release has an `organization`, `family`, `date`, `dateBasis`, source `url`, and a list of `models`. Each variant has a `name` and `parametersB` in billions. Add `activeB`, `sizeUrl`, `report`, `pdf`, or a knowledge `entry` ID when available. A variant can specify `tracks` when it fits more than one chart.
+The [timeline catalog](content/timelines) groups variant records by developer and model family. Each release has an `organization`, `family`, `date`, `dateBasis`, source `url`, and a list of `models`. Each variant has a `name` and `parametersB` in billions. Add `representative: true` to include a variant in the curated LLM chart. Add `activeB`, `sizeUrl`, `report`, `pdf`, or a knowledge `entry` ID when available. A variant can specify `tracks` when it fits more than one chart.
 
 ## License
 

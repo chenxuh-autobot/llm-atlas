@@ -19,7 +19,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/1810.04805",
         "pdf": "https://arxiv.org/pdf/1810.04805",
-        "reportTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+        "reportTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "representative": true
       }
     ]
   },
@@ -60,7 +61,8 @@
         "entry": "t5",
         "report": "https://arxiv.org/abs/1910.10683",
         "pdf": "https://arxiv.org/pdf/1910.10683",
-        "reportTitle": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+        "reportTitle": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+        "representative": true
       }
     ]
   },
@@ -122,7 +124,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2204.02311",
         "pdf": "https://arxiv.org/pdf/2204.02311",
-        "reportTitle": "PaLM: Scaling Language Modeling with Pathways"
+        "reportTitle": "PaLM: Scaling Language Modeling with Pathways",
+        "representative": true
       }
     ]
   }

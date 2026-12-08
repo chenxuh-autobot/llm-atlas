@@ -16,7 +16,8 @@
         "name": "Falcon 40B",
         "parametersB": 40.0,
         "report": "https://arxiv.org/abs/2311.16867",
-        "pdf": "https://arxiv.org/pdf/2311.16867"
+        "pdf": "https://arxiv.org/pdf/2311.16867",
+        "representative": true
       }
     ]
   },
@@ -31,7 +32,8 @@
         "name": "Falcon 180B",
         "parametersB": 180.0,
         "report": "https://arxiv.org/abs/2311.16867",
-        "pdf": "https://arxiv.org/pdf/2311.16867"
+        "pdf": "https://arxiv.org/pdf/2311.16867",
+        "representative": true
       }
     ]
   }

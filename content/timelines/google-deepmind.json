@@ -28,7 +28,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2203.15556",
         "pdf": "https://arxiv.org/pdf/2203.15556",
-        "reportTitle": "Training Compute-Optimal Large Language Models"
+        "reportTitle": "Training Compute-Optimal Large Language Models",
+        "representative": true
       }
     ]
   },
@@ -51,7 +52,8 @@
         "parametersB": 3.25,
         "report": "https://arxiv.org/abs/2312.11805",
         "pdf": "https://arxiv.org/pdf/2312.11805",
-        "note": "Nano model sizes are reported in the Gemini 1.0 technical report."
+        "note": "Nano model sizes are reported in the Gemini 1.0 technical report.",
+        "representative": true
       }
     ]
   },
@@ -179,7 +181,8 @@
         "report": "https://arxiv.org/abs/2607.02770",
         "pdf": "https://arxiv.org/pdf/2607.02770",
         "reportTitle": "Gemma 4 Technical Report",
-        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+        "sizeUrl": "https://arxiv.org/abs/2607.02770",
+        "representative": true
       },
       {
         "name": "Gemma 4 31B",

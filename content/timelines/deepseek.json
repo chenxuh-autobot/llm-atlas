@@ -82,7 +82,8 @@
         "entry": "deepseekmath",
         "report": "https://arxiv.org/abs/2402.03300",
         "pdf": "https://arxiv.org/pdf/2402.03300",
-        "reportTitle": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+        "reportTitle": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+        "representative": true
       }
     ]
   },
@@ -100,7 +101,8 @@
         "entry": "mla",
         "report": "https://arxiv.org/abs/2405.04434",
         "pdf": "https://arxiv.org/pdf/2405.04434",
-        "reportTitle": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+        "reportTitle": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+        "representative": true
       },
       {
         "name": "DeepSeek-V2-Lite",
@@ -164,7 +166,8 @@
         "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
         "report": "https://arxiv.org/abs/2412.19437",
         "pdf": "https://arxiv.org/pdf/2412.19437",
-        "reportTitle": "DeepSeek-V3 Technical Report"
+        "reportTitle": "DeepSeek-V3 Technical Report",
+        "representative": true
       }
     ]
   },
@@ -193,7 +196,8 @@
         "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
         "report": "https://arxiv.org/abs/2501.12948v2",
         "pdf": "https://arxiv.org/pdf/2501.12948v2#page=41",
-        "reportTitle": "DeepSeek-R1 · Expanded Technical Report"
+        "reportTitle": "DeepSeek-R1 · Expanded Technical Report",
+        "representative": true
       },
       {
         "name": "DeepSeek-R1-Distill-Qwen-1.5B",
@@ -369,7 +373,8 @@
         "featured": true,
         "report": "https://arxiv.org/abs/2606.19348",
         "pdf": "https://arxiv.org/pdf/2606.19348",
-        "reportTitle": "DeepSeek-V4 Technical Report"
+        "reportTitle": "DeepSeek-V4 Technical Report",
+        "representative": true
       }
     ]
   }

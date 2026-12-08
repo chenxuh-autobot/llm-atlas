@@ -11,7 +11,8 @@
         "parametersB": 456.0,
         "activeB": 45.0,
         "report": "https://arxiv.org/abs/2501.08313",
-        "pdf": "https://arxiv.org/pdf/2501.08313"
+        "pdf": "https://arxiv.org/pdf/2501.08313",
+        "representative": true
       }
     ]
   },
@@ -77,7 +78,8 @@
         "name": "MiniMax-M2.5",
         "parametersB": 230.0,
         "activeB": 10.0,
-        "sizeUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+        "sizeUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+        "representative": true
       }
     ]
   },
@@ -107,7 +109,8 @@
         "name": "MiniMax-M3",
         "parametersB": 427.0,
         "note": "Rounded stored parameter elements from the provider checkpoint’s Safetensors metadata.",
-        "sizeUrl": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3?expand=safetensors"
+        "sizeUrl": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3?expand=safetensors",
+        "representative": true
       }
     ]
   },
@@ -143,7 +146,8 @@
         "tracks": [
           "LLM",
           "VLM"
-        ]
+        ],
+        "representative": true
       }
     ]
   }

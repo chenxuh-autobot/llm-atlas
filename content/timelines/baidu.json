@@ -24,7 +24,8 @@
         "parametersB": 300.0,
         "activeB": 47.0,
         "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
-        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "representative": true
       },
       {
         "name": "ERNIE 4.5 VL 28B-A3B",
@@ -62,7 +63,8 @@
         "name": "ERNIE-5.5-Flash-Preview",
         "parametersB": 299.6,
         "sizeUrl": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Preview?expand=safetensors",
-        "note": "The provider checkpoint contains 299,559,241,286 stored parameter elements. The date is the repository creation date in the registry."
+        "note": "The provider checkpoint contains 299,559,241,286 stored parameter elements. The date is the repository creation date in the registry.",
+        "representative": true
       }
     ]
   }

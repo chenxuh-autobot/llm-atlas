@@ -10,7 +10,8 @@
         "name": "Qwen-7B",
         "parametersB": 7.7,
         "report": "https://arxiv.org/abs/2309.16609",
-        "pdf": "https://arxiv.org/pdf/2309.16609"
+        "pdf": "https://arxiv.org/pdf/2309.16609",
+        "representative": true
       }
     ]
   },
@@ -210,7 +211,8 @@
         "name": "Qwen2.5-72B",
         "parametersB": 72.0,
         "report": "https://arxiv.org/abs/2412.15115",
-        "pdf": "https://arxiv.org/pdf/2412.15115"
+        "pdf": "https://arxiv.org/pdf/2412.15115",
+        "representative": true
       }
     ]
   },
@@ -399,7 +401,8 @@
         "entry": "qwen3",
         "report": "https://arxiv.org/abs/2505.09388",
         "pdf": "https://arxiv.org/pdf/2505.09388",
-        "reportTitle": "Qwen3 Technical Report"
+        "reportTitle": "Qwen3 Technical Report",
+        "representative": true
       }
     ]
   },
@@ -497,7 +500,8 @@
         "parametersB": 397.0,
         "activeB": 17.0,
         "entry": "qwen3-5",
-        "featured": true
+        "featured": true,
+        "representative": true
       }
     ]
   },
@@ -572,7 +576,8 @@
         "tracks": [
           "LLM",
           "VLM"
-        ]
+        ],
+        "representative": true
       }
     ]
   },
