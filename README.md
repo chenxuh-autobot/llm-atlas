@@ -58,6 +58,7 @@ Use the **Topic** selector to focus the Agent map and entry index. The prerequis
 | [Reasoning, Planning, and Feedback](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/planning) | Choose feasible actions, search over possible outcomes, replan when execution stalls, and learn from tool interactions. |
 | [Memory and Retrieval](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/memory) | Compare retrieved documents in RAG, experience memories in Generative Agents, storage tiers in MemGPT, and reusable programs in Voyager. |
 | [Tools and Protocols](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/tools) | Learn how models select tools, how applications validate and execute calls, and how MCP and Agent Skills expose reusable capabilities and procedures. |
+| [Harness and Runtime](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/harness) | Follow the software that runs the model–tool loop, manages context and checkpoints, enforces execution limits, and records runs for evaluation. |
 | [Multi-Agent Systems](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/multi-agent) | Trace role-based conversations in CAMEL and AutoGen, orchestration in Magentic-One, and cross-service tasks in A2A. |
 | [Environments and Evaluation](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/evaluation) | Compare answer accuracy, task success, and reliability across web, desktop, repository, and simulated user tasks. |
 
@@ -70,6 +71,14 @@ To follow a tool call end to end, start with [The Agent Loop](content/agent/agen
 [SayCan](content/agent/saycan.json) scores which actions are feasible in the current state. [LLM+P](content/agent/llm-plus-p.json) searches for a sequence using explicit action rules. [RAP](content/agent/rap.json) explores predicted states, and [LATS](content/agent/lats.json) uses observed outcomes from environment interactions.
 
 [ADaPT](content/agent/adapt.json) decomposes a task when execution stalls. [CRITIC](content/agent/critic.json) uses tool results to check a draft, and [Reflexion](content/agent/reflexion.json) stores lessons for later attempts. [WebDancer](content/agent/webdancer.json) uses complete browsing trajectories for post-training.
+
+### Follow an agent run through its harness
+
+Start with [The Agent Loop](content/agent/agent-loop.json) and [Agent Harness](content/agent/agent-harness.json). [Structured Function Calling](content/agent/function-calling.json) describes the model’s tool-call proposal, and [Sandboxes and Tool Approvals](content/agent/sandbox-and-approvals.json) explains how the runtime controls execution. [MCP](content/agent/mcp.json) supplies a protocol for connecting tools and context, while [Agent Skills](content/agent/agent-skills.json) supply reusable procedures.
+
+[Context Engineering](content/agent/context-engineering.json) and [Context Compaction](content/agent/context-compaction.json) cover what fits in the next model call. [Durable Execution](content/agent/durable-agent-execution.json) covers how a failed or paused run resumes. [Long-Running Agent Harnesses](content/agent/long-running-agents.json) brings those concerns together through verified increments and handoff records. [Managed Agent Runtime](content/agent/managed-agent-runtime.json) shows how one production design separates the session, loop, and execution environment.
+
+[Agent Tracing](content/agent/agent-tracing.json) reconstructs what happened during a run. An [evaluation harness](content/agent/eval-harness.json) sets up comparable trials and grades outcomes. [Harness Engineering](content/agent/harness-engineering.json) uses that feedback to improve the tools, the context, and the environment in which the agent works.
 
 ## Maintain your own copy
 

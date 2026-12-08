@@ -1,0 +1,29 @@
+{
+  "id": "eval-harness",
+  "title": "Evaluation Harnesses",
+  "subtitle": "Running comparable trials and checking outcomes",
+  "track": "Agent",
+  "date": "2026-01",
+  "summary": "An evaluation harness runs repeatable tasks, collects trajectories, and applies graders to measure agent outcomes.",
+  "sections": [
+    {
+      "heading": "Two harnesses in a trial",
+      "body": "The agent harness runs the model and tools. The evaluation harness selects tasks, prepares the starting state, starts trials, and gathers the resulting traces and artifacts for grading. It can check final answers, changes to the environment, and selected behavior along the way."
+    },
+    {
+      "heading": "Isolate a runtime change",
+      "body": "To test a new context policy, keep the model, task set, starting state, and trial budgets fixed. Repeat trials, inspect the failures, and report any differences in cost or latency. A grader can reject a valid alternate solution, so examine borderline cases with the actual artifacts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "locator": "The structure of an evaluation and the steps on grading, transcripts, and regression suites."
+    }
+  ],
+  "prereqs": [
+    "agent-tracing",
+    "swe-bench"
+  ]
+}

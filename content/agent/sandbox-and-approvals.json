@@ -1,0 +1,39 @@
+{
+  "id": "sandbox-and-approvals",
+  "title": "Sandboxes and Tool Approvals",
+  "subtitle": "Enforcing execution limits and pausing for decisions",
+  "track": "Agent",
+  "date": "2025-05",
+  "summary": "A sandbox limits what a tool can access, and approval gates pause actions that require a decision.",
+  "sections": [
+    {
+      "heading": "Two layers of control",
+      "body": "A tool policy checks the proposed operation and its scope. It can allow the call, decline it, or pause for user input. The sandbox enforces restrictions on the execution process, such as readable or writable paths. Keeping the pending call in run state lets the application show which action is under review."
+    },
+    {
+      "heading": "A local draft and a shared copy",
+      "body": "A document agent can prepare a draft in its writable workspace. The operation to publish that draft can wait for the user’s decision. Editing and publication have different destinations and can have separate policies."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Codex",
+      "url": "https://openai.com/index/introducing-codex/",
+      "locator": "How Codex works and Secure execution in the May 2025 launch."
+    },
+    {
+      "title": "Addendum to o3 and o4-mini system card: Codex",
+      "url": "https://openai.com/index/introducing-codex/#appendix",
+      "pdf": "https://cdn.openai.com/pdf/8df7697b-c1b2-4222-be00-1fd3298f351d/codex_system_card.pdf",
+      "locator": "Page 1 for the isolated cloud environment at launch."
+    },
+    {
+      "title": "Unlocking the Codex harness: how we built the App Server",
+      "url": "https://openai.com/index/unlocking-the-codex-harness/",
+      "locator": "The conversation primitives and the server-initiated approval flow."
+    }
+  ],
+  "prereqs": [
+    "agent-harness"
+  ]
+}

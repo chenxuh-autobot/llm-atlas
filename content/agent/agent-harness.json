@@ -1,0 +1,42 @@
+{
+  "id": "agent-harness",
+  "title": "Agent Harness",
+  "subtitle": "The runtime around a model and its tools",
+  "track": "Agent",
+  "date": "2024-05",
+  "summary": "An agent harness runs the model–tool loop, assembles context, enforces tool permissions, and records what happened.",
+  "sections": [
+    {
+      "heading": "One iteration of the harness",
+      "body": "The runtime builds the next model input from the goal, selected state, and available tools. It handles a proposed call, checks what the tool is allowed to do, records the result, and decides whether to continue or stop. The same model can behave differently when the tools, context, or loop limits change."
+    },
+    {
+      "heading": "Follow a catalog lookup",
+      "body": "For a request to find an article, the model can propose a catalog query. The harness executes the lookup, passes the matching records back, and tracks the remaining tool budget. The interface can display the search progress while the harness owns the execution state. SWE-agent illustrates how the interface presented to a model affects what it can do."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "pdf": "https://arxiv.org/pdf/2405.15793",
+      "locator": "Sections 2–3 for an early example of an agent–computer interface and execution loop."
+    },
+    {
+      "title": "Unlocking the Codex harness: how we built the App Server",
+      "url": "https://openai.com/index/unlocking-the-codex-harness/",
+      "locator": "What’s inside the Codex harness, including the loop, persistence, and tool execution."
+    },
+    {
+      "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems",
+      "url": "https://arxiv.org/abs/2609.00006",
+      "pdf": "https://arxiv.org/pdf/2609.00006",
+      "locator": "Section 2 and Figure 1 for a comparative description of coding-agent harness components."
+    }
+  ],
+  "prereqs": [
+    "agent-loop",
+    "function-calling",
+    "swe-agent"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "context-compaction",
+  "title": "Context Compaction",
+  "subtitle": "Reducing conversation history while preserving task state",
+  "track": "Agent",
+  "date": "2025-09",
+  "summary": "Compaction replaces older context with a concise summary or selected records so work can continue within the context window.",
+  "sections": [
+    {
+      "heading": "What to carry forward",
+      "body": "A compacted context can retain the goal, key decisions, artifact locations, and unresolved questions. Keep references to primary artifacts so later turns can recover details when needed. A persistent session or checkpoint serves a separate role by preserving the run record or recovery state."
+    },
+    {
+      "heading": "Check what the summary lost",
+      "body": "A paper review may have filled several turns with search results. A compacted version can retain the chosen paper, its version, and the sections still to read. If it drops that the selected PDF is a revised edition, the agent may cite a figure number from the wrong version."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "locator": "The compaction and structured note-taking sections under long-horizon work."
+    }
+  ],
+  "prereqs": [
+    "context-engineering"
+  ]
+}

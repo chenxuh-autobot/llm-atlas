@@ -1,0 +1,29 @@
+{
+  "id": "managed-agent-runtime",
+  "title": "Managed Agent Runtime",
+  "subtitle": "Separating session state, the harness, and the sandbox",
+  "track": "Agent",
+  "date": "2026-04",
+  "summary": "A managed runtime can separate the session log, the agent loop, and the environment where tools execute.",
+  "sections": [
+    {
+      "heading": "Three parts with different lifetimes",
+      "body": "In Anthropic’s design, a durable session holds an append-only event log. The harness reads events, chooses what to put in the model context, and routes tool calls. A sandbox supplies the execution environment and files. Keeping these interfaces separate lets one part be replaced while the others retain their state."
+    },
+    {
+      "heading": "Recover the records and the artifacts",
+      "body": "If an execution worker stops during a document task, a new worker can load the durable session. If the original draft existed only inside the old sandbox, the event log may show that it was written without containing the draft itself. Preserving that draft requires durable artifact storage or a recoverable workspace."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scaling Managed Agents: Decoupling the brain from the hands",
+      "url": "https://www.anthropic.com/research/managed-agents",
+      "locator": "Decouple the brain from the hands and the section on the session and context window."
+    }
+  ],
+  "prereqs": [
+    "long-running-agents",
+    "sandbox-and-approvals"
+  ]
+}

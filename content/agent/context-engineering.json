@@ -1,0 +1,29 @@
+{
+  "id": "context-engineering",
+  "title": "Context Engineering",
+  "subtitle": "Selecting what the model sees on each call",
+  "track": "Agent",
+  "date": "2025-09",
+  "summary": "Context engineering selects instructions, tool definitions, observations, and retrieved material for each model call.",
+  "sections": [
+    {
+      "heading": "Assemble a working context",
+      "body": "The harness chooses which information to send for the current decision. It can keep stable instructions, load task-specific procedures on demand, and retrieve individual sources by reference. The full session history and file store can hold substantially more information than one request includes."
+    },
+    {
+      "heading": "An article review example",
+      "body": "To verify a paper’s publication date, the model may need a single bibliographic record and the user’s citation style. The harness can load the full text later if the task moves on to explaining the method. The value of a piece of context depends on the next decision."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "locator": "The anatomy of effective context and the discussion of retrieval at runtime."
+    }
+  ],
+  "prereqs": [
+    "agent-harness",
+    "memgpt"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "durable-agent-execution",
+  "title": "Durable Execution and Checkpoints",
+  "subtitle": "Resuming an interrupted run from persisted state",
+  "track": "Agent",
+  "date": "2024-08",
+  "summary": "Durable execution persists run state so an interrupted agent can resume from a known point.",
+  "sections": [
+    {
+      "heading": "What a checkpoint records",
+      "body": "A checkpoint can save the current step, completed results, and pending work under a stable run identifier. A replacement worker loads the saved state and continues from the framework’s recovery boundary. Some frameworks replay part of a step, so a recorded conversation alone gives limited recovery guarantees."
+    },
+    {
+      "heading": "Recover from a timeout",
+      "body": "Suppose a tool writes a draft bibliography and the worker stops before it records success. A retry can check for a result with the same operation ID or write to the same versioned destination. This makes the write idempotent, so replaying it produces one draft. The checkpoint and the external result can fail independently."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LangGraph v0.2: Increased customization with new checkpointer libraries",
+      "url": "https://www.langchain.com/blog/langgraph-v0-2",
+      "locator": "The v0.2 release and the description of persistence, recovery, and interrupts."
+    },
+    {
+      "title": "LangGraph Documentation · Fault tolerance",
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "locator": "How retries work and how to handle replay and side effects."
+    }
+  ],
+  "prereqs": [
+    "agent-harness"
+  ]
+}

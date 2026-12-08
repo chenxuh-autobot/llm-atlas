@@ -1,0 +1,33 @@
+{
+  "id": "agent-tracing",
+  "title": "Agent Tracing",
+  "subtitle": "Reconstructing a run from model and tool events",
+  "track": "Agent",
+  "date": "2025-03",
+  "summary": "A trace links model calls, tool operations, and outcomes so developers can inspect an agent run.",
+  "sections": [
+    {
+      "heading": "A run and its spans",
+      "body": "A trace groups events for one run. Each span records a step such as a model call or tool invocation, with timing and status. A tool name and result status often explain a failure without retaining the full payload. An evaluation can use traces to investigate how a score was produced."
+    },
+    {
+      "heading": "Find the first point of failure",
+      "body": "A reading-list agent reports that it found no papers. A trace can show whether it submitted an empty query, the catalog returned no matches, or the tool timed out. Those outcomes look similar in the final answer and point to different fixes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "New tools for building agents",
+      "url": "https://openai.com/index/new-tools-for-building-agents/",
+      "locator": "The Agents SDK section on tracing and inspecting a workflow."
+    },
+    {
+      "title": "OpenAI Agents SDK · Tracing",
+      "url": "https://openai.github.io/openai-agents-python/tracing/",
+      "locator": "Traces, spans, and sensitive data controls."
+    }
+  ],
+  "prereqs": [
+    "agent-harness"
+  ]
+}

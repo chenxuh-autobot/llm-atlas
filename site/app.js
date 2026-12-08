@@ -56,6 +56,11 @@ const agentTopics = {
   tools: {label:'Tools and Protocols', entries:[
     'toolformer', 'gorilla', 'rewoo', 'function-calling', 'mcp', 'agent-skills'
   ]},
+  harness: {label:'Harness and Runtime', entries:[
+    'agent-harness', 'durable-agent-execution', 'agent-tracing', 'sandbox-and-approvals',
+    'context-engineering', 'context-compaction', 'long-running-agents', 'eval-harness',
+    'harness-engineering', 'managed-agent-runtime'
+  ]},
   'multi-agent': {label:'Multi-Agent Systems', entries:[
     'camel', 'autogen', 'magentic-one', 'a2a'
   ]},

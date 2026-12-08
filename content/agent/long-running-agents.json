@@ -1,0 +1,34 @@
+{
+  "id": "long-running-agents",
+  "title": "Long-Running Agent Harnesses",
+  "subtitle": "Handing off work across context windows",
+  "track": "Agent",
+  "date": "2025-11",
+  "summary": "A long-running harness breaks work into verifiable increments and hands off task state across sessions.",
+  "sections": [
+    {
+      "heading": "Initialize, work, and hand off",
+      "body": "An initialization pass can establish a checklist and the starting state. A working session completes one increment, verifies the output, and records evidence and remaining work. A later session can start with the checklist, handoff notes, and artifacts, even if it has a fresh context window."
+    },
+    {
+      "heading": "Resume a reading guide",
+      "body": "One session can compile citations and record which links it verified. The next confirms the open questions and writes one section. A later evaluator can check the claims against the cited papers and identify what still needs revision."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "locator": "Environment management and Getting up to speed for initialization, progress records, and verification."
+    },
+    {
+      "title": "Harness design for long-running application development",
+      "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+      "locator": "The planner, generator, and evaluator roles in a long-running application case study."
+    }
+  ],
+  "prereqs": [
+    "durable-agent-execution",
+    "context-compaction"
+  ]
+}

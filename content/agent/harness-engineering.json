@@ -1,0 +1,35 @@
+{
+  "id": "harness-engineering",
+  "title": "Harness Engineering",
+  "subtitle": "Improving the agent’s operating environment through feedback",
+  "track": "Agent",
+  "date": "2026-02",
+  "summary": "Harness engineering improves an agent’s tools, context, and feedback so it can complete and verify work more reliably.",
+  "sections": [
+    {
+      "heading": "Make knowledge discoverable and rules checkable",
+      "body": "In OpenAI’s Codex case study, a short repository guide points to maintained documentation. Programmatic checks enforce important project rules, and verification tools let the agent inspect the behavior it changed. Instructions carry the intent, while checks provide concrete feedback on the result."
+    },
+    {
+      "heading": "Turn failures into improvements",
+      "body": "If an agent repeatedly adds an atlas entry with a broken link, the team can add a link check and point its error message to the relevant schema. Run the same task set again to see which failures disappeared and whether the change introduced unnecessary steps."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Harness engineering: leveraging Codex in an agent-first world",
+      "url": "https://openai.com/index/harness-engineering/",
+      "locator": "The repository knowledge base, application legibility, and mechanical checks."
+    },
+    {
+      "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems",
+      "url": "https://arxiv.org/abs/2609.00006",
+      "pdf": "https://arxiv.org/pdf/2609.00006",
+      "locator": "Sections 2 and 15 for the taxonomy and scope of the source-code comparison."
+    }
+  ],
+  "prereqs": [
+    "eval-harness",
+    "long-running-agents"
+  ]
+}
