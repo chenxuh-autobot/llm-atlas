@@ -1,6 +1,7 @@
 import {tracks, esc, marker, topic, external} from './shared.js';
 import {renderGraph} from './graph.js';
 import {chartsPage, timelineModelPage, timelineTracks} from './charts.js';
+import {isLossSeries, lossChartsPage, lossPageTitle} from './loss-charts.js';
 
 const main = document.querySelector('main');
 document.querySelector('.skip').onclick = event => {
@@ -214,6 +215,9 @@ function route() {
   if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all',topicId);
   else if(page==='entry' && byId.has(arg)){label=byId.get(arg).title;showEntry(byId.get(arg));}
   else if(page==='history'){tab='history';label='Milestones';showHistory();}
+  else if(page==='charts' && arg==='LLM' && isLossSeries(topicId)){
+    tab='charts'; label=lossPageTitle(topicId); lossChartsPage(main,topicId);
+  }
   else if(page==='charts'){
     const track = timelineTracks.find(id=>id === arg?.toUpperCase()) || 'LLM';
     tab='charts'; label=track+' Model Timeline'; stopPage=chartsPage(main,timelines,track);

@@ -1,4 +1,5 @@
-import {tracks, esc, topic, external} from './shared.js';
+import {tracks, esc, topic, external, exportPlot} from './shared.js';
+import {lossLinks} from './loss-charts.js';
 
 export const timelineTracks = ['LLM', 'VLM', 'VLA'];
 const utcDate = date => Date.parse(date.length === 7 ? date + '-01' : date);
@@ -139,39 +140,13 @@ function sourceLinks(model) {
     (model.sizeUrl && model.sizeUrl!==model.url ? external(model.sizeUrl,'Parameter source','textlink') : '');
 }
 
-async function exportPlot(svg,name) {
-  const clone=svg.cloneNode(true);
-  clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
-  const images = [...clone.querySelectorAll('.brand-mark')];
-  const logos = new Map();
-  for (const image of images) {
-    const url = image.getAttribute('href');
-    if (!logos.has(url)) logos.set(url,fetch(url).then(async response=>{
-      if (!response.ok) throw new Error('Could not load '+url);
-      const blob = await response.blob();
-      return new Promise((resolve,reject)=>{
-        const reader = new FileReader();
-        reader.onload = ()=>resolve(reader.result);
-        reader.onerror = ()=>reject(reader.error);
-        reader.readAsDataURL(blob);
-      });
-    }));
-  }
-  await Promise.all(images.map(async image=>image.setAttribute('href',await logos.get(image.getAttribute('href')))));
-  const file=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));
-  const anchor=document.createElement('a');
-  anchor.href=file;
-  anchor.download='model-atlas-'+name+'.svg';
-  anchor.click();
-  setTimeout(()=>URL.revokeObjectURL(file),10000);
-}
-
 export function chartsPage(main, modelsByTrack, track) {
   const models = modelsByTrack[track].filter(model=>track!=='LLM' || model.representative);
   const labs = [...new Set(models.map(m=>m.organization))].sort((a,b)=>a.localeCompare(b));
   const years = [...new Set(models.map(m=>m.date.slice(0,4)))].reverse();
   main.innerHTML = `<header class="hero timeline-hero"><div><h1>${track} Model Timeline</h1><p>${track==='LLM'?'Representative language models':esc(tracks[track].name)} by release date and total parameter count.</p></div>
     <nav class="timeline-tabs tabs" aria-label="Model timelines">${timelineTracks.map(id=>`<a class="tab ${id===track?'on':''}" href="#/charts/${id}" ${id===track?'aria-current="page"':''}>${id}</a>`).join('')}</nav></header>
+    ${track==='LLM'?lossLinks():''}
     <figure class="chartbox timeline" id="chart-${track}" aria-label="${track} model timeline">
       <div class="timeline-toolbar">
         <label>Developer<select id="timeline-lab" aria-label="Developer"><option value="">All developers</option>${labs.map(lab=>`<option>${esc(lab)}</option>`).join('')}</select></label>

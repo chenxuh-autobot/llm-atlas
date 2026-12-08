@@ -24,3 +24,30 @@ export function topic(id) { return '#/entry/' + encodeURIComponent(id); }
 export function external(url, label, className = 'source-btn') {
   return `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 }
+
+export async function exportPlot(svg,name) {
+  const clone=svg.cloneNode(true);
+  clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
+  const images = [...clone.querySelectorAll('.brand-mark')];
+  const logos = new Map();
+  for (const image of images) {
+    const url = image.getAttribute('href');
+    if (!logos.has(url)) logos.set(url,fetch(url).then(async response=>{
+      if (!response.ok) throw new Error('Could not load '+url);
+      const blob = await response.blob();
+      return new Promise((resolve,reject)=>{
+        const reader = new FileReader();
+        reader.onload = ()=>resolve(reader.result);
+        reader.onerror = ()=>reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }));
+  }
+  await Promise.all(images.map(async image=>image.setAttribute('href',await logos.get(image.getAttribute('href')))));
+  const file=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));
+  const anchor=document.createElement('a');
+  anchor.href=file;
+  anchor.download='model-atlas-'+name+'.svg';
+  anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(file),10000);
+}

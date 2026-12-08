@@ -147,6 +147,8 @@ The timeline uses the publicly documented release, paper, or checkpoint date ide
 
 The [timeline catalog](content/timelines) groups variant records by developer and model family. Each release has an `organization`, `family`, `date`, `dateBasis`, source `url`, and a list of `models`. Each variant has a `name` and `parametersB` in billions. Add `representative: true` to include a variant in the curated LLM chart. Add `activeB`, `sizeUrl`, `report`, `pdf`, or a knowledge `entry` ID when available. A variant can specify `tracks` when it fits more than one chart.
 
+The LLM timeline also links to separate [OpenAI](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM/openai) and [Anthropic](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM/anthropic) pretraining loss charts. Their data and dates come from [OpenAI's published chart](https://openai.com/index/perplexity-and-intelligence/) and [Anthropic's Figure 1](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier). Each lab measures loss on its own codebase, with a separate scale. Released and unreleased checkpoints are marked separately.
+
 ## License
 
 Original code and study notes are under the [MIT License](LICENSE). Linked papers retain their respective licenses. The graph layout uses [Dagre 3.1.4](site/vendor/dagre/LICENSE), bundled with the site.
