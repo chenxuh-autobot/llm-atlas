@@ -1,0 +1,35 @@
+{
+  "id": "glm-4-5-mid-training",
+  "title": "GLM-4.5 Mid-Training",
+  "subtitle": "Building cross-file, reasoning, and long-context capabilities before assistant tuning",
+  "track": "LLM",
+  "date": "2025-08",
+  "summary": "The GLM-4.5 report, coauthored by Jie Tang, describes a dedicated mid-training curriculum between broad pretraining and expert post-training. It changes both the data fed to the model and how much of each example the model can see.",
+  "sections": [
+    {
+      "heading": "Repository-level and synthetic reasoning data",
+      "body": "In the repository-level stage, the team places related files, issues, and changes into shared contexts so a prediction can draw on evidence spread across files. Sequence length increases from 4K in pretraining to 32K in mid-training. A reasoning stage adds synthesized solutions for math, science, and coding tasks."
+    },
+    {
+      "heading": "Longer sequences and multi-step traces",
+      "body": "A later stage increases maximum sequence length from 32K to 128K and raises the sampling rate for long documents. It adds synthetic agent trajectories. The report also describes best-fit packing during mid-training to reduce truncation of long code and reasoning examples.",
+      "formula": "Maximum training sequence length: 4,096 → 32,768 → 131,072"
+    },
+    {
+      "heading": "Reading the stages together",
+      "body": "Figure 3 explains how the base checkpoint acquires experience with these data and context patterns. Section 3 then describes separate expert-model training and integration through self-distillation. A synthetic trajectory in the mid-training corpus and a rollout used for a later reward update serve different training roles."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+      "url": "https://arxiv.org/abs/2508.06471",
+      "pdf": "https://arxiv.org/pdf/2508.06471",
+      "locator": "Sections 2.2–2.4 and Figure 3 for the stages and sequence lengths, and Section 3 for expert post-training."
+    }
+  ],
+  "prereqs": [
+    "mid-training",
+    "llama3"
+  ]
+}

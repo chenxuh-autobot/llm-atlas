@@ -1,0 +1,34 @@
+{
+  "id": "olmo2-mid-training",
+  "title": "OLMo 2 and the Dolmino Mix",
+  "subtitle": "Switching the data curriculum while annealing the learning rate",
+  "track": "LLM",
+  "date": "2025-01",
+  "summary": "OLMo 2 separates a long broad pretraining run from shorter continuations on a more selective mixture. Its report documents both the data used during mid-training and experiments that compare different mixtures.",
+  "sections": [
+    {
+      "heading": "A new mixture for the tail of base training",
+      "body": "Dolmino Mix 1124 combines more selectively filtered web text, academic and reference material, instruction data, and math data including synthetic examples. During this stage, the authors linearly reduce the learning rate to zero. The report estimates the stage at 5–10% of training FLOPs for its recipe."
+    },
+    {
+      "heading": "Small continuations as experiments",
+      "body": "The team tests candidate mixtures using short continuations called microanneals. Starting from a common checkpoint makes it easier to compare mixture design before committing to a final run. Table 13 gives composition by mixture, while Section 4.5 describes how weights from multiple continuations are averaged."
+    },
+    {
+      "heading": "How to read the checkpoint names",
+      "body": "The mixture first changes the base model. The report then describes separate instruction tuning, preference tuning, and reinforcement learning for OLMo 2-Instruct. Compare base checkpoints when studying the effect of the targeted mixture."
+    }
+  ],
+  "sources": [
+    {
+      "title": "2 OLMo 2 Furious",
+      "url": "https://arxiv.org/abs/2501.00656",
+      "pdf": "https://arxiv.org/pdf/2501.00656",
+      "locator": "Stage 2 in Section 2.3, Table 5, Sections 4.1–4.5, and the separate post-training recipe in Section 5."
+    }
+  ],
+  "prereqs": [
+    "mid-training",
+    "olmo"
+  ]
+}

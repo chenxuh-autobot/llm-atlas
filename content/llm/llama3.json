@@ -15,6 +15,10 @@
       "body": "The model uses a vocabulary of about 128,000 tokens and eight key-value heads. The vocabulary determines the output classifier’s width, while grouped-query attention limits the number of cached key-value heads. The two decisions have different implications for memory and throughput."
     },
     {
+      "heading": "A late-pretraining context curriculum",
+      "body": "The 405B run extended the training context from 8K to 128K in six steps, with roughly 800 billion tokens in the long-context stage. The report places this work under continued pretraining. GLM-4.5 describes a related progression under mid-training. Both reports show why the useful context length depends on the curriculum as well as the configured window."
+    },
+    {
       "heading": "How to read the model family",
       "body": "Separate the base checkpoint’s pretraining, the extension of context length, and later post-training. An evaluation of an instruction-tuned checkpoint reflects both the base model and the training stages that adapted it."
     }

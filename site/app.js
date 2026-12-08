@@ -11,30 +11,30 @@ const survey = 'https://arxiv.org/abs/2303.18223v19';
 const glass = '<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>';
 const trackUrl = t=>t==='all'?'#/':'#/track/'+t;
 const llmTopics = {
-  'Foundations and tokenization': [
-    'kneser-ney', 'lstm', 'nplm', 'word2vec', 'seq2seq', 'alignment', 'bpe', 'sentencepiece', 'elmo'
-  ],
-  'Attention and architecture': [
-    'transformer', 'ffn', 'moe', 'transformer-xl', 'rmsnorm', 'mqa', 'swiglu',
-    'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral', 'attention', 'attention-masks',
+  basics: {label:'Basic Concepts', entries:[
+    'kneser-ney', 'nplm', 'word2vec', 'bpe', 'sentencepiece', 'lm-head', 'attention',
+    'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'speculative-decoding',
+    'flashattention', 'pagedattention', 'cot', 'test-time-compute', 'mmlu', 'helm', 'gpqa', 'pass-at-k'
+  ]},
+  architecture: {label:'Model Architecture', entries:[
+    'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
+    'rmsnorm', 'mqa', 'swiglu', 'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral',
     'transformer-normalization'
-  ],
-  'Pretraining and scale': [
-    'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm',
-    'llama', 'olmo', 'dclm', 'gpt4', 'lm-head', 'causal-lm', 'llama3'
-  ],
-  'Training and serving systems': [
-    'megatron-lm', 'zero', 'gshard', 'flashattention', 'pagedattention', 'speculative-decoding',
-    'decoding', 'kv-cache'
-  ],
-  'Fine-tuning and alignment': [
+  ]},
+  pretraining: {label:'Pretraining', entries:[
+    'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm', 'llama', 'olmo',
+    'dclm', 'gpt4', 'llama3', 'megatron-lm', 'zero', 'gshard'
+  ]},
+  'mid-training': {label:'Mid-Training', entries:[
+    'adaptive-pretraining', 'mid-training', 'olmo2-mid-training',
+    'glm-4-5-mid-training', 'glm-5-mid-training'
+  ]},
+  'post-training': {label:'Post-Training', entries:[
     'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath',
-    'sft', 'on-policy-distillation', 'galore'
-  ],
-  'Reasoning and evaluation': [
-    'cot', 'deepseek-r1', 'test-time-compute', 'qwen3', 'mmlu', 'helm', 'gpqa', 'rlvr', 'pass-at-k'
-  ]
+    'sft', 'on-policy-distillation', 'galore', 'deepseek-r1', 'qwen3', 'rlvr'
+  ]}
 };
+const llmTopicUrl = id => trackUrl('LLM') + '/' + id;
 let entries, byId, repo, branch, papers, stopGraph;
 
 function indexPapers() {
@@ -55,11 +55,19 @@ function tabs(track) {
   return `<div class="tabs" role="group" aria-label="Filter by track">${['all',...Object.keys(tracks)].map(t=>
     `<a class="tab ${t===track?'on':''}" href="${trackUrl(t)}" ${t===track?'aria-current="true"':''}>${t==='all'?'Overview':t}</a>`).join('')}</div>`;
 }
-function showMap(track) {
-  let subset = entries.filter(n=>track==='all'||n.track===track);
+function showMap(track, topicId) {
+  const trackEntries = entries.filter(entry=>track==='all'||entry.track===track);
+  const selected = track === 'LLM' && Object.hasOwn(llmTopics, topicId) ? topicId : '';
+  function entriesForTopic(id) {
+    const topicEntries = llmTopics[id]?.entries;
+    return topicEntries ? trackEntries.filter(entry=>topicEntries.includes(entry.id)) : trackEntries;
+  }
+  let subset = entriesForTopic(selected);
   const topicFilter = track === 'LLM' ? `<label class="topic-filter">Topic
     <select id="llm-topic"><option value="">All LLM topics</option>
-    ${Object.keys(llmTopics).map(name=>`<option>${esc(name)}</option>`).join('')}</select></label>` : '';
+    ${Object.entries(llmTopics).map(([id, group])=>
+      `<option value="${id}" ${id===selected?'selected':''}>${esc(group.label)}</option>`
+    ).join('')}</select></label>` : '';
   main.innerHTML=`<header class="hero"><div><h1>Foundation Model Atlas</h1><p>Trace how language models evolved and how they came to work with images, actions, and tools.</p></div>
     <div class="stats"><div><strong>${entries.length}</strong><span>Entries</span></div><div><strong>${Object.keys(tracks).length}</strong><span>Tracks</span></div><div><strong>${papers.length}</strong><span>References</span></div></div></header>
     ${topicFilter}
@@ -70,7 +78,7 @@ function showMap(track) {
     <section class="routes"><h2>Explore by Track</h2><div class="route-grid">${Object.entries(tracks).map(([key,t])=>
       `<a class="route-card" href="${trackUrl(key)}">${marker(key)}<strong>${t.name}</strong><small>${t.detail}</small></a>`).join('')}</div></section>`;
   const graphArea = main.querySelector('.graph-area');
-  stopGraph = renderGraph(graphArea, entries, track);
+  stopGraph = renderGraph(graphArea, subset, track);
   const input=document.getElementById('entry-search');
   const list=main.querySelector('.index-list');
   const update=()=>{
@@ -84,8 +92,9 @@ function showMap(track) {
   const filter = document.getElementById('llm-topic');
   if (filter) {
     filter.onchange = () => {
-      const ids = llmTopics[filter.value];
-      subset = entries.filter(entry => entry.track === track && (!ids || ids.includes(entry.id)));
+      subset = entriesForTopic(filter.value);
+      const url = filter.value ? llmTopicUrl(filter.value) : trackUrl(track);
+      history.replaceState(history.state, '', url);
       stopGraph?.();
       stopGraph = renderGraph(graphArea, subset, track);
       update();
@@ -100,7 +109,9 @@ function showEntry(n) {
   const before=n.prereqs.map(id=>byId.get(id)), after=entries.filter(item=>item.prereqs.includes(n.id));
   const path='content/'+n.track.toLowerCase()+'/'+n.id+'.json';
   const edit=repo+'/edit/'+branch+'/'+path;
-  main.innerHTML=`<div class="breadcrumb"><a href="#/">Knowledge Map</a><span>/</span><a href="${trackUrl(n.track)}">${n.track} · ${tracks[n.track].name}</a><span>/</span><span>${esc(n.title)}</span></div>
+  const group = n.track === 'LLM' && Object.entries(llmTopics).find(([, group])=>group.entries.includes(n.id));
+  const groupLink = group ? `<a href="${llmTopicUrl(group[0])}">${esc(group[1].label)}</a><span>/</span>` : '';
+  main.innerHTML=`<div class="breadcrumb"><a href="#/">Knowledge Map</a><span>/</span><a href="${trackUrl(n.track)}">${n.track} · ${tracks[n.track].name}</a><span>/</span>${groupLink}<span>${esc(n.title)}</span></div>
     <div class="detail-layout"><article><header class="article-head"><div class="meta">${marker(n.track)}<span class="date">First released · ${n.date}</span></div>
     <h1>${esc(n.title)}</h1><p class="subtitle">${esc(n.subtitle)}</p><p class="lede">${esc(n.summary)}</p></header>
     ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2>
@@ -134,9 +145,9 @@ function showPapers() {
 
 function route() {
   stopGraph?.();stopGraph=null;
-  const [page,arg]=location.hash.slice(1).split('/').filter(Boolean);
+  const [page,arg,topicId]=location.hash.slice(1).split('/').filter(Boolean);
   let tab='map',label='Foundation Model Atlas';
-  if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all');
+  if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all',topicId);
   else if(page==='entry' && byId.has(arg)){label=byId.get(arg).title;showEntry(byId.get(arg));}
   else if(page==='history'){tab='history';label='Milestones';showHistory();}
   else if(page==='charts'){tab='charts';label='Model Timelines';chartsPage(main,entries);}

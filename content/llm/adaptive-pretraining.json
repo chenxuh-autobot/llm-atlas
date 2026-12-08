@@ -1,0 +1,33 @@
+{
+  "id": "adaptive-pretraining",
+  "title": "Domain- and Task-Adaptive Pretraining",
+  "subtitle": "Continuing a language-modeling objective on more relevant text",
+  "track": "LLM",
+  "date": "2020-04",
+  "summary": "Gururangan et al. study how a broad pretrained RoBERTa checkpoint adapts when its masked language modeling continues on text drawn from a target domain or task. This is an earlier example of multi-stage pretraining.",
+  "sections": [
+    {
+      "heading": "Domain adaptation versus task adaptation",
+      "body": "Domain-adaptive pretraining uses larger, unlabeled corpora such as research papers, news, or reviews. Task-adaptive pretraining uses the unlabeled training inputs for a particular task. In the study, the model then learns a classifier from task labels after the adaptive language modeling stage."
+    },
+    {
+      "heading": "A concrete distinction",
+      "body": "Consider a classifier for research-paper abstracts. Continuing to predict masked tokens on papers from the relevant field is domain adaptation. Predicting masked tokens on unlabeled abstracts from the actual training set is task adaptation. Learning to assign the correct class to each abstract adds supervised training."
+    },
+    {
+      "heading": "Where the connection to mid-training lies",
+      "body": "This study tests a change in training data while preserving a language modeling objective during adaptation. Modern LLM reports often use the term mid-training for a broader design that can also change context length and data composition before assistant post-training."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Don't Stop Pretraining: Adapt Language Models to Domains and Tasks",
+      "url": "https://arxiv.org/abs/2004.10964",
+      "pdf": "https://arxiv.org/pdf/2004.10964",
+      "locator": "Sections 3–4 and Table 5."
+    }
+  ],
+  "prereqs": [
+    "bert"
+  ]
+}

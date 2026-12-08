@@ -1,0 +1,51 @@
+{
+  "id": "mid-training",
+  "title": "Mid-Training",
+  "subtitle": "A targeted base-model stage between broad pretraining and post-training",
+  "track": "LLM",
+  "date": "2025-01",
+  "summary": "Mid-training starts from an existing base-model checkpoint and applies a targeted curriculum before the main assistant post-training pipeline. Teams use the stage to change what the base model can learn from or sustain, such as denser technical text, longer contexts, or traces that span several steps.",
+  "sections": [
+    {
+      "heading": "What changes at this stage",
+      "body": "Broad pretraining learns from diverse data at scale. During mid-training, teams can reweight domains, include synthetic reasoning or task traces, change packing and maximum example length, or adjust the learning-rate schedule. For decoder language models, token prediction can remain the training objective. Some recipes include instruction-formatted data, so the sample format alone does not tell you which stage it belongs to."
+    },
+    {
+      "heading": "A worked example across the three stages",
+      "body": "Think of a model that should answer questions about a repository. Broad pretraining provides general language and code exposure. A mid-training curriculum can then place related files and documentation together in long sequences, allowing prediction to depend on information across files. In later instruction fine-tuning, a prompt with the same documentation can be paired with a desired assistant response. Reinforcement learning may add feedback on the produced response."
+    },
+    {
+      "heading": "How to attribute a gain",
+      "body": "Save checkpoints before and after mid-training. Compare the mid-trained checkpoint against continued training on the original data mix from the same starting point, with a matched compute budget and evaluation settings. Report both the targeted skills and general capabilities. If only the final assistant is evaluated, its score combines the effects of all prior stages."
+    },
+    {
+      "heading": "How teams draw the boundary",
+      "body": "OLMo 2 calls its targeted annealing stage mid-training. GLM-4.5 uses the term for several intermediate phases including context extension. The Llama 3 report places its long-context curriculum within pretraining. When comparing reports, record the checkpoint, data mix, objective, schedule, and whether the output is a base or assistant model."
+    }
+  ],
+  "sources": [
+    {
+      "title": "2 OLMo 2 Furious",
+      "url": "https://arxiv.org/abs/2501.00656",
+      "pdf": "https://arxiv.org/pdf/2501.00656",
+      "locator": "Sections 2.3–2.4 and 4 for targeted annealing and Section 5 for assistant post-training."
+    },
+    {
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+      "url": "https://arxiv.org/abs/2508.06471",
+      "pdf": "https://arxiv.org/pdf/2508.06471",
+      "locator": "Section 2.3 and Figure 3 for the curriculum, and Section 3 for subsequent post-training."
+    },
+    {
+      "title": "The Llama 3 Herd of Models",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "pdf": "https://arxiv.org/pdf/2407.21783",
+      "locator": "Section 3.4.2 calls the extension to 128K continued pretraining."
+    }
+  ],
+  "prereqs": [
+    "causal-lm",
+    "adaptive-pretraining",
+    "dclm"
+  ]
+}

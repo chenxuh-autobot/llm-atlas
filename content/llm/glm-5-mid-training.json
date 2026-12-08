@@ -1,0 +1,40 @@
+{
+  "id": "glm-5-mid-training",
+  "title": "GLM-5 Mid-Training",
+  "subtitle": "Scaling the long-context curriculum by sequence length and token budget",
+  "track": "LLM",
+  "date": "2026-02",
+  "summary": "GLM-5 extends the GLM-4.5 recipe with a staged context curriculum. The technical report lists both the maximum sequence length and the amount of training data at each step.",
+  "sections": [
+    {
+      "heading": "Read context length and token budget separately",
+      "body": "The report describes three mid-training stages. The first uses 1 trillion tokens at a 32K context limit, the second uses 500 billion at 128K, and the third uses 50 billion at 200K. The context limit describes an individual example. The budget describes all the tokens processed in the stage.",
+      "formula": "Context limit     Stage budget\n32K               1T tokens\n128K              500B tokens\n200K              50B tokens"
+    },
+    {
+      "heading": "Constructing useful long examples",
+      "body": "The team curates long natural documents and constructs synthetic examples with dependencies that span more of the sequence. It also increases the sampling rate of long documents and synthetic trajectories in later stages. A large context window is most useful when training examples contain information that needs to be connected across it."
+    },
+    {
+      "heading": "A separately budgeted stage",
+      "body": "Z.ai’s 2026 interim report describes allocating compute separately for mid-training, with the goals of improving the density of knowledge, extending effective context, and preparing the model for tool use and long tasks. The GLM-5 numbers are one reported curriculum. Comparing stage budgets across different models also requires looking at model size and training cost per token."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+      "url": "https://arxiv.org/abs/2602.15763",
+      "pdf": "https://arxiv.org/pdf/2602.15763",
+      "locator": "Figure 5, Section 2.3 for the context and token curriculum, and Section 3 for post-training."
+    },
+    {
+      "title": "Z.AI Co., Ltd. 2026 Interim Report",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf",
+      "pdf": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf#page=19",
+      "locator": "Glossary entry on printed page 9 and Management Discussion and Analysis on printed page 18."
+    }
+  ],
+  "prereqs": [
+    "glm-4-5-mid-training"
+  ]
+}
