@@ -49,9 +49,9 @@ h1 {font:600 clamp(38px,4.1vw,65px)/1.18 var(--serif);letter-spacing:-.045em}
 .count,.date,.track,.eyeline,.section-label,.axis-label {font-family:var(--mono);font-variant-numeric:tabular-nums}
 .count,.date {font-size:13px;color:var(--muted)}
 .graph-area {position:relative;isolation:isolate;background-color:#f6f7ef;background-image:radial-gradient(#cad5c5 .8px,transparent .9px);background-size:15px 15px}
-.graph-scroll {overflow:auto;height:clamp(368px,49vh,530px);overscroll-behavior:contain}
-.canvas-svg {display:block;width:100%;height:100%}
-.graph-tools {position:absolute;bottom:12px;right:14px;border:1px solid var(--line);background:var(--panel);border-radius:5px;display:flex;align-items:center;box-shadow:0 2px 5px #20342b0a}
+.graph-scroll {overflow:auto;height:clamp(370px,min(78vh,var(--drawing-height,700px)),760px);overscroll-behavior:contain}
+.canvas-svg {display:block;margin-inline:auto;width:100%;height:100%}
+.graph-tools {flex:none;border:1px solid var(--line);background:var(--panel);border-radius:5px;display:flex;align-items:center}
 .graph-tools button {font:17px var(--mono);background:transparent;border:0;padding:7px 9px}
 .graph-tools button:last-child {font:13px var(--sans);border-left:1px solid var(--line)}
 .graph-tools button:hover {background:#edf1e8}
@@ -64,12 +64,19 @@ h1 {font:600 clamp(38px,4.1vw,65px)/1.18 var(--serif);letter-spacing:-.045em}
 .track[data-track="Agent"] i {border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .mapfoot small {font-size:13px;color:var(--muted)}
 .node {cursor:pointer}
-.node .node-title,.node .node-date {paint-order:stroke;stroke:#f6f7ef;stroke-width:5px;stroke-linejoin:round}
+.node-card {fill:var(--panel);stroke-opacity:.5;stroke-width:1.15}
 .node-title {font:600 17px var(--serif);fill:var(--ink)}
 .node-date {font:12px var(--mono);fill:var(--muted)}
-.node .halo {transition:opacity .15s}
-.node:hover .halo,.node:focus .halo {opacity:.38}
-.node:hover .node-title,.node:focus .node-title {text-decoration:underline}
+.edge {fill:none;pointer-events:none}
+.edge-gap {stroke:#f6f7ef;stroke-width:7;stroke-linejoin:round}
+.edge-line {stroke-width:1.65;stroke-opacity:.78;stroke-linejoin:round}
+.reading-node .edge:not(.incident) {opacity:.11}
+.reading-node .edge.incident .edge-line {stroke-width:2.7;stroke-opacity:1}
+.reading-node .node:not(.near) {opacity:.45}
+.reading-node .near .node-card {stroke-opacity:1}
+.node:hover .node-card,.node:focus .node-card {stroke-width:2.2}
+.graph-scroll {cursor:grab}
+.graph-scroll:active {cursor:grabbing}
 .searchbar {display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:white;color:var(--muted)}
 .searchbar input {border:0;background:transparent;outline:0;width:100%;min-width:0;font-size:14px}
 .searchbar:focus-within {outline:2px solid var(--green)}
@@ -161,7 +168,7 @@ td a {color:var(--green);text-decoration:underline}
  .maphead,.indexhead{min-height:0;padding:13px 15px}
  .maphead{flex-direction:row;align-items:center;flex-wrap:wrap}
  .tab{padding:5px 7px;font-size:13px}
- .graph-scroll{height:330px}
+ .graph-scroll{height:clamp(375px,55svh,520px)}
  .mapfoot{padding:10px 14px}
  .index-panel{border-left:0;border-top:1px solid var(--line)}
  .index-panel .index-list{height:auto;max-height:285px;flex:none}
@@ -181,7 +188,7 @@ td a {color:var(--green);text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:761px){.index-panel{contain:size}}
-.graph-tools{top:10px;bottom:auto}
+.mapfoot{flex-wrap:wrap}
 .history {margin-bottom:36px}
 .epoch {display:grid;grid-template-columns:minmax(95px,14%) 1fr;gap:20px;border-top:1px solid var(--line);padding:18px 0}
 .epoch h2 {font:normal 37px var(--serif);color:var(--green)}
@@ -191,3 +198,5 @@ td a {color:var(--green);text-decoration:underline}
 .event:hover b {text-decoration:underline}
 .event small {display:block;color:var(--muted);font-size:14px}
 @media(max-width:760px){.epoch{display:block}.epoch h2{font-size:28px}.event{grid-template-columns:42px 47px minmax(0,1fr);gap:8px}.mast nav{gap:20px}}
+.graph-tools .link-toggle {font:13px var(--sans);border-right:1px solid var(--line)}
+.link-toggle[aria-pressed="true"] {background:#e0eade;color:var(--green)}

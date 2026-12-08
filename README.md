@@ -15,7 +15,7 @@
 | VLA | 如何把一句指令和相机观察转换成动作？ | [RT-1](content/vla/rt1.json) → [RT-2](content/vla/rt2.json) → [OpenVLA](content/vla/openvla.json) |
 | Agent | 外部检索、工具结果和环境反馈怎样进入下一步决策？ | [RAG](content/agent/rag.json) → [ReAct](content/agent/react.json) → [Reflexion](content/agent/reflexion.json) |
 
-总览画出精选节点。实线表示直接先修关系，虚线表示中间条目已折叠。选择路线可浏览该路线的全部节点。跨路线的前后关系列在详情页中。技术年表按论文月份排列，适合从头通读。预习时可以先看条目的问题与先修知识，复习时可以先做自测，再展开答案、对照论文定位。
+总览画出精选节点。实线表示直接先修关系，虚线表示中间条目已折叠。默认显示主干路径。打开「全部连线」可查看跨级的先修关系；悬停或用 Tab 聚焦节点可高亮相连的路径。可拖动画布或使用「全图」缩放。选择路线可浏览该路线的全部节点。跨路线的前后关系列在详情页中。技术年表按论文月份排列，适合从头通读。预习时可以先看条目的问题与先修知识，复习时可以先做自测，再展开答案、对照论文定位。
 
 LLM 主线参考 Zhao 等人的综述 v19。图 2 讨论语言模型的发展阶段，第 4–7 节分别组织预训练、适配、使用与评估。各分支以条目列出的原始论文补充。本站收录的是精选里程碑。[综述 PDF](https://arxiv.org/pdf/2303.18223v19)
 
@@ -56,7 +56,7 @@ python3 -m http.server 8000 --directory dist
 | `sources` | 每篇提供 `title`、原文页面 `url`、在线 `pdf` 和定位到章节、图、表或页码的 `locator`。 |
 | `model` | 可选。填写具名版本 `name`、十亿为单位的总参数量 `parametersB`、口径说明 `note`、对应来源在数组中从 0 起算的索引 `source`。 |
 
-新增条目自动进入所属路线网络、年表和搜索。首页总览是人工编排的精选节点，位置在 [graph.js](site/graph.js) 的 `overview` 中。
+新增条目自动进入所属路线网络、年表和搜索。首页总览的精选节点列表在 [graph.js](site/graph.js) 的 `overview` 中。
 
 ## 怎样读三张模型图
 
@@ -66,4 +66,4 @@ python3 -m http.server 8000 --directory dist
 
 ## 许可
 
-本站原创代码和笔记采用 [MIT 许可证](LICENSE)。外链论文的版权和许可由原作者或出版方保留。
+图谱使用随仓库提供的 [Dagre 3.1.4](site/vendor/dagre/LICENSE) 自动排列节点和预留连线空间。本站原创代码和笔记采用 [MIT 许可证](LICENSE)。外链论文的版权和许可由原作者或出版方保留。

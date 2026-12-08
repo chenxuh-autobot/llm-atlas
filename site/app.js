@@ -35,7 +35,7 @@ function showMap(track) {
   main.innerHTML=`<header class="hero"><div><h1>大模型知识图谱</h1><p>沿论文读懂语言模型的演进，追踪它如何连接视觉、动作与工具。</p></div>
     <div class="stats"><div><strong>${entries.length}</strong><span>知识条目</span></div><div><strong>${Object.keys(tracks).length}</strong><span>学习路线</span></div><div><strong>${papers.length}</strong><span>文献记录</span></div></div></header>
     <section class="workspace" aria-label="知识图谱与条目索引"><div class="map-panel"><div class="maphead"><h2>${track==='all'?'知识网络':tracks[track].name}</h2>${tabs(track)}</div>
-    <div class="graph-area"></div><div class="mapfoot"><div class="legend">${Object.keys(tracks).map(marker).join('')}</div><small>${track==='all'?'从左向右先修 · 虚线含中间条目':'从左向右先修 · 显示路线内关系'}</small></div></div>
+    <div class="graph-area"></div><div class="mapfoot"><div class="legend">${Object.keys(tracks).map(marker).join('')}</div><small>${track==='all'?'可拖动画布 · 虚线含中间条目':'可拖动画布 · 箭头指向后续条目'}</small></div></div>
     <aside class="index-panel"><div class="indexhead"><h2>条目索引</h2><span class="count" id="matches" aria-live="polite"></span></div>
     ${searchField('查找概念、模型或论文','entry-search')}<div class="index-list"></div></aside></section>
     <section class="routes"><h2>按路线研读</h2><div class="route-grid">${Object.entries(tracks).map(([key,t])=>
