@@ -36,28 +36,28 @@ function makeChart(track, entries) {
       return box.x>=left&&box.x+box.w<width-7&&box.y>=2&&box.y+box.h<bottom&&!used.some(b=>overlap(box,b));
     })||options[0];
     used.push({x:px+dx,y:py+dy-14,w,h:18});
-    markup.push(`<a href="${topic(p.id)}" aria-label="${esc(p.name)}，${p.parametersB} B，${p.date}"><title>${esc(p.name)} · ${p.date} · ${p.parametersB} B</title>
+    markup.push(`<a href="${topic(p.id)}" aria-label="${esc(p.name)}, ${p.parametersB} B, ${p.date}"><title>${esc(p.name)} · ${p.date} · ${p.parametersB} B</title>
       <g transform="translate(${px} ${py})"><circle r="10" fill="${color}" opacity=".14"/>${symbol(track,5,color)}</g>
       <text x="${px+dx}" y="${py+dy}" font-size="15" fill="#263830" font-weight="600" stroke="#fdfdf8" stroke-width="3" paint-order="stroke">${esc(p.name)}</text></a>`);
   }
-  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="${track} 模型论文月份与总参数量（十亿，对数轴）" font-family="system-ui,sans-serif" font-size="13"><title>${track} · 模型总参数量（十亿，对数刻度）</title><rect width="100%" height="100%" fill="#fdfdf8"/>${markup.join('')}<text x="${width-25}" y="${bottom+32}" text-anchor="end" fill="#586760">论文首次公开时间</text></svg>`;
+  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="${track} paper dates and total parameters on a logarithmic scale" font-family="system-ui,sans-serif" font-size="13"><title>${track} · Total Parameters (billions, log scale)</title><rect width="100%" height="100%" fill="#fdfdf8"/>${markup.join('')}<text x="${width-25}" y="${bottom+32}" text-anchor="end" fill="#586760">Paper release date</text></svg>`;
 }
 
 export function chartsPage(main,entries) {
   const measured=entries.filter(n=>n.model);
   const names=['LLM','VLM','VLA'];
-  main.innerHTML=`<header class="hero"><div><h1>模型时间线</h1><p>按论文首次公开月份排列，以总参数量观察模型规模的变化。点击数据点可回到知识条目。</p></div></header>
-  <div class="chart-index" aria-label="跳到图表">${names.map(t=>`<button class="source-btn" data-jump="${t}">${t} · ${tracks[t].name}</button>`).join('')}</div>
+  main.innerHTML=`<header class="hero"><div><h1>Model Timelines</h1><p>Track model size by the month each paper first appeared. Select a point to open its entry.</p></div></header>
+  <div class="chart-index" aria-label="Jump to a chart">${names.map(t=>`<button class="source-btn" data-jump="${t}">${t} · ${tracks[t].name}</button>`).join('')}</div>
   ${names.map(track=>{
     const items=measured.filter(x=>x.track===track);
     const rows=items.map(n=>{
       const m=n.model, s=n.sources[m.source];
-      return `<tr><td>${n.date}</td><td><a href="${topic(n.id)}">${esc(m.name)}</a></td><td>${m.parametersB} B</td><td>${esc(m.note)} ${external(s.pdf,'原文','textlink')}</td></tr>`;
+      return `<tr><td>${n.date}</td><td><a href="${topic(n.id)}">${esc(m.name)}</a></td><td>${m.parametersB} B</td><td>${esc(m.note)} ${external(s.pdf,'Paper','textlink')}</td></tr>`;
     }).join('');
-    return `<section class="chartbox" id="chart-${track}"><div class="chart-head"><div><h2>${track} · ${tracks[track].name}</h2><small>总参数量（十亿，log₁₀）</small></div><button class="source-btn" data-export="${track}">下载 SVG</button></div>
-      ${items.length?`<div class="chart-scroll">${makeChart(track,items)}</div>`:'<p class="empty">此路线尚无披露整模参数的条目。</p>'}
-      <p class="chartnote">每个点代表一个具名模型版本。10 B 表示 100 亿参数。坐标轴随本路线取值调整，点的高低仅表示规模。</p>
-      <details class="data-table"><summary>查看 ${items.length} 个模型的数据与出处</summary><table><thead><tr><th>论文月份</th><th>模型版本</th><th>总量</th><th>统计口径与来源</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
+    return `<section class="chartbox" id="chart-${track}"><div class="chart-head"><div><h2>${track} · ${tracks[track].name}</h2><small>Total parameters (billions, log₁₀)</small></div><button class="source-btn" data-export="${track}">Download SVG</button></div>
+      ${items.length?`<div class="chart-scroll">${makeChart(track,items)}</div>`:'<p class="empty">No entries in this track report a total parameter count.</p>'}
+      <p class="chartnote">Each point represents a specific model variant. B denotes billions of parameters. Each chart uses its own scale.</p>
+      <details class="data-table"><summary>Data and sources for ${items.length} models</summary><table><thead><tr><th>Paper date</th><th>Model variant</th><th>Total parameters</th><th>Counting method and source</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
   }).join('')}`;
   main.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById('chart-'+b.dataset.jump).scrollIntoView({block:'start'}));
   main.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{
@@ -66,7 +66,7 @@ export function chartsPage(main,entries) {
     const label=document.createElementNS('http://www.w3.org/2000/svg','text');
     label.setAttribute('x','17');label.setAttribute('y','21');
     label.setAttribute('fill','#263830');
-    label.textContent=b.dataset.export+' · 模型总参数量（十亿，对数刻度）';
+    label.textContent=b.dataset.export+' · Total Parameters (billions, log scale)';
     svg.append(label);
     svg.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
     const file=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));

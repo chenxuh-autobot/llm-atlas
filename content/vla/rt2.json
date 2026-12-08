@@ -1,28 +1,28 @@
 {
   "id": "rt2",
   "title": "RT-2",
-  "subtitle": "把动作写进视觉语言模型的词表",
+  "subtitle": "Representing actions in a vision-language model’s vocabulary",
   "track": "VLA",
   "date": "2023-07",
-  "summary": "RT-2 将机器人动作离散化后表示为 token，混合训练机器人示范与网页图文任务，让视觉语言预训练得到的概念参与动作选择。",
+  "summary": "RT-2 represents discretized robot actions as tokens. It mixes robot demonstrations with web vision-language tasks so concepts acquired in pretraining can inform action selection.",
   "sections": [
     {
-      "heading": "动作怎样变成训练目标",
-      "body": "每条机器人示范提供相机图像、文字命令和动作向量。把连续动作分量量化为离散编号，再按固定顺序输出这些编号，模型就可以沿用序列预测来学习位移、旋转和夹爪控制。"
+      "heading": "Turning an action into a training target",
+      "body": "A demonstration supplies an image, a text command, and an action vector. Quantize each continuous component into a discrete index and emit the indices in a fixed order. Sequence prediction can then learn translation, rotation, and gripper commands."
     },
     {
-      "heading": "迁移发生在哪一环",
-      "body": "理解“最小的物体”有助于选对目标；把目标抓起来仍依赖示范中的运动技能。读实验时可分别检查新物体、新背景与新指令的测试设置，判断迁移的是语义还是动作。"
+      "heading": "What transfers from web data?",
+      "body": "Understanding “the smallest object” can help the robot choose a target. Picking it up still draws on motion skills from demonstrations. Look at tests with new objects, backgrounds, and instructions to understand what kind of generalization the paper measures."
     }
   ],
-  "question": "为什么微调时还混入原有视觉问答数据？",
-  "answer": "这些样本继续约束原有的图文对应关系，机器人数据则教模型如何把任务映射为动作。论文用只训练机器人数据的版本做了对照。",
+  "question": "Why include visual question answering data during fine-tuning?",
+  "answer": "Those examples continue to supervise the original image–text relationships. Robot data teaches how to map a task to actions. The paper compares this setup with fine-tuning on robot data alone.",
   "sources": [
     {
       "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
       "url": "https://arxiv.org/abs/2307.15818",
       "pdf": "https://arxiv.org/pdf/2307.15818",
-      "locator": "§3 动作编码与联合微调；§4.1 的 RT-2-PaLI-X 变体"
+      "locator": "Section 3 for action encoding and co-fine-tuning, and Section 4.1 for RT-2-PaLI-X variants."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "RT-2 PaLI-X",
     "parametersB": 55,
-    "note": "选择论文中的 55B 完整策略版本；同一研究还比较了 5B 的 PaLI-X 版本。",
+    "note": "The 55-billion-parameter policy. The paper also evaluates a 5-billion-parameter PaLI-X variant.",
     "source": 0
   }
 }

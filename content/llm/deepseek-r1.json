@@ -1,40 +1,40 @@
 {
   "id": "deepseek-r1",
   "title": "DeepSeek-R1",
-  "subtitle": "用可验证结果训练推理策略",
+  "subtitle": "Training reasoning policies with verifiable outcomes",
   "track": "LLM",
   "date": "2025-01",
-  "summary": "如果一道数学题的最终答案可以自动核验，模型就能在同一道题上尝试多种解法并获得反馈。DeepSeek-R1 系列用这一设置研究强化学习怎样改变模型的解题行为。",
+  "summary": "When a math problem has an automatically verifiable answer, a model can try several solutions to the same problem and receive feedback. The DeepSeek-R1 family uses this setup to study how reinforcement learning changes problem-solving behavior.",
   "sections": [
     {
-      "heading": "同题多答怎样形成训练信号",
-      "body": "R1-Zero 从已预训练的基座出发，使用 GRPO 对每个问题采样一组回答，以组内相对奖励估计优势。对于可验证任务，答案正确性和输出格式可以由规则评分。"
+      "heading": "How multiple answers provide a training signal",
+      "body": "R1-Zero starts from a pretrained base model. Group Relative Policy Optimization (GRPO) estimates advantages using rewards relative to a group of sampled responses to the same prompt. On verifiable tasks, rules can score answer correctness and output format."
     },
     {
-      "heading": "R1-Zero 和 R1 的训练路径",
-      "body": "R1-Zero 直接在基座上开始强化学习。R1 引入少量长推理样本做冷启动，在推理强化学习后收集筛选过的样本再次微调，并继续面向多种任务优化。读实验时须区分两个模型与蒸馏得到的小模型。"
+      "heading": "Training R1-Zero and R1",
+      "body": "R1-Zero applies reinforcement learning directly to the base model. R1 uses a small set of long reasoning examples for a cold start. After reasoning-focused reinforcement learning, it collects and filters samples for another fine-tuning stage, then continues optimization across tasks. The experiments distinguish both models from the smaller distilled models."
     }
   ],
-  "question": "最终答案正确的奖励，是逐行检查推导后打出的奖励吗？",
-  "answer": "结果验证器可以只匹配最终答案。它能提供整段输出的反馈，若要判断某个具体推导步骤是否可靠，还需要额外的过程检验。",
+  "question": "Does a reward for a correct final answer certify every step in the solution?",
+  "answer": "An outcome verifier can check the final answer alone. Verifying a particular inference requires a separate check of the reasoning process.",
   "sources": [
     {
-      "title": "DeepSeek-R1 · 扩充版技术报告",
+      "title": "DeepSeek-R1 · Expanded Technical Report",
       "url": "https://arxiv.org/abs/2501.12948v2",
       "pdf": "https://arxiv.org/pdf/2501.12948v2#page=41",
-      "locator": "附录 D.2，表 8，总参数与每词元激活参数"
+      "locator": "Appendix D.2, Table 8, for total and per-token active parameters."
     },
     {
       "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
       "url": "https://arxiv.org/abs/2501.12948v1",
       "pdf": "https://arxiv.org/pdf/2501.12948v1",
-      "locator": "§2.2 R1-Zero，§2.3 R1 训练流程"
+      "locator": "Section 2.2 for R1-Zero and Section 2.3 for the R1 training pipeline."
     },
     {
       "title": "A Survey of Large Language Models · v19",
       "url": "https://arxiv.org/abs/2303.18223v19",
       "pdf": "https://arxiv.org/pdf/2303.18223v19#page=92",
-      "locator": "Complex Reasoning，PDF 第 92 页起"
+      "locator": "Complex Reasoning, PDF page 92 onward."
     }
   ],
   "prereqs": [
@@ -44,7 +44,7 @@
   "model": {
     "name": "DeepSeek-R1",
     "parametersB": 671,
-    "note": "扩充版论文表 8 的完整 MoE 模型，总参数 671B，每个词元激活 37B。日期取论文首版。",
+    "note": "Table 8 of the expanded report lists 671 billion total parameters and 37 billion active per token. The timeline uses the first version’s date.",
     "source": 0
   }
 }

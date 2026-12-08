@@ -1,28 +1,28 @@
 {
   "id": "alignment",
-  "title": "加性注意力",
-  "subtitle": "在翻译时学习软对齐",
+  "title": "Additive Attention",
+  "subtitle": "Learning soft alignments in translation",
   "track": "LLM",
   "date": "2014-09",
-  "summary": "把整句源文压进一个固定向量，长句中的细节容易丢失。Bahdanau 等人让译文的每一步都重新访问源句各位置的表示。",
+  "summary": "Compressing an entire source sentence into one fixed-length vector can lose details in long sentences. Bahdanau et al. let the decoder revisit representations of individual source positions at each translation step.",
   "sections": [
     {
-      "heading": "同一个源句，每一步读哪里？",
-      "body": "双向循环编码器先为源句的每个词生成表示。解码器利用上一步状态为各位置打分，经 softmax 归一化后对这些表示加权求和。这个上下文向量随目标词改变。"
+      "heading": "Which parts of the source matter at each step?",
+      "body": "A bidirectional recurrent encoder represents every source word. The decoder scores those representations using its previous state, normalizes the scores with softmax, and computes a weighted sum. This context vector changes as the decoder generates each target word."
     },
     {
-      "heading": "与 Transformer 对照阅读",
-      "body": "这里的权重连接译文位置与源文位置，编码器和解码器内部仍有循环。再读 Transformer 时，可以分别找出源句内部、译文前缀内部和源译文之间的三种注意力连接。"
+      "heading": "Where does attention operate in the Transformer?",
+      "body": "Bahdanau attention links target positions to source positions within a recurrent encoder–decoder. In the Transformer, look for attention within the source, within the target prefix, and between the source and target."
     }
   ],
-  "question": "翻译同一个源句时，为什么生成第一个词与最后一个词可以有不同的注意力分布？",
-  "answer": "评分函数每一步都接收新的解码器状态。源句各位置的表示保持可访问，当前生成前缀改变了它们的相对权重。",
+  "question": "Why can the first and last words of a translation attend to different parts of the same source sentence?",
+  "answer": "The scoring function receives a new decoder state at every step. All source representations remain accessible, and the current target prefix changes their relative weights.",
   "sources": [
     {
       "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
       "url": "https://arxiv.org/abs/1409.0473",
       "pdf": "https://arxiv.org/pdf/1409.0473",
-      "locator": "§3.1–3.2，式 (5)–(8) 与图 1；附录 C 给出对齐实例。"
+      "locator": "Sections 3.1–3.2, equations (5)–(8), and Figure 1. Appendix C shows example alignments."
     }
   ],
   "prereqs": []

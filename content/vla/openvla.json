@@ -1,28 +1,28 @@
 {
   "id": "openvla",
   "title": "OpenVLA",
-  "subtitle": "开放权重与跨平台示范学习",
+  "subtitle": "Open weights and learning from demonstrations across robots",
   "track": "VLA",
   "date": "2024-06",
-  "summary": "OpenVLA 从图像和指令预测七维机器人动作。论文用约 97 万条真实机器人示范训练，并公开权重和微调流程，便于研究新环境下的适配。",
+  "summary": "OpenVLA predicts seven-dimensional robot actions from images and language instructions. The paper trains the model on about 970,000 real-robot demonstrations and releases weights and a fine-tuning pipeline for adaptation.",
   "sections": [
     {
-      "heading": "两套视觉特征如何进入同一个模型",
-      "body": "DINOv2 与 SigLIP 提取相同图块的特征并沿通道拼接，投影后交给语言模型。读图 2 时，可以从相机图像一路追踪到位移、旋转和夹爪的动作 token。"
+      "heading": "Combining two sets of visual features",
+      "body": "DINOv2 and SigLIP extract features for corresponding image patches. The model concatenates them along the feature dimension and projects them into the language model. Figure 2 traces the path from an image to tokens for translation, rotation, and gripper control."
     },
     {
-      "heading": "为什么离散化要用分位数",
-      "body": "每个动作分量根据训练数据的分位数设定区间，再划为 256 个格子。罕见离群值若直接决定整个区间，会降低常见动作的有效精度。部署时还需按对应数据集的统计量还原动作尺度。"
+      "heading": "Why use quantiles for discretization?",
+      "body": "For each action component, the training-data quantiles define a range split into 256 bins. Using rare outliers to set the full range would reduce effective resolution for common actions. At deployment, the selected dataset’s normalization statistics convert model outputs back to action units."
     }
   ],
-  "question": "两个机器人都输出七个整数，就能直接交换控制器吗？",
-  "answer": "还需核对各维度的含义、动作坐标系及归一化统计量；相同编号在两个机械臂上可能对应不同的实际位移。",
+  "question": "Can two robots exchange controllers just because both output seven integers?",
+  "answer": "Check the meaning of each dimension, the coordinate frame, and the normalization statistics. The same bin can correspond to different physical displacements on two arms.",
   "sources": [
     {
       "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
       "url": "https://arxiv.org/abs/2406.09246",
       "pdf": "https://arxiv.org/pdf/2406.09246",
-      "locator": "摘要中的整模规模；图 2、§3 的动作离散化"
+      "locator": "Abstract for full model size. Figure 2 and Section 3 for action discretization."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "OpenVLA",
     "parametersB": 7,
-    "note": "按原论文摘要对完整 VLA 的约数 7B 记录，包含视觉端、投影层及语言主干。",
+    "note": "The abstract reports about 7 billion parameters for the complete VLA, including the vision encoders, projector, and language backbone.",
     "source": 0
   }
 }

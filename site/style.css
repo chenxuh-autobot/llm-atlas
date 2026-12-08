@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   --paper: #f8f8f3; --panel: #fdfdf8; --ink: #202c29; --muted: #586760;
-  --line: #d4dbd1; --green: #225848; --serif: "Iowan Old Style", "Baskerville", Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --line: #d4dbd1; --green: #225848; --serif: "Iowan Old Style", "Baskerville", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 * {box-sizing: border-box}

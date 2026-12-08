@@ -6,7 +6,7 @@ const overview = [
   'moe', 'ffn', 'switch', 'mixtral', 'transformer', 'gpt3', 'rag', 'react',
   'clip', 'pali', 'paligemma', 'rt1', 'rt2', 'pi0'
 ];
-const shortNames = {moe:'稀疏 MoE', ffn:'前馈网络', mixtral:'Mixtral'};
+const shortNames = {moe:'Sparse MoE', ffn:'Feed-Forward Network', mixtral:'Mixtral'};
 const cardHeight = 54;
 
 function readingGraph(entries, track, allLinks) {
@@ -118,8 +118,8 @@ export function renderGraph(container, entries, track) {
   toggle.type = 'button';
   toggle.className = 'link-toggle';
   toggle.setAttribute('aria-pressed','false');
-  toggle.textContent = '全部连线';
-  toggle.title = '同时显示可沿其他路径到达的跨级关系';
+  toggle.textContent = 'All Links';
+  toggle.title = 'Include shortcuts between topics already connected by a longer path';
   let dispose;
   function draw() {
     dispose?.();
@@ -145,7 +145,7 @@ export function renderGraph(container, entries, track) {
 function drawGraph(container, graph) {
   routeEdges(graph);
   if (!graph.nodeCount()) {
-    container.innerHTML = '<p class="empty">当前视图尚无知识条目。</p>';
+    container.innerHTML = '<p class="empty">No entries in this view.</p>';
     return () => {};
   }
   const laneYs = graph.edges().flatMap(edge => graph.edge(edge).stops.map(p => p.y));
@@ -166,7 +166,7 @@ function drawGraph(container, graph) {
   const nodes = graph.nodes().map(id => {
     const {item, name, x, y, width} = graph.node(id);
     const color = tracks[item.track].color;
-    return `<a href="${topic(id)}" class="node" data-id="${id}" aria-label="${esc(item.title)}，${item.date}，打开条目">
+    return `<a href="${topic(id)}" class="node" data-id="${id}" aria-label="${esc(item.title)}, ${item.date}, open entry">
       <title>${esc(item.title+' · '+item.subtitle)}</title>
       <g transform="translate(${x-width/2} ${y-cardHeight/2})">
         <rect class="node-card" width="${width}" height="${cardHeight}" rx="6" stroke="${color}"/>
@@ -175,8 +175,8 @@ function drawGraph(container, graph) {
         <text x="30" y="43" class="node-date">${item.date.replace('-','.')}</text>
       </g></a>`;
   }).join('');
-  container.innerHTML = `<div class="graph-scroll" tabindex="0" aria-label="可拖动的先修关系图"><svg class="canvas-svg" viewBox="0 ${top} ${width} ${height}" role="group" aria-label="由左至右的先修知识网络"><defs>${arrows}</defs>${edges}${nodes}</svg></div>
-    <div class="graph-tools"><button type="button" data-zoom="out" aria-label="缩小">−</button><button type="button" data-zoom="in" aria-label="放大">+</button><button type="button" data-zoom="fit">全图</button></div>`;
+  container.innerHTML = `<div class="graph-scroll" tabindex="0" aria-label="Pannable prerequisite map"><svg class="canvas-svg" viewBox="0 ${top} ${width} ${height}" role="group" aria-label="Prerequisite map, ordered from left to right"><defs>${arrows}</defs>${edges}${nodes}</svg></div>
+    <div class="graph-tools"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="fit">Fit Map</button></div>`;
   const viewport = container.querySelector('.graph-scroll'), svg = viewport.firstElementChild;
   const lines = [...svg.querySelectorAll('.edge')], cards = [...svg.querySelectorAll('.node')];
   let active = null;

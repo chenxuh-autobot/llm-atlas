@@ -1,28 +1,28 @@
 {
   "id": "octo",
   "title": "Octo",
-  "subtitle": "跨机器人数据与连续动作头",
+  "subtitle": "Training across robots with a continuous action head",
   "track": "VLA",
   "date": "2024-05",
-  "summary": "相机位置、传感器和动作空间随平台而变。Octo 把观测编码、共享 Transformer 与动作读出分开，使同一个预训练策略可以适配新的机器人接口。",
+  "summary": "Camera placement, sensors, and action spaces vary across robots. Octo makes the observation encoders, shared Transformer, and action readout modular so a pretrained policy can adapt to new interfaces.",
   "sections": [
     {
-      "heading": "共用主干，适配输入输出",
-      "body": "任务条件可以是语言，也可以是目标图像。观测和任务被编码为 token，主干中的读出位置聚合历史信息，扩散动作头再生成连续控制序列。换传感器或动作维度时可以改动相应的输入或输出模块并微调。"
+      "heading": "Adapting the inputs and outputs",
+      "body": "A task can be specified with language or a goal image. The model tokenizes observations and task conditions. Readout tokens aggregate history in the Transformer, and a diffusion head produces continuous control sequences. A new sensor or action dimension can call for changes to the corresponding module and fine-tuning on the new platform."
     },
     {
-      "heading": "多条可行轨迹如何学习",
-      "body": "示范若有从杯子左侧和右侧接近的两种路线，直接把坐标平均有可能穿过杯子。扩散头通过学习条件动作分布，为同一观测保留多种可行的动作序列。"
+      "heading": "Learning multiple viable trajectories",
+      "body": "Suppose demonstrations approach a cup from both the left and the right. Averaging the trajectories could produce a path through the cup. The diffusion head learns a conditional distribution that can represent multiple possible action sequences for the same observation."
     }
   ],
-  "question": "机械臂从单相机变成额外带腕部相机，哪些模块最直接受影响？",
-  "answer": "需要给新视角接入相应的观测编码，并用新平台数据进行适配。共享主干和已有任务表征提供可复用的初始化。",
+  "question": "Which part of the model would change first when a robot adds a wrist camera?",
+  "answer": "Add an observation input for that view and adapt it using data from the new setup. The shared backbone and existing task representations provide a starting point.",
   "sources": [
     {
       "title": "Octo: An Open-Source Generalist Robot Policy",
       "url": "https://arxiv.org/abs/2405.12213",
       "pdf": "https://arxiv.org/pdf/2405.12213",
-      "locator": "图 2；§III 策略结构与动作生成；附录 D"
+      "locator": "Figure 2, Section III for the policy architecture and action generation, and Appendix D."
     }
   ],
   "prereqs": [

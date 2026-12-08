@@ -1,28 +1,28 @@
 {
   "id": "toolformer",
   "title": "Toolformer",
-  "subtitle": "从文本中学习何时调用工具",
+  "subtitle": "Learning from text when to call tools",
   "track": "Agent",
   "date": "2023-02",
-  "summary": "训练语料通常只写答案，很少标明何时该查词典、用计算器。Toolformer 为文本生成候选工具调用，再用预测后文的损失筛选训练样本。",
+  "summary": "Training text usually contains answers with few examples of when to consult a dictionary or calculator. Toolformer proposes tool calls and uses the loss on subsequent tokens to filter them.",
   "sections": [
     {
-      "heading": "怎样给普通文本补上工具示范？",
-      "body": "研究者为每种工具准备少量示例。模型在语料的候选位置生成调用和参数，系统实际执行并取回结果。保留下来的调用和返回值插入原句，再用这些句子微调语言模型。"
+      "heading": "Adding tool demonstrations to ordinary text",
+      "body": "The authors provide a few examples per tool. The model proposes calls and arguments at candidate positions in the corpus. The system runs those calls, then inserts the retained calls and results into the text used for fine-tuning."
     },
     {
-      "heading": "工具算对了，样本就值得保留吗？",
-      "body": "先分别输入完整调用及结果、只有调用、完全没有调用这三种上下文，计算模型预测同一段后文的加权损失。完整结果要比后两种情况中较低的损失再低出规定阈值，样本才被保留。这样可以分辨参数里已经透露的线索和工具结果本身的贡献。"
+      "heading": "Does a correct tool result make a training example worthwhile?",
+      "body": "Calculate the weighted loss on the same subsequent text under three conditions: with the full call and result, with the call alone, or with neither. Keep the full call only when it beats the stronger baseline by the required margin. The comparison isolates what the result adds beyond information already present in the call."
     }
   ],
-  "question": "某候选样本的三种损失分别为 1.0（完整）、1.1（只有调用）、1.8（没有调用）。筛选阈值为 0.2，会保留吗？",
-  "answer": "会被过滤掉。较强基线的损失为 1.1，得到结果后只减少了 0.1，低于 0.2。",
+  "question": "A candidate’s losses are 1.0 with the full result, 1.1 with the call alone, and 1.8 with neither. Is it kept when the threshold is 0.2?",
+  "answer": "The stronger baseline is 1.1. Adding the result lowers the loss by 0.1, so the candidate is filtered out.",
   "sources": [
     {
       "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
       "url": "https://arxiv.org/abs/2302.04761",
       "pdf": "https://arxiv.org/pdf/2302.04761",
-      "locator": "图 2 与 §2，尤其是 Filtering API Calls 的损失判据"
+      "locator": "Figure 2 and Section 2, especially the loss criterion under Filtering API Calls."
     }
   ],
   "prereqs": [

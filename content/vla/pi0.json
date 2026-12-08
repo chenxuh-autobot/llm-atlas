@@ -1,28 +1,28 @@
 {
   "id": "pi0",
   "title": "π₀",
-  "subtitle": "用流匹配生成连续动作块",
+  "subtitle": "Generating continuous action chunks with flow matching",
   "track": "VLA",
   "date": "2024-10",
-  "summary": "π₀ 在视觉语言主干上接入动作专家，根据相机图像、指令和关节状态，一次生成一段连续动作，面向较高频的操作控制。",
+  "summary": "π₀ attaches an action expert to a vision-language backbone. It uses camera images, instructions, and robot state to generate a chunk of continuous actions for high-frequency control.",
   "sections": [
     {
-      "heading": "从一份噪声到一段控制",
-      "body": "训练时取真实动作块与随机噪声的插值，动作专家在给定观测和插值时刻的条件下学习速度场。推理从噪声出发，沿学习到的速度场积分，得到协同变化的关节动作序列。"
+      "heading": "From noise to an action sequence",
+      "body": "During training, the model interpolates between real action chunks and random noise. The expert learns a velocity field conditioned on the observations and interpolation time. During inference, it starts from noise and integrates the learned field to obtain a coordinated sequence of joint actions."
     },
     {
-      "heading": "两套时间变量",
-      "body": "原文用 t 表示机器人所处的实际时刻，用 τ 表示从噪声到动作的生成进度。一段动作块覆盖未来 50 个机器人时间步；一次积分更新只是在改善这整段动作的估计。"
+      "heading": "Two kinds of time",
+      "body": "The paper uses t for the robot’s physical timestep and τ for progress from noise to an action chunk. A chunk spans 50 robot timesteps. One integration update refines the estimate of the entire chunk."
     }
   ],
-  "question": "一次流匹配积分更新，是否意味着机器人已经执行了一个动作？",
-  "answer": "积分更新发生在生成过程中。完成采样后得到动作块，控制系统接下来才按真实时间执行其中的动作。",
+  "question": "Has the robot executed an action after one flow-matching integration step?",
+  "answer": "The update is part of sampling. After sampling finishes, the controller has a chunk whose actions it can execute in physical time.",
   "sources": [
     {
       "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
       "url": "https://arxiv.org/abs/2410.24164",
       "pdf": "https://arxiv.org/pdf/2410.24164",
-      "locator": "§IV、式 (1) 与动作块定义；PDF 第 5 页的总参数说明"
+      "locator": "Section IV and equation (1) for action chunks and flow matching. PDF page 5 gives the parameter count."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "π₀",
     "parametersB": 3.3,
-    "note": "原文给出的整模合计约 3.3B，含视觉语言主干与动作专家。",
+    "note": "About 3.3 billion total parameters, including the vision-language backbone and action expert.",
     "source": 0
   }
 }

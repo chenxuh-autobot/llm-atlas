@@ -1,28 +1,28 @@
 {
   "id": "moe",
-  "title": "稀疏门控 MoE",
-  "subtitle": "让不同输入调用不同的前馈网络",
+  "title": "Sparsely Gated Mixture of Experts",
+  "subtitle": "Routing different inputs to different feed-forward networks",
   "track": "LLM",
   "date": "2017-01",
-  "summary": "如果把同一层的容量扩大十倍，每个词都需要多做十倍计算吗？Shazeer 等人在循环语言模型中插入专家层，让一个可学习的门控网络为每个输入挑选少量专家。",
+  "summary": "Must every token do ten times as much work when a layer has ten times the capacity? Shazeer et al. add an expert layer to a recurrent language model and use a learned gate to select a few experts for each input.",
   "sections": [
     {
-      "heading": "沿一个词的路径读公式",
-      "body": "给定隐藏向量 x，路由器先给所有专家打分，只保留最高的 k 个分数，再把选中专家的输出按权重相加。专家可以各自是一套前馈网络。增加候选专家数时，固定 k 可以控制单个输入调用的专家数。"
+      "heading": "Following one token through the layer",
+      "body": "Given a hidden vector x, the router scores all experts, keeps the top k, then sums their outputs with the corresponding weights. Each expert can be a separate feed-forward network. With k fixed, adding more candidates leaves the number of experts executed per input unchanged."
     },
     {
-      "heading": "专家的训练机会从哪里来",
-      "body": "如果大多数输入都流向同一个专家，其余专家就很少收到梯度。作者为路由分数引入噪声，并用辅助损失鼓励专家之间的负载和重要性更均衡。读后续 Transformer MoE 论文时，可对照它们如何改动这两处。"
+      "heading": "How do experts get training examples?",
+      "body": "If most inputs reach the same expert, the others receive few gradients. The authors add noise to the routing scores and use auxiliary losses to balance expert importance and load. Later Transformer MoE papers make different choices about these two mechanisms."
     }
   ],
-  "question": "把 8 个专家增加到 16 个，同时保持每次选 2 个，哪两种“规模”需要分别记录？",
-  "answer": "需要分别记录整层存储的参数量与单个输入实际经过的参数量。专家总数增加会抬高前者，固定 k 和专家宽度可以使后者接近原来。路由与跨设备传输仍有成本。",
+  "question": "If you double the expert count from eight to sixteen and still select two per input, which two parameter counts should you report?",
+  "answer": "Report the total parameters the layer stores and the parameters one input actually uses. Adding experts increases the total. Keeping k and the expert width fixed keeps active expert parameters similar. Routing and communication still incur costs.",
   "sources": [
     {
       "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
       "url": "https://arxiv.org/abs/1701.06538",
       "pdf": "https://arxiv.org/pdf/1701.06538",
-      "locator": "§2 门控与专家网络，§4 负载均衡"
+      "locator": "Section 2 for gating and expert networks, and Section 4 for load balancing."
     }
   ],
   "prereqs": []

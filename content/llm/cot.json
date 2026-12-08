@@ -1,34 +1,34 @@
 {
   "id": "cot",
-  "title": "思维链提示",
-  "subtitle": "用中间步骤示范解题",
+  "title": "Chain-of-Thought Prompting",
+  "subtitle": "Demonstrating how to solve a problem in intermediate steps",
   "track": "LLM",
   "date": "2022-01",
-  "summary": "Wei 等人给少样本提示中的答案配上中间推导，再让模型续写新问题的解题过程。他们在算术、常识与符号推理任务上比较有无这些步骤的效果。",
+  "summary": "Wei et al. add worked reasoning steps to few-shot examples and prompt the model to continue with a solution to a new problem. They compare prompts with and without these steps on arithmetic, commonsense, and symbolic reasoning tasks.",
   "sections": [
     {
-      "heading": "从答案示例到推导示例",
-      "body": "例如，“3 箱，每箱 4 支笔，送出 2 支”可配“先有 3 × 4 = 12 支，再减 2 得 10 支”。新题出现时，模型可以在输出最终答案前生成多个中间词元。"
+      "heading": "From answer examples to worked examples",
+      "body": "For “Three boxes hold four pens each, and you give two pens away,” a worked answer might say “Start with 3 × 4 = 12 pens, then subtract 2 to get 10.” On the next problem, the model can generate intermediate steps before writing its answer."
     },
     {
-      "heading": "怎样设计一个可解释的对照",
-      "body": "固定模型、测试题和示例题，只改变示例答案是否包含推导，再用相同规则抽取最终答案。原论文分别考察了模型规模和任务类型；在一个设置中看到的收益需要在新设置中重新检验。"
+      "heading": "Setting up a controlled comparison",
+      "body": "Keep the model, test questions, and demonstrations fixed. Vary whether the example answers include reasoning steps and extract the final answer in the same way. The paper examines model scale and task type separately. Test a new setup before assuming it has the same gains."
     }
   ],
-  "question": "只改变提示示例就提高了准确率，这次实验能说明模型权重发生了变化吗？",
-  "answer": "模型权重保持固定。示例改变了生成的条件分布，模型还可在写最终答案前利用已生成的中间结果。",
+  "question": "If changing the examples in a prompt improves accuracy, what happened to the model weights?",
+  "answer": "The weights stayed fixed. The examples changed the conditional distribution for generation, and earlier generated steps could inform the final answer.",
   "sources": [
     {
       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
       "url": "https://arxiv.org/abs/2201.11903",
       "pdf": "https://arxiv.org/pdf/2201.11903",
-      "locator": "图 1、§3 算术推理与消融"
+      "locator": "Figure 1 and Section 3 for arithmetic reasoning and ablations."
     },
     {
       "title": "A Survey of Large Language Models · v19",
       "url": "https://arxiv.org/abs/2303.18223v19",
       "pdf": "https://arxiv.org/pdf/2303.18223v19#page=52",
-      "locator": "Chain-of-Thought Prompting，PDF 第 52 页起"
+      "locator": "Chain-of-Thought Prompting, PDF page 52 onward."
     }
   ],
   "prereqs": [

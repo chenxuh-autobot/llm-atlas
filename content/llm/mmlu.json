@@ -1,28 +1,28 @@
 {
   "id": "mmlu",
   "title": "MMLU",
-  "subtitle": "用多学科选择题评估语言模型",
+  "subtitle": "Evaluating language models with multiple-choice questions across disciplines",
   "track": "LLM",
   "date": "2020-09",
-  "summary": "预训练损失下降后，模型在哪些学科真正答得更好？MMLU 把 57 个学科的选择题放在同一评测框架下，同时保留逐学科的结果。",
+  "summary": "When pretraining loss falls, which subjects improve? MMLU evaluates multiple-choice questions from 57 subjects in one framework and reports results by subject.",
   "sections": [
     {
-      "heading": "读一个结果所需的上下文",
-      "body": "每道题有四个选项。模型在指定的提示设置下选择答案，准确率是答对题数所占的比例。复现实验时要对齐题集、题目前的示例数、提示格式与选项的计分方法。"
+      "heading": "What makes two scores comparable?",
+      "body": "Each question has four choices. The model selects an answer under a specified prompt, and accuracy measures the fraction answered correctly. Replicating a result requires matching the question set, number of demonstrations, prompt format, and option scoring method."
     },
     {
-      "heading": "平均分会掩盖什么",
-      "body": "两个模型得到相同的总分，仍可能在数学和历史上各有长短。阅读论文时，先看同一设置下的逐学科结果，再判断差距是否与自己的学习任务相关。"
+      "heading": "What can the average conceal?",
+      "body": "Two models with the same aggregate score can have different strengths in mathematics and history. Compare subject-level results under the same settings to see which differences matter for a given task."
     }
   ],
-  "question": "一篇论文报告零样本得分，另一篇使用五个示例。能仅凭两者的分差归因于模型结构吗？",
-  "answer": "示例会改变输入，从而改变模型表现。需要先在相同题集、提示和计分方式下测试，归因于结构还需要控制训练数据等其他变量。",
+  "question": "Can a score gap between a zero-shot paper and a five-shot paper establish an architecture effect?",
+  "answer": "Demonstrations change the input and can change performance. Compare models on the same questions with the same prompts and scoring, and control factors such as training data before attributing a gap to architecture.",
   "sources": [
     {
       "title": "Measuring Massive Multitask Language Understanding",
       "url": "https://arxiv.org/abs/2009.03300",
       "pdf": "https://arxiv.org/pdf/2009.03300",
-      "locator": "§3 数据集构成与任务，§4 实验和逐学科表现。"
+      "locator": "Section 3 for the dataset and tasks, and Section 4 for experiments and results by subject."
     }
   ],
   "prereqs": [

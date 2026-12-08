@@ -1,28 +1,28 @@
 {
   "id": "flamingo",
   "title": "Flamingo",
-  "subtitle": "交错图文与少样本学习",
+  "subtitle": "Interleaved images and text for few-shot learning",
   "track": "VLM",
   "date": "2022-04",
-  "summary": "Flamingo 把图像、示例问答和新问题排成一个提示，让预训练语言模型据此接写下一段文字。",
+  "summary": "Flamingo arranges images, example questions and answers, and a new question in one prompt. A pretrained language model then generates the continuation.",
   "sections": [
     {
-      "heading": "图像怎样进入冻结的语言模型",
-      "body": "视觉编码器提取特征后，Perceiver Resampler 用固定数量的查询压缩特征。语言模型中插入带门控的交叉注意力层，使文本位置能够读取相关图像；训练时主要更新这些新增模块。"
+      "heading": "How images reach the frozen language model",
+      "body": "A visual encoder extracts features, and a Perceiver Resampler compresses them into a fixed number of visual latents. Gated cross-attention layers let text positions read the relevant image. Training largely updates the added modules."
     },
     {
-      "heading": "一条推理提示",
-      "body": "给出一张梨的照片和文字“颜色？绿”，再放一张香蕉照片和文字“颜色？”。示例规定了答案形式，下一张图提供判断依据。阅读实验时要同时记录示例数和模型变体。"
+      "heading": "A worked prompt",
+      "body": "Provide a picture of a pear with “Color? Green,” followed by a banana photo and “Color?”. The example specifies the answer format and the new image supplies the evidence. Record both the number of demonstrations and the model variant when reading the experiments."
     }
   ],
-  "question": "提高图像分辨率后，为什么语言侧不必按相同比例增加视觉输入位置？",
-  "answer": "重采样器把可变数量的视觉特征汇聚为固定长度的表示，控制了后续交叉注意力读取的视觉位置数。",
+  "question": "Why can a higher-resolution image leave the number of visual inputs to the language model unchanged?",
+  "answer": "The resampler maps a variable number of image features to a fixed-length representation. This controls how many visual positions the later cross-attention layers read.",
   "sources": [
     {
       "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
       "url": "https://arxiv.org/abs/2204.14198",
       "pdf": "https://arxiv.org/pdf/2204.14198",
-      "locator": "图 3；附录中 Parameter counts for Flamingo models 表"
+      "locator": "Figure 3 and the appendix table on parameter counts for Flamingo models."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "Flamingo-80B",
     "parametersB": 80,
-    "note": "取论文最大变体的约数，计入冻结的视觉、语言模块和新增的跨模态模块。",
+    "note": "Largest reported variant, rounded. Includes frozen vision and language components and newly added cross-modal modules.",
     "source": 0
   }
 }

@@ -1,28 +1,28 @@
 {
   "id": "llama",
   "title": "LLaMA",
-  "subtitle": "兼顾训练与推理成本的稠密模型",
+  "subtitle": "Training dense models with inference cost in mind",
   "track": "LLM",
   "date": "2023-02",
-  "summary": "如果基础模型会被调用很多次，较小的模型即使需要更长时间预训练，也可能带来较低的长期推理成本。LLaMA 从这一问题出发，训练了一组使用公开来源数据的解码器。",
+  "summary": "A smaller model trained on more tokens can cost less to run over the lifetime of a heavily used service. LLaMA explores this trade-off with a family of decoders trained on publicly available data sources.",
   "sections": [
     {
-      "heading": "架构里改了哪些位置",
-      "body": "模型把 RMSNorm 放在子层之前，用 SwiGLU 构造门控前馈网络，并在注意力层的查询和键上应用旋转位置编码。原论文的 §2.2 可与 Transformer 原版逐项对照。"
+      "heading": "What changes in the architecture?",
+      "body": "LLaMA applies RMSNorm before each sublayer, uses a SwiGLU feed-forward network, and applies rotary positional embeddings to attention queries and keys. Section 2.2 explains the choices relative to the original Transformer."
     },
     {
-      "heading": "一次辨读型号的练习",
-      "body": "表 2 将最大的配置记作 65.2B 参数、80 层、1.4T 训练词元。家族名 65B 是简写，参数量和训练词元数又是不同单位。记录型号时保留一行来源，之后才能复现图中的点。"
+      "heading": "Reading a model configuration",
+      "body": "Table 2 lists the largest configuration as 65.2 billion parameters, 80 layers, and 1.4 trillion training tokens. The family name “65B” rounds the parameter count. Record the table entry and distinguish parameters from training tokens when reproducing a timeline point."
     }
   ],
-  "question": "固定训练计算量最优的模型，一定是部署后总成本最低的模型吗？",
-  "answer": "两者优化的成本不同。当请求量很大时，模型的每次推理成本会不断累加，值得把预期的总生成量也加入估算。",
+  "question": "Does optimizing a fixed training budget guarantee the lowest cost over the model’s deployed lifetime?",
+  "answer": "Total cost also depends on inference. When request volume is high, estimate the expected number of generated tokens and the cost of generating them.",
   "sources": [
     {
       "title": "LLaMA: Open and Efficient Foundation Language Models",
       "url": "https://arxiv.org/abs/2302.13971",
       "pdf": "https://arxiv.org/pdf/2302.13971",
-      "locator": "引言、§2.2 与表 2"
+      "locator": "Introduction, Section 2.2, and Table 2."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "LLaMA 65B",
     "parametersB": 65.2,
-    "note": "原论文表 2 的实报参数量 65.2B。家族简称 65B。",
+    "note": "Table 2 reports 65.2 billion parameters. The variant is named 65B.",
     "source": 0
   }
 }

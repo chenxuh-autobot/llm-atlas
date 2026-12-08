@@ -1,28 +1,28 @@
 {
   "id": "reflexion",
   "title": "Reflexion",
-  "subtitle": "跨轮次保存试错经验",
+  "subtitle": "Retaining lessons across attempts",
   "track": "Agent",
   "date": "2023-03",
-  "summary": "当智能体可以重新尝试同一道题时，上一轮失败的轨迹仍有价值。Reflexion 让模型把反馈总结成文字，供下一轮决策读取。",
+  "summary": "An unsuccessful attempt can guide a retry. Reflexion turns feedback into textual reflections that the agent can read in future attempts.",
   "sections": [
     {
-      "heading": "一次尝试结束后留下什么？",
-      "body": "行动模块生成任务轨迹，评估模块根据环境结果、测试或其他反馈判定表现。反思模块读取轨迹与反馈，提炼下一轮值得尝试的修正，并写入情景记忆。下次行动时，基础模型沿用已有权重，提示中多了这些经验。"
+      "heading": "What remains after an attempt?",
+      "body": "The actor generates a trajectory. The evaluator scores its outcome using environmental results, tests, or other feedback. The self-reflection module turns that evidence into an actionable note and stores it in episodic memory. The next attempt reads that note in its prompt with the same underlying model weights."
     },
     {
-      "heading": "把错误定位到一次可检查的选择",
-      "body": "例如，程序在空列表用例上失败。只保存“再仔细些”难以指导重试。若记录“先检查输入是否为空，再读取首项”，下一轮就有明确的修改与验证目标。若测试本身给出了错误反馈，写入记忆的解释也可能误导下一轮。"
+      "heading": "Turning failure into a testable change",
+      "body": "Suppose a program fails on an empty list. “Check whether the list is empty before reading its first item” gives the next attempt a specific change to test. If the evaluator provides misleading feedback, the stored reflection can steer the next attempt in the wrong direction."
     }
   ],
-  "question": "清空情景记忆，再用相同模型和初始提示重试，还能靠什么读到上次写下的反思？",
-  "answer": "如果系统没有其他保存副本的机制，这段经验就不会出现在本轮上下文里。论文中的跨轮适应依赖保存在外部并重新注入的文字。",
+  "question": "If episodic memory is cleared and the model retries with the same initial prompt, how can it recover the previous reflection?",
+  "answer": "The reflection must be stored elsewhere and supplied again. In the paper, adaptation across attempts depends on retaining text externally and reinserting it into context.",
   "sources": [
     {
       "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
       "url": "https://arxiv.org/abs/2303.11366",
       "pdf": "https://arxiv.org/pdf/2303.11366",
-      "locator": "§3 的 Actor、Evaluator、Self-reflection 和 Memory，以及 §4.3 的编程实验"
+      "locator": "Section 3 for the Actor, Evaluator, Self-Reflection, and Memory. Section 4.3 covers programming experiments."
     }
   ],
   "prereqs": [

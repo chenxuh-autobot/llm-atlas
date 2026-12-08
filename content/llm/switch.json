@@ -1,28 +1,28 @@
 {
   "id": "switch",
   "title": "Switch Transformer",
-  "subtitle": "每个词元只选择一个专家",
+  "subtitle": "Routing each token to a single expert",
   "track": "LLM",
   "date": "2021-01",
-  "summary": "Switch 把部分 Transformer 前馈层替换为专家层。路由器为一个 token 计算专家概率，只执行概率最高的专家，再按路由概率缩放其输出。",
+  "summary": "Switch replaces some Transformer feed-forward layers with expert layers. The router predicts expert probabilities for each token, executes the highest-scoring expert, and scales that expert’s output by its routing probability.",
   "sections": [
     {
-      "heading": "为什么会出现容量限制",
-      "body": "把一个批次的词元分送到不同设备时，每个专家只能容纳预留数量的词元。若大量词元选中同一专家，一些词元会跳过该专家的计算，通过残差支路继续传播。"
+      "heading": "Why capacity limits matter",
+      "body": "When a batch is dispatched across devices, each expert can hold a reserved number of tokens. If too many tokens choose one expert, overflow tokens skip that expert computation and continue through the residual connection."
     },
     {
-      "heading": "参数量如何解读",
-      "body": "论文中的 Switch-C 有 2048 个候选专家，报告总量约 1.6T 参数。单个词元在每个 Switch 层只调用一个专家。读实验表时，专家总数、每词元计算量和设备间通信需要分别考虑。"
+      "heading": "Reading the parameter count",
+      "body": "Switch-C has 2,048 candidate experts and about 1.6 trillion total parameters. Each token uses one expert at each Switch layer. Compare expert count, per-token compute, and inter-device communication separately when reading the results."
     }
   ],
-  "question": "若每个词元只走一位专家，为什么仍要使用负载均衡损失？",
-  "answer": "选择次数可能高度集中在少数专家上。均衡损失鼓励分散分配，以减少容量溢出并让更多专家获得训练样本。",
+  "question": "Why use a load-balancing loss if each token already selects just one expert?",
+  "answer": "Many tokens can still select the same few experts. The auxiliary loss encourages a more even assignment, reduces capacity overflow, and lets more experts see training examples.",
   "sources": [
     {
       "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
       "url": "https://arxiv.org/abs/2101.03961",
       "pdf": "https://arxiv.org/pdf/2101.03961",
-      "locator": "§2 路由与容量限制，§5.6 Switch-C 参数"
+      "locator": "Section 2 for routing and capacity, and Section 5.6 for Switch-C parameters."
     }
   ],
   "prereqs": [
@@ -32,7 +32,7 @@
   "model": {
     "name": "Switch-C",
     "parametersB": 1600,
-    "note": "§5.6 报告约 1.6T 总参数，2048 个候选专家，每个词元在各专家层选 1 个。",
+    "note": "Section 5.6 reports about 1.6 trillion parameters and 2,048 candidate experts. Each token selects one expert per expert layer.",
     "source": 0
   }
 }

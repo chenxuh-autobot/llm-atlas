@@ -1,34 +1,34 @@
 {
   "id": "ffn",
-  "title": "逐位置前馈网络",
-  "subtitle": "Transformer 里的稠密 MLP",
+  "title": "Position-Wise Feed-Forward Network",
+  "subtitle": "The dense MLP in a Transformer block",
   "track": "LLM",
   "date": "2017-06",
-  "summary": "注意力聚合上下文后，Transformer 还要加工每个位置的表示。原论文的 FFN 在每个位置执行同一套“线性投影、ReLU、线性投影”。",
+  "summary": "After attention mixes information across positions, the Transformer processes each position’s representation with a feed-forward network. The original FFN applies a linear projection, ReLU, and a second linear projection.",
   "sections": [
     {
-      "heading": "跟踪一个向量的形状",
-      "body": "基础模型中，一个位置的 512 维向量先升到 2048 维，经过 ReLU 后再投回 512 维。同层所有位置共享权重，各层拥有自己的权重。回到 512 维使输出能与残差支路相加。"
+      "heading": "Tracking the dimensions",
+      "body": "In the base model, the vector at each position expands from 512 to 2,048 dimensions, passes through ReLU, and projects back to 512. Positions share the same weights within a layer, and each layer has its own weights. The output dimension matches the residual stream."
     },
     {
-      "heading": "从一套权重到多套专家",
-      "body": "稠密 FFN 让每个 token 走同一套前馈参数。Switch 和 Mixtral 保留逐位置计算，在这一位置放置多套专家权重，并用路由器决定每个 token 应调用哪一套或哪几套。"
+      "heading": "From one MLP to multiple experts",
+      "body": "In a dense FFN, every token passes through the same weights. Switch and Mixtral retain position-wise computation, give the block multiple sets of expert weights, and use a router to select which experts each token uses."
     }
   ],
-  "question": "如果只保留逐位置 FFN，位置一的输入能在这一层改变位置二的输出吗？",
-  "answer": "不能。两个位置会使用同一套参数，却各自处理自己的向量。跨位置传递信息由注意力等操作完成。",
+  "question": "With just the position-wise FFN, can the input at position one change the output at position two in the same layer?",
+  "answer": "Each position processes its own vector with shared weights. Operations such as attention carry information between positions.",
   "sources": [
     {
       "title": "Attention Is All You Need",
       "url": "https://arxiv.org/abs/1706.03762",
       "pdf": "https://arxiv.org/pdf/1706.03762",
-      "locator": "§3.3，式 (2)"
+      "locator": "Section 3.3, equation (2)."
     },
     {
       "title": "Mixtral of Experts",
       "url": "https://arxiv.org/abs/2401.04088",
       "pdf": "https://arxiv.org/pdf/2401.04088",
-      "locator": "§2.1，图 1"
+      "locator": "Section 2.1 and Figure 1."
     }
   ],
   "prereqs": [

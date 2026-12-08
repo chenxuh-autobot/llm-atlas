@@ -1,8 +1,8 @@
 export const tracks = {
-  LLM: {name:'语言模型', color:'#28634e', detail:'从注意力到稀疏专家与推理'},
-  VLM: {name:'视觉语言模型', color:'#3766a0', detail:'连接图像表示与语言生成'},
-  VLA: {name:'视觉语言动作模型', color:'#ac5b2c', detail:'从视觉指令到机器人动作'},
-  Agent: {name:'智能体应用', color:'#865187', detail:'检索、工具调用与环境反馈'}
+  LLM: {name:'Language Models', color:'#28634e', detail:'Attention, sparse experts, and reasoning'},
+  VLM: {name:'Vision-Language Models', color:'#3766a0', detail:'Image representations and text generation'},
+  VLA: {name:'Vision-Language-Action Models', color:'#ac5b2c', detail:'From visual instructions to robot actions'},
+  Agent: {name:'Agent Applications', color:'#865187', detail:'Retrieval, tools, and feedback'}
 };
 
 export function esc(value) {

@@ -1,28 +1,28 @@
 {
   "id": "clip",
   "title": "CLIP",
-  "subtitle": "图文对比学习",
+  "subtitle": "Contrastive image–text learning",
   "track": "VLM",
   "date": "2021-02",
-  "summary": "一张照片配一句描述就能构成监督信号。CLIP 学习衡量图像与文字的匹配程度，让类别名称也能充当分类器。",
+  "summary": "A photo and its description can supply a supervision signal. CLIP learns to score image–text compatibility, allowing descriptions of classes to serve as a classifier.",
   "sections": [
     {
-      "heading": "一批样本怎样产生训练信号",
-      "body": "把一批 N 对图文分别编码并归一化，再计算 N × N 个相似度。沿行找每张图的配文，沿列找每段文字的配图；两个方向的交叉熵共同推动配对样本接近。"
+      "heading": "How a batch provides supervision",
+      "body": "Encode and normalize N image–text pairs, then compute N × N similarities. Each image should match its caption across the row, and each caption should match its image down the column. The two cross-entropy terms bring matching pairs together."
     },
     {
-      "heading": "从检索到零样本分类",
-      "body": "识别一张宠物照片时，可以把候选类别分别写成“a photo of a cat”和“a photo of a dog”，编码后与照片向量比较。描述模板会影响结果。要让系统回答开放式问题，还需要能生成文本的模块。"
+      "heading": "From retrieval to zero-shot classification",
+      "body": "To classify a pet photo, encode “a photo of a cat” and “a photo of a dog” and compare them to the image embedding. The template can affect the result. Open-ended answers can be produced by adding a text generation module."
     }
   ],
-  "question": "给 CLIP 新增一个候选类别，推理时需要重训哪一层？",
-  "answer": "可以直接编码新类别的描述，与已有候选一起比对。这个用法依赖训练数据学到的图文对应关系。",
+  "question": "Which layer must be retrained to add a candidate class at inference time?",
+  "answer": "Encode a description of the new class and compare it alongside the existing candidates. This relies on the image–text relationships learned during training.",
   "sources": [
     {
       "title": "Learning Transferable Visual Models From Natural Language Supervision",
       "url": "https://arxiv.org/abs/2103.00020",
       "pdf": "https://arxiv.org/pdf/2103.00020",
-      "locator": "§2.2、图 1、图 3；§3.1 零样本迁移"
+      "locator": "Section 2.2, Figures 1 and 3, and Section 3.1 for zero-shot transfer."
     }
   ],
   "prereqs": [

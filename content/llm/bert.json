@@ -1,28 +1,28 @@
 {
   "id": "bert",
   "title": "BERT",
-  "subtitle": "双向编码器与掩码语言建模",
+  "subtitle": "Bidirectional encoders and masked language modeling",
   "track": "LLM",
   "date": "2018-10",
-  "summary": "要理解“他到银行存钱”中“银行”的含义，右侧的“存钱”也提供了线索。BERT 用双向 Transformer 编码上下文，再从被选中的位置恢复原词元。",
+  "summary": "In “She deposited cash at the bank,” the words to the left of “bank” help disambiguate it. In “At the bank, she deposited cash,” the clue is on the right. BERT uses a bidirectional Transformer to capture both kinds of context and recover the original tokens at selected positions.",
   "sections": [
     {
-      "heading": "监督信号放在哪",
-      "body": "原始 BERT 随机选中 15% 的输入词元作为预测目标。这些词元大多替换为 [MASK]，其余随机替换或保留原词。掩码语言建模的损失作用于选中的位置；原论文还同时训练下一句预测。"
+      "heading": "Where does supervision come from?",
+      "body": "The original BERT selects 15% of input tokens as prediction targets. Most selected tokens are replaced with [MASK]. The others are replaced with random tokens or left as they are. The masked language modeling loss applies to the selected positions. The original paper also uses next sentence prediction."
     },
     {
-      "heading": "下游任务怎样读取表示",
-      "body": "句子分类任务可以在特殊标记 [CLS] 的最终表示上训练分类器。抽取式问答则对各位置分别给出答案起点与终点的分数。两者可以从同一组预训练编码器权重出发。"
+      "heading": "How do downstream tasks read the encoder?",
+      "body": "A classifier can use the final representation of the special [CLS] token. Extractive question answering scores each position as a possible start or end of the answer span. Both tasks can start from the same pretrained encoder weights."
     }
   ],
-  "question": "为什么不能直接让双向编码器在所有未处理的位置预测该位置原词？",
-  "answer": "它能直接看到当前位置的词元，复制输入就能完成任务。掩盖或扰动一部分位置，使模型必须利用上下文来恢复目标。",
+  "question": "What would happen if a bidirectional encoder tried to predict the original token at every position of an intact sequence?",
+  "answer": "It could copy the input at each position. Corrupting selected positions creates an incentive to use the surrounding context.",
   "sources": [
     {
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "url": "https://arxiv.org/abs/1810.04805",
       "pdf": "https://arxiv.org/pdf/1810.04805",
-      "locator": "§3 模型规模，§3.1 预训练，§4.2 问答"
+      "locator": "Section 3 for model sizes, Section 3.1 for pretraining, and Section 4.2 for question answering."
     }
   ],
   "prereqs": [
@@ -31,7 +31,7 @@
   "model": {
     "name": "BERT-Large",
     "parametersB": 0.34,
-    "note": "§3 的 24 层双向编码器，总参数约 340M。",
+    "note": "24-layer bidirectional encoder with about 340 million total parameters, reported in Section 3.",
     "source": 0
   }
 }

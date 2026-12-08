@@ -1,28 +1,28 @@
 {
   "id": "osworld",
   "title": "OSWorld",
-  "subtitle": "用任务结果评估计算机智能体",
+  "subtitle": "Evaluating computer agents by task outcomes",
   "track": "Agent",
   "date": "2024-04",
-  "summary": "智能体说“已经保存”时，目标文件究竟在哪里？OSWorld 把桌面任务放进可重置的计算机环境，用执行后的实际状态评估任务完成情况。",
+  "summary": "When an agent says it saved a file, where did the file actually end up? OSWorld runs desktop tasks in resettable computer environments and evaluates the resulting state.",
   "sections": [
     {
-      "heading": "同一道任务怎样重复评测？",
-      "body": "2024 年论文收录了 369 项任务，涵盖桌面软件、网页、文件操作和跨应用流程。每个任务定义指令、初始化配置与评估方式。相同的初始文件和应用状态让多次尝试有可比较的起点。"
+      "heading": "How is a task evaluated repeatedly?",
+      "body": "The 2024 paper includes 369 tasks spanning desktop applications, web browsing, file operations, and cross-application workflows. Each defines an instruction, setup, and evaluation procedure. Every attempt can start from the same files and application state."
     },
     {
-      "heading": "怎样读懂一次失败？",
-      "body": "例如，要求把文档导出为 PDF，智能体可能找到正确菜单却把文件存错目录。评分可以检查实际产物，交互记录则帮助区分它是看错控件、选择了错误操作，还是漏做最后一步。比较模型时也要留意模型读取了哪些观察信息。截图能保留图标外观，界面可访问性树则能提供控件名称和结构。"
+      "heading": "Diagnosing a failed export",
+      "body": "An agent might find the right menu for exporting to PDF and save the file in the wrong directory. The evaluator checks the artifact, and the interaction trace can reveal a misread control, wrong action, or missed final step. Compare observation modes as well. Screenshots show icons, while an accessibility tree can expose control names and structure."
     }
   ],
-  "question": "两条操作路径的点击次数不同，却都生成了符合全部要求的目标文件。按最终文件内容与位置评分时，两者能否同时成功？",
-  "answer": "可以。只要实际产物满足该任务评估器的全部条件，就可能得到相同的成功判定。操作效率需要用额外指标衡量。",
+  "question": "Can two action sequences with different numbers of clicks both pass if they produce the same required file in the right location?",
+  "answer": "Both can pass if they satisfy all the evaluator’s conditions. Measuring efficiency calls for a separate metric.",
   "sources": [
     {
       "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
       "url": "https://arxiv.org/abs/2404.07972",
       "pdf": "https://arxiv.org/pdf/2404.07972",
-      "locator": "§2.2–2.4、§3.2–3.3 与 §4.1，任务初始化、状态评估与观察输入"
+      "locator": "Sections 2.2–2.4, 3.2–3.3, and 4.1 for task initialization, state-based evaluation, and observations."
     }
   ],
   "prereqs": [
