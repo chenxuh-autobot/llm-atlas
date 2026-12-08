@@ -1,0 +1,43 @@
+[
+  {
+    "organization": "Tsinghua University",
+    "family": "Robotics Diffusion Transformer",
+    "date": "2024-10-10",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2410.07864",
+    "models": [
+      {
+        "name": "RDT-1B",
+        "parametersB": 1.2,
+        "parameterScope": "policy parameters",
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://rdt-robotics.github.io/rdt-robotics/",
+        "report": "https://arxiv.org/abs/2410.07864",
+        "pdf": "https://arxiv.org/pdf/2410.07864",
+        "note": "The authors report 1.2B parameters for the RDT policy. It predicts coordinated dual-arm actions by diffusion and is conditioned by separately pretrained vision and language encoders."
+      }
+    ]
+  },
+  {
+    "organization": "Tsinghua University",
+    "family": "X-VLA",
+    "date": "2025-10-11",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2510.10274",
+    "models": [
+      {
+        "name": "X-VLA-0.9B",
+        "parametersB": 0.9,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2510.10274",
+        "report": "https://arxiv.org/abs/2510.10274",
+        "pdf": "https://arxiv.org/pdf/2510.10274",
+        "note": "Tsinghua AIR led this collaboration with Shanghai AI Lab and Peking University. The 0.9B policy uses learned embodiment prompts and flow matching to share an action model across robots."
+      }
+    ]
+  }
+]

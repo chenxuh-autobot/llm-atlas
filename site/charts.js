@@ -14,12 +14,13 @@ const marks = new Map(Object.entries({
   '01.AI':'zeroone-color.svg', 'Alibaba Qwen':'qwen-color.svg', 'Allen Institute for AI':'ai2-color.svg',
   'Baidu':'baidu-color.svg', 'BigScience':'bigscience.png', 'ByteDance Seed':'bytedance-color.svg',
   'DeepSeek':'deepseek-color.svg', 'EleutherAI':'eleutherai.png', 'Google':'google-color.svg',
-  'Google DeepMind':'deepmind-color.svg', 'Hugging Face':'huggingface-color.svg', 'Meta':'meta-color.svg',
+  'Google DeepMind':'deepmind-color.svg', 'Hugging Face':'huggingface-color.svg',
+  'IPEC at Shanghai AI Laboratory':'ipec.png', 'Meta':'meta-color.svg',
   'Microsoft':'microsoft-color.svg', 'MiniMax':'minimax-color.svg', 'Mistral AI':'mistral-color.svg',
   'Moonshot AI':'moonshot.svg', 'NVIDIA':'nvidia-color.svg', 'OpenAI':'openai.svg',
-  'Physical Intelligence':'physical-intelligence.png', 'Salesforce':'salesforce.svg',
+  'Physical Intelligence':'physical-intelligence.png', 'Robbyant':'robbyant.png', 'Salesforce':'salesforce.svg',
   'Technology Innovation Institute':'tii-color.svg', 'Tencent Hunyuan':'hunyuan-color.svg',
-  'Z.ai':'zai.svg', 'xAI':'xai.svg'
+  'X Square Robot':'x-square-robot.png', 'Xiaomi Robotics':'xiaomi-robotics.png', 'Z.ai':'zai.svg', 'xAI':'xai.svg'
 }));
 const serif = 'Georgia,serif';
 const mono = 'ui-monospace,SFMono-Regular,Consolas,monospace';
@@ -66,7 +67,7 @@ function modelNode(track, model, {x,y,width,stacked}, measure) {
   const barX = stacked ? 110 : width-62;
   const barY = stacked ? 52 : 38;
   const bar = Math.max(2,Math.min(barWidth,barWidth*(Math.log10(model.parametersB)+2)/6));
-  const summary = `${model.organization} · ${model.name} · ${parameters} total parameters · ${formatDate(model.date)}`;
+  const summary = `${model.organization} · ${model.name} · ${parameters} ${model.parameterScope || 'total parameters'} · ${formatDate(model.date)}`;
   return `<a class="chart-label" href="${modelRoute(track,model)}" aria-label="${esc(summary)}" transform="translate(${x} ${y})">
     <title>${esc(summary)}</title>
     <rect class="label-hit" width="${width}" height="${stacked?65:56}" rx="7" fill="#fcfcf7" stroke="#dde4d8"/>
@@ -124,7 +125,7 @@ function plot(track, models, width) {
     top += compact ? 21 : 27;
   }
   const bottom = top-8;
-  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${bottom+26}" viewBox="0 0 ${width} ${bottom+26}" role="group" aria-label="${track} model timeline by release year and total parameters" font-family="system-ui,sans-serif">
+  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${bottom+26}" viewBox="0 0 ${width} ${bottom+26}" role="group" aria-label="${track} model timeline by release year and parameter count" font-family="system-ui,sans-serif">
     <title>${track} Model Timeline</title>
     <rect width="100%" height="100%" fill="#f5f7ee"/>
     <path class="timeline-spine" d="M${center} 23V${bottom}" fill="none" stroke="#608474" stroke-width="1.6"/>
@@ -144,7 +145,7 @@ export function chartsPage(main, modelsByTrack, track) {
   const models = modelsByTrack[track].filter(model=>track!=='LLM' || model.representative);
   const labs = [...new Set(models.map(m=>m.organization))].sort((a,b)=>a.localeCompare(b));
   const years = [...new Set(models.map(m=>m.date.slice(0,4)))].reverse();
-  main.innerHTML = `<header class="hero timeline-hero"><div><h1>${track} Model Timeline</h1><p>${track==='LLM'?'Representative language models':esc(tracks[track].name)} by release date and total parameter count.</p></div>
+  main.innerHTML = `<header class="hero timeline-hero"><div><h1>${track} Model Timeline</h1><p>${track==='LLM'?'Representative language models':esc(tracks[track].name)} by release date and ${track==='VLA'?'reported':'total'} parameter count.</p></div>
     <nav class="timeline-tabs tabs" aria-label="Model timelines">${timelineTracks.map(id=>`<a class="tab ${id===track?'on':''}" href="#/charts/${id}" ${id===track?'aria-current="page"':''}>${id}</a>`).join('')}</nav></header>
     ${track==='LLM'?lossLinks():''}
     <figure class="chartbox timeline" id="chart-${track}" aria-label="${track} model timeline">
@@ -154,7 +155,7 @@ export function chartsPage(main, modelsByTrack, track) {
         <label class="timeline-search">Model<input type="search" id="timeline-query" placeholder="Search models"></label>
         <button class="source-btn" type="button" data-export="${track}">Download SVG</button>
       </div>
-      <div class="timeline-key"><p role="status"></p><p class="parameter-key"><span aria-hidden="true"></span>Total parameters · log-scale bars</p></div>
+      <div class="timeline-key"><p role="status"></p><p class="parameter-key"><span aria-hidden="true"></span>${track==='VLA'?'Reported':'Total'} parameters · log-scale bars</p></div>
       <div class="chart-canvas"></div>
       <p class="timeline-export-status" role="alert" hidden></p>
       <details class="data-table timeline-data"><summary></summary><div class="timeline-table"></div></details>
@@ -183,7 +184,7 @@ export function chartsPage(main, modelsByTrack, track) {
       <td><a href="${modelRoute(track,m)}">${esc(m.name)}</a></td>
       <td>${size(m.parametersB)}${m.activeB?`<br><small>${size(m.activeB)} active</small>`:''}</td>
       <td>${m.note?esc(m.note):''}<div>${sourceLinks(m)}</div></td></tr>`).join('');
-    table.innerHTML = `<table><thead><tr><th>Date</th><th>Developer</th><th>Model</th><th>Total</th><th>Sources</th></tr></thead><tbody>${rows}</tbody></table>`;
+    table.innerHTML = `<table><thead><tr><th>Date</th><th>Developer</th><th>Model</th><th>${track==='VLA'?'Parameters':'Total'}</th><th>Sources</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function update() {
@@ -227,7 +228,7 @@ export function timelineModelPage(main, track, model, entry) {
     <div class="detail-layout"><article>
       <header class="article-head"><p class="subtitle">${esc(model.organization)} · ${esc(model.family)}</p><h1>${esc(model.name)}</h1></header>
       <section class="body-section"><h2>Model record</h2>
-        <p><strong>${size(model.parametersB)}</strong> total parameters${model.activeB?` · ${size(model.activeB)} active per token`:''}</p>
+        <p><strong>${size(model.parametersB)}</strong> ${esc(model.parameterScope || 'total parameters')}${model.activeB?` · ${size(model.activeB)} active per token`:''}</p>
         <p>${formatDate(model.date)} · ${esc(model.dateBasis)}</p>
         ${model.note?`<p>${esc(model.note)}</p>`:''}
       </section>

@@ -7,3 +7,4 @@ Product names and logos belong to their respective owners. The atlas uses the ma
 - EleutherAI uses the [EleutherAI site icon](https://www.eleuther.ai/favicon-192x192.png).
 - Salesforce uses the [Salesforce site logo](https://www.salesforce.com/content/dam/sfdc-docs/www/logos/logo-salesforce.svg).
 - OpenVLA uses the initials of the [collaborative project](https://openvla.github.io/).
+- The marks for [IPEC](https://huggingface.co/IPEC-COMMUNITY), [Robbyant](https://huggingface.co/robbyant), [X Square Robot](https://huggingface.co/x-square-robot), and [Xiaomi Robotics](https://huggingface.co/XiaomiRobotics) come from their publisher profiles.

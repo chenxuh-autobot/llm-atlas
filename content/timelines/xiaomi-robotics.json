@@ -1,0 +1,22 @@
+[
+  {
+    "organization": "Xiaomi Robotics",
+    "family": "Xiaomi-Robotics-1",
+    "date": "2026-07-16",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2607.15330",
+    "models": [
+      {
+        "name": "Xiaomi-Robotics-1-5B",
+        "parametersB": 5.1,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2607.15330",
+        "report": "https://arxiv.org/abs/2607.15330",
+        "pdf": "https://arxiv.org/pdf/2607.15330",
+        "note": "Table 1 reports 5.1B total parameters for the nominal 5B variant. It couples a Qwen3-VL backbone with a diffusion action transformer."
+      }
+    ]
+  }
+]

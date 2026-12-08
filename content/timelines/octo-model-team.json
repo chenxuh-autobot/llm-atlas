@@ -1,0 +1,24 @@
+[
+  {
+    "organization": "Octo Model Team",
+    "family": "Octo",
+    "date": "2024-05-20",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2405.12213",
+    "models": [
+      {
+        "name": "Octo-Base",
+        "parametersB": 0.093,
+        "parameterScope": "policy parameters",
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://github.com/octo-models/octo#checkpoints",
+        "report": "https://arxiv.org/abs/2405.12213",
+        "pdf": "https://arxiv.org/pdf/2405.12213",
+        "entry": "octo",
+        "note": "The public Octo-Base checkpoint has 93M policy parameters. Octo uses a separate frozen T5 encoder for language instructions. Its diffusion head predicts action chunks from language or image goals."
+      }
+    ]
+  }
+]

@@ -61,5 +61,45 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "MolmoAct",
+    "date": "2025-08-11",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2508.07917",
+    "models": [
+      {
+        "name": "MolmoAct-7B-D",
+        "parametersB": 8,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/allenai/MolmoAct-7B-D-Pretrain-0812",
+        "report": "https://arxiv.org/abs/2508.07917",
+        "pdf": "https://arxiv.org/pdf/2508.07917",
+        "note": "The checkpoint card rounds the full model to 8B. The 7B in the model name denotes its language backbone. MolmoAct predicts depth and image-space traces as intermediates for action."
+      }
+    ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "MolmoAct",
+    "date": "2026-05-04",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2605.02881",
+    "models": [
+      {
+        "name": "MolmoAct2-Pretrain",
+        "parametersB": 5,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/allenai/MolmoAct2-Pretrain",
+        "report": "https://arxiv.org/abs/2605.02881",
+        "pdf": "https://arxiv.org/pdf/2605.02881",
+        "note": "The publisher lists the pretraining checkpoint at 5B. This iteration adds a continuous action expert and uses an action-centric design for faster robot control."
+      }
+    ]
   }
 ]

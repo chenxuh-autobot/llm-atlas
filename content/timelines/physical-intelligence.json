@@ -1,0 +1,44 @@
+[
+  {
+    "organization": "Physical Intelligence",
+    "family": "π",
+    "date": "2025-04-22",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2504.16054",
+    "models": [
+      {
+        "name": "π₀.₅",
+        "parametersB": 3.62,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/lerobot/pi05_base",
+        "report": "https://arxiv.org/abs/2504.16054",
+        "pdf": "https://arxiv.org/pdf/2504.16054",
+        "note": "The count is rounded from the public LeRobot conversion of the base checkpoint. The policy combines high-level task decomposition with low-level action generation for unfamiliar settings.",
+        "id": "physical-intelligence-pi0-5"
+      }
+    ]
+  },
+  {
+    "organization": "Physical Intelligence",
+    "family": "π",
+    "date": "2026-04-16",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2604.15483",
+    "models": [
+      {
+        "name": "π₀.₇",
+        "parametersB": 5,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2604.15483",
+        "report": "https://arxiv.org/abs/2604.15483",
+        "pdf": "https://arxiv.org/pdf/2604.15483",
+        "note": "Section IV of the report gives 5B for the VLA. The policy uses video history and can be steered with language or visual goals.",
+        "id": "physical-intelligence-pi0-7"
+      }
+    ]
+  }
+]

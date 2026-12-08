@@ -42,5 +42,46 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Isaac GR00T",
+    "date": "2025-03-18",
+    "dateBasis": "Public announcement",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks",
+    "models": [
+      {
+        "name": "GR00T N1",
+        "parametersB": 2.2,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2503.14734",
+        "report": "https://arxiv.org/abs/2503.14734",
+        "pdf": "https://arxiv.org/pdf/2503.14734",
+        "note": "The N1 paper reports 2.2B total parameters for the public GR00T-N1-2B model, including its vision-language backbone and action policy."
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Isaac GR00T",
+    "date": "2026-04-17",
+    "dateBasis": "Public checkpoint release",
+    "url": "https://huggingface.co/blog/nvidia/gr00t-n1-7",
+    "models": [
+      {
+        "name": "GR00T N1.7",
+        "parametersB": 3,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/nvidia/GR00T-N1.7-3B",
+        "report": "https://arxiv.org/abs/2503.14734",
+        "pdf": "https://arxiv.org/pdf/2503.14734",
+        "reportTitle": "GR00T N1 family paper",
+        "note": "NVIDIA lists this checkpoint at 3B. The April release follows the March 2026 early-access announcement. The family paper covers the original design and the model card details the N1.7 checkpoint."
+      }
+    ]
   }
 ]

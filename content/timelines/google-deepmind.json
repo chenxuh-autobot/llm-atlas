@@ -250,5 +250,25 @@
         "sizeUrl": "https://arxiv.org/abs/2607.02770"
       }
     ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "RT-X",
+    "date": "2023-10-13",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2310.08864",
+    "models": [
+      {
+        "name": "RT-2-X (55B)",
+        "parametersB": 55,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2310.08864",
+        "report": "https://arxiv.org/abs/2310.08864",
+        "pdf": "https://arxiv.org/pdf/2310.08864",
+        "note": "The 55B RT-2-X policy in Table II of the Open X-Embodiment paper was trained across robot embodiments. The paper also evaluates a separate 5B variant."
+      }
+    ]
   }
 ]

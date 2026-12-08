@@ -1,0 +1,42 @@
+[
+  {
+    "organization": "Robbyant",
+    "family": "LingBot-VLA",
+    "date": "2026-01-26",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2601.18692",
+    "models": [
+      {
+        "name": "LingBot-VLA-4B",
+        "parametersB": 4,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/robbyant/lingbot-vla-4b",
+        "report": "https://arxiv.org/abs/2601.18692",
+        "pdf": "https://arxiv.org/pdf/2601.18692",
+        "note": "The publisher lists this 4B checkpoint separately from the optional depth variant. Its training corpus covers multiple dual-arm embodiments."
+      }
+    ]
+  },
+  {
+    "organization": "Robbyant",
+    "family": "LingBot-VLA",
+    "date": "2026-07-07",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2607.06403",
+    "models": [
+      {
+        "name": "LingBot-VLA 2.0 (6B)",
+        "parametersB": 6,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/robbyant/lingbot-vla-v2-6b",
+        "report": "https://arxiv.org/abs/2607.06403",
+        "pdf": "https://arxiv.org/pdf/2607.06403",
+        "note": "The publisher lists the base checkpoint at 6B. Version 2.0 expands the action space beyond dual arms and uses future prediction as a training objective."
+      }
+    ]
+  }
+]

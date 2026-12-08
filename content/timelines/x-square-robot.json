@@ -1,0 +1,42 @@
+[
+  {
+    "organization": "X Square Robot",
+    "family": "WALL-OSS",
+    "date": "2026-05-28",
+    "dateBasis": "Public checkpoint release",
+    "url": "https://www.prnewswire.com/news-releases/x-square-robot-open-sources-wall-oss-0-5--bringing-pretrained-vla-performance-closer-to-post-training-levels-302784293.html",
+    "models": [
+      {
+        "name": "WALL-OSS-0.5",
+        "parametersB": 4,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/x-square-robot/wall-oss-0.5",
+        "report": "https://arxiv.org/abs/2605.30877",
+        "pdf": "https://arxiv.org/pdf/2605.30877",
+        "note": "The publisher lists the pretraining checkpoint at 4B. It pairs vision-language reasoning with continuous action generation."
+      }
+    ]
+  },
+  {
+    "organization": "X Square Robot",
+    "family": "WALL-OSS",
+    "date": "2026-11-23",
+    "dateBasis": "Public announcement",
+    "url": "https://x2robot.com/blogs/wall-oss-1-en/",
+    "models": [
+      {
+        "name": "WALL-OSS-1.0 Lite",
+        "parametersB": 5,
+        "tracks": [
+          "VLA"
+        ],
+        "sizeUrl": "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base",
+        "report": "https://x2robot.com/blogs/wall-oss-1-en/",
+        "reportTitle": "WALL-OSS-1.0 research write-up",
+        "note": "The 5B figure refers to the published Lite RoboDojo checkpoint. The family is pretrained on vision, language, and actions together and uses keyframe memory for longer tasks."
+      }
+    ]
+  }
+]
