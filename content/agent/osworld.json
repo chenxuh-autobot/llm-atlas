@@ -4,7 +4,7 @@
   "subtitle": "Evaluating computer agents by task outcomes",
   "track": "Agent",
   "date": "2024-04",
-  "summary": "When an agent says it saved a file, where did the file actually end up? OSWorld runs desktop tasks in resettable computer environments and evaluates the resulting state.",
+  "summary": "OSWorld runs desktop tasks in resettable environments and evaluates the resulting computer state.",
   "sections": [
     {
       "heading": "How is a task evaluated repeatedly?",
@@ -24,6 +24,7 @@
     }
   ],
   "prereqs": [
-    "react"
+    "react",
+    "webarena"
   ]
 }

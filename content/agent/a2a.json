@@ -1,0 +1,34 @@
+{
+  "id": "a2a",
+  "title": "Agent2Agent Protocol (A2A)",
+  "subtitle": "Exchanging tasks and results across agent systems",
+  "track": "Agent",
+  "date": "2025-04",
+  "summary": "A2A defines how independent agents advertise capabilities, exchange messages, and return task results.",
+  "sections": [
+    {
+      "heading": "Discovery and task state",
+      "body": "An Agent Card describes what the remote agent can do and how to reach it. A client sends a message. If the work needs a trackable task, the server can return a task ID, report changes in status, and deliver result artifacts."
+    },
+    {
+      "heading": "Delegation across services",
+      "body": "A reading assistant can ask a separate bibliographic agent to normalize a citation. It can use the task status to tell whether the work is still in progress and verify the returned citation before adding it to a bibliography. Each agent can use its own model and internal tools."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Announcing the Agent2Agent Protocol (A2A)",
+      "url": "https://developers.googleblog.com/a2a-a-new-era-of-agent-interoperability/",
+      "locator": "The April 2025 announcement, especially How A2A works."
+    },
+    {
+      "title": "A2A Protocol Specification",
+      "url": "https://a2a-protocol.org/v0.3.0/specification/",
+      "locator": "Version 0.3.0. See Agent Card, Task, Message, and Artifact."
+    }
+  ],
+  "prereqs": [
+    "autogen",
+    "mcp"
+  ]
+}

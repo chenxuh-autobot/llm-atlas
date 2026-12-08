@@ -1,0 +1,30 @@
+{
+  "id": "autogen",
+  "title": "AutoGen",
+  "subtitle": "Building agent workflows from message exchanges",
+  "track": "Agent",
+  "date": "2023-08",
+  "summary": "AutoGen composes agents that exchange messages and can incorporate model calls, tools, and human input.",
+  "sections": [
+    {
+      "heading": "Conversable agents",
+      "body": "An agent receives a message and uses its configured reply mechanism. It may write a response, request human input, or call a tool. Conversation patterns, participants, and termination conditions define the control flow of an application."
+    },
+    {
+      "heading": "Separate responsibilities",
+      "body": "A data analyst can propose a calculation, an execution agent can return the result, and a reviewer can check that the units match the request. A termination condition can require a validated result or stop the workflow after a round limit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "url": "https://arxiv.org/abs/2308.08155",
+      "pdf": "https://arxiv.org/pdf/2308.08155",
+      "locator": "Sections 2.1–2.2 for conversable agents and conversation programming."
+    }
+  ],
+  "prereqs": [
+    "camel",
+    "function-calling"
+  ]
+}

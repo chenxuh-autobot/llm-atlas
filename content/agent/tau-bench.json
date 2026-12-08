@@ -1,0 +1,31 @@
+{
+  "id": "tau-bench",
+  "title": "τ-bench",
+  "subtitle": "Measuring reliability in policy-governed tool interactions",
+  "track": "Agent",
+  "date": "2024-06",
+  "summary": "τ-bench tests agents that must converse with simulated users, call tools, and follow domain policies.",
+  "sections": [
+    {
+      "heading": "Evaluate the resulting record",
+      "body": "The simulated user can supply information the agent needs during the dialogue. The agent uses domain tools under written policies. A task can check the final database state, such as whether an allowed change was recorded correctly."
+    },
+    {
+      "heading": "Reliability across repeated runs",
+      "body": "The pass^k metric estimates success on every one of k attempts for the same task. With independent trials and a fixed per-task success probability p, that probability is p^k. This makes repeated failures visible even when one run happens to succeed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "pdf": "https://arxiv.org/pdf/2406.12045",
+      "locator": "The user simulator, benchmark design, and pass^k analysis."
+    }
+  ],
+  "prereqs": [
+    "function-calling",
+    "agentbench",
+    "pass-at-k"
+  ]
+}

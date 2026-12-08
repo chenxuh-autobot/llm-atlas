@@ -1,0 +1,29 @@
+{
+  "id": "generative-agents",
+  "title": "Generative Agents",
+  "subtitle": "Retrieving and synthesizing an experience stream",
+  "track": "Agent",
+  "date": "2023-04",
+  "summary": "Generative Agents store experiences and retrieve them using recency, relevance, and importance.",
+  "sections": [
+    {
+      "heading": "A memory stream",
+      "body": "Record observations as natural-language entries. For the current situation, score memories using how recently they were accessed, how relevant their contents are, and how important they were judged to be. Supply selected entries as context for the next action."
+    },
+    {
+      "heading": "Reflection and planning",
+      "body": "A simulated character may remember several separate encounters and write a higher-level reflection about a relationship. Later planning can use that reflection. Keep the supporting observations available because a synthesis can add an incorrect implication."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "pdf": "https://arxiv.org/pdf/2304.03442",
+      "locator": "Sections 4.1–4.3 for memory retrieval, reflection, and planning."
+    }
+  ],
+  "prereqs": [
+    "rag"
+  ]
+}

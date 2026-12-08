@@ -1,0 +1,29 @@
+{
+  "id": "mrkl",
+  "title": "MRKL Systems",
+  "subtitle": "A router connecting language models to specialist modules",
+  "track": "Agent",
+  "date": "2022-05",
+  "summary": "MRKL routes parts of a request to external knowledge sources or specialized reasoning modules.",
+  "sections": [
+    {
+      "heading": "The router and specialists",
+      "body": "A request can contain both language understanding and an operation with a defined interface. A router selects a module such as a calculator or knowledge service and passes the right inputs to it. The module returns an observation the language model can use in its response."
+    },
+    {
+      "heading": "A worked example",
+      "body": "To estimate the cost of buying seven notebooks at $2.40 each, first extract the quantity and price. Send those numbers to the calculator. The final answer combines the result, $16.80, with the original context and units. Each interface can be checked independently."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning",
+      "url": "https://arxiv.org/abs/2205.00445",
+      "pdf": "https://arxiv.org/pdf/2205.00445",
+      "locator": "Sections 2–3 for the architecture and calculator example."
+    }
+  ],
+  "prereqs": [
+    "gpt3"
+  ]
+}

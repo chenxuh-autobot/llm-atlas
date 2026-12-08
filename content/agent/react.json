@@ -4,7 +4,7 @@
   "subtitle": "Using observations to choose the next action",
   "track": "Agent",
   "date": "2022-10",
-  "summary": "A model can issue a query, read the result, and decide what to look up next. ReAct interleaves reasoning, actions, and observations in a task trajectory.",
+  "summary": "ReAct interleaves reasoning, actions, and observations so the model can decide what to do next.",
   "sections": [
     {
       "heading": "Where does the observation come from?",
@@ -12,7 +12,7 @@
     },
     {
       "heading": "Following a clue",
-      "body": "To find a film director’s birthplace, the first lookup may reveal only the director’s name. The name then becomes the search term for a second lookup. In Figure 1, identify the first observation that provides enough evidence to answer the original question."
+      "body": "To find a film director’s birthplace, the first lookup may reveal only the director’s name. The name then becomes the search term for a second lookup. The second observation can supply the evidence needed to answer the original question."
     }
   ],
   "sources": [
@@ -24,6 +24,7 @@
     }
   ],
   "prereqs": [
+    "agent-loop",
     "gpt3",
     "rag"
   ]

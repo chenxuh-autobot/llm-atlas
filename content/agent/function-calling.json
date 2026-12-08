@@ -1,0 +1,34 @@
+{
+  "id": "function-calling",
+  "title": "Structured Function Calling",
+  "subtitle": "Separating proposed tool calls from runtime execution",
+  "track": "Agent",
+  "date": "2023-06",
+  "summary": "Function calling lets a model propose a named tool and typed arguments for the application to execute.",
+  "sections": [
+    {
+      "heading": "Model output and runtime responsibilities",
+      "body": "The application gives the model tool descriptions and schemas. The model produces a tool name and arguments. The runtime parses the proposal, checks the types and permitted scope, invokes the function, and returns the result as an observation."
+    },
+    {
+      "heading": "Read a tool result before claiming success",
+      "body": "An agent can propose a room lookup using a building name and a date. A valid call only proves the argument shape is acceptable. The lookup may still return no availability. To evaluate the interaction, check the selected tool, argument accuracy, and how the agent uses its response."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Function calling and other API updates",
+      "url": "https://openai.com/index/function-calling-and-other-api-updates/",
+      "locator": "Function calling section and the June 2023 API examples."
+    },
+    {
+      "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+      "url": "https://proceedings.mlr.press/v267/patil25a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/patil25a/patil25a.pdf",
+      "locator": "The function-call evaluation and multi-turn task design."
+    }
+  ],
+  "prereqs": [
+    "agent-loop"
+  ]
+}

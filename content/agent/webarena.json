@@ -1,0 +1,29 @@
+{
+  "id": "webarena",
+  "title": "WebArena",
+  "subtitle": "Evaluating long-horizon tasks in reproducible websites",
+  "track": "Agent",
+  "date": "2023-07",
+  "summary": "WebArena provides self-hosted websites and checks whether an agent achieved a specified outcome.",
+  "sections": [
+    {
+      "heading": "An interactive environment",
+      "body": "The agent works with sites that model realistic tasks such as shopping, discussion, and content management. Actions change the underlying state. Resettable instances let experiments start from the same state."
+    },
+    {
+      "heading": "Measure the outcome",
+      "body": "A request to create a shopping list can be scored by inspecting the resulting list and items. An agent may read the same pages in a different order and still succeed. Final-state checks allow these alternate paths while detecting plausible text that reports a change that did not occur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "pdf": "https://arxiv.org/pdf/2307.13854",
+      "locator": "Sections 2–3 for the environment and functional evaluation."
+    }
+  ],
+  "prereqs": [
+    "react"
+  ]
+}

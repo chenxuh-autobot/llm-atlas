@@ -1,0 +1,31 @@
+{
+  "id": "lats",
+  "title": "Language Agent Tree Search",
+  "subtitle": "Searching action and observation trajectories",
+  "track": "Agent",
+  "date": "2023-10",
+  "summary": "LATS applies tree search to agent actions using environment feedback and language-model value estimates.",
+  "sections": [
+    {
+      "heading": "How the tree grows",
+      "body": "Each node records a partial interaction history. The search selects a promising node, expands it with candidate actions, and evaluates the resulting trajectory. Rewards from completed rollouts update the estimates for earlier decisions."
+    },
+    {
+      "heading": "Actions change the state",
+      "body": "A simulated shopping agent can try a different search route after filters return no valid results. The tree includes observations from the environment, so distinct branches can reach distinct states. To compare alternatives that change state, the environment must support faithful resets, snapshots, or simulations."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+      "url": "https://arxiv.org/abs/2310.04406",
+      "pdf": "https://arxiv.org/pdf/2310.04406",
+      "locator": "Section 3 and Figure 2 for selection, expansion, scoring, and reflection."
+    }
+  ],
+  "prereqs": [
+    "tree-of-thoughts",
+    "react",
+    "reflexion"
+  ]
+}

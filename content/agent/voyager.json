@@ -1,0 +1,30 @@
+{
+  "id": "voyager",
+  "title": "Voyager",
+  "subtitle": "Reusing executable skills learned through interaction",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "Voyager builds a library of successful programs while following an automatic curriculum in Minecraft.",
+  "sections": [
+    {
+      "heading": "A procedural memory",
+      "body": "The agent proposes a task, generates a program, executes it in the game, and revises it using observations and execution errors. A successful program is stored with a description, so later tasks can retrieve and compose related skills."
+    },
+    {
+      "heading": "Transfer through reuse",
+      "body": "A collecting task can save a reusable resource-gathering program. A later crafting task can invoke that program before assembling an item. The library preserves a procedure as an artifact that can be executed, alongside text describing when it may be useful."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "url": "https://arxiv.org/abs/2305.16291",
+      "pdf": "https://arxiv.org/pdf/2305.16291",
+      "locator": "Section 2 and Figure 2 for the curriculum, skill library, and iterative prompting."
+    }
+  ],
+  "prereqs": [
+    "agent-loop",
+    "reflexion"
+  ]
+}

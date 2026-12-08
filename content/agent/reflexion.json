@@ -4,7 +4,7 @@
   "subtitle": "Retaining lessons across attempts",
   "track": "Agent",
   "date": "2023-03",
-  "summary": "An unsuccessful attempt can guide a retry. Reflexion turns feedback into textual reflections that the agent can read in future attempts.",
+  "summary": "Reflexion converts feedback from earlier attempts into textual lessons the agent can apply on a retry.",
   "sections": [
     {
       "heading": "What remains after an attempt?",

@@ -1,0 +1,29 @@
+{
+  "id": "swe-bench",
+  "title": "SWE-bench",
+  "subtitle": "Measuring repository-level software issue resolution",
+  "track": "Agent",
+  "date": "2023-10",
+  "summary": "SWE-bench asks systems to produce patches for real repository issues and evaluates them with tests.",
+  "sections": [
+    {
+      "heading": "What a task supplies",
+      "body": "A task pairs an issue description with a repository snapshot. The system submits a patch. The test harness checks whether tests associated with the issue now pass and whether selected previously passing tests still pass."
+    },
+    {
+      "heading": "What a result captures",
+      "body": "For a formatting bug, a correct patch should handle the failing input while preserving existing behavior that the tests cover. Compare reported scores using the same benchmark split, harness, and tool budget, especially when the resolution process is agentic."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "pdf": "https://arxiv.org/pdf/2310.06770",
+      "locator": "Sections 2–3 for task collection, patch evaluation, and the test protocol."
+    }
+  ],
+  "prereqs": [
+    "agentbench"
+  ]
+}

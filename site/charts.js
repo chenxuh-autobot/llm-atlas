@@ -62,7 +62,7 @@ export function chartsPage(main,entries) {
     const items=measured.filter(x=>x.track===track);
     const rows=items.map(n=>{
       const m=n.model, s=n.sources[m.source];
-      return `<tr><td>${n.date}</td><td><a href="${topic(n.id)}">${esc(m.name)}</a></td><td>${m.parametersB} B</td><td>${esc(m.note)} ${external(s.pdf,'Paper','textlink')}</td></tr>`;
+      return `<tr><td>${n.date}</td><td><a href="${topic(n.id)}">${esc(m.name)}</a></td><td>${m.parametersB} B</td><td>${esc(m.note)} ${external(s.pdf || s.url,s.pdf?'Paper':'Source','textlink')}</td></tr>`;
     }).join('');
     return `<section class="chartbox" id="chart-${track}"><div class="chart-head"><div><h2>${track} · ${tracks[track].name}</h2><small>Total parameters (billions, log₁₀)</small></div><button class="source-btn" data-export="${track}">Download SVG</button></div>
       ${items.length?`<div class="chart-scroll">${makeChart(track,items)}</div>`:'<p class="empty">No entries in this track report a total parameter count.</p>'}

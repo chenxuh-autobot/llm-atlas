@@ -1,0 +1,30 @@
+{
+  "id": "browsecomp",
+  "title": "BrowseComp",
+  "subtitle": "Evaluating persistent web research",
+  "track": "Agent",
+  "date": "2025-04",
+  "summary": "BrowseComp challenges agents to locate hard-to-find public facts and return short, verifiable answers.",
+  "sections": [
+    {
+      "heading": "Clues and verification",
+      "body": "A question may identify its answer only through several indirect clues. An agent may reformulate a search, follow sources, and verify the candidate against the full clue set. A plausible match to one clue can be a false lead."
+    },
+    {
+      "heading": "Where errors arise",
+      "body": "A run can miss the right source, misread it, or stop before verifying a candidate. Final-answer scores summarize outcomes across questions. Reviewing the search trace and tool budget helps explain performance differences."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents",
+      "url": "https://arxiv.org/abs/2504.12516",
+      "pdf": "https://arxiv.org/pdf/2504.12516",
+      "locator": "The benchmark construction, example questions, and comparison across browsing budgets."
+    }
+  ],
+  "prereqs": [
+    "gaia",
+    "webarena"
+  ]
+}

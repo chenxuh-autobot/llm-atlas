@@ -41,7 +41,28 @@ const llmTopics = {
     'self-consistency', 'test-time-compute', 'constrained-decoding'
   ]}
 };
-const llmTopicUrl = id => trackUrl('LLM') + '/' + id;
+const agentTopics = {
+  fundamentals: {label:'Agent Fundamentals', entries:[
+    'mrkl', 'agent-loop', 'react', 'pal', 'agent-workflows'
+  ]},
+  planning: {label:'Planning and Feedback', entries:[
+    'reflexion', 'self-refine', 'plan-and-solve', 'tree-of-thoughts', 'lats'
+  ]},
+  memory: {label:'Memory and Retrieval', entries:[
+    'rag', 'generative-agents', 'memgpt', 'voyager'
+  ]},
+  tools: {label:'Tools and Protocols', entries:[
+    'toolformer', 'gorilla', 'rewoo', 'function-calling', 'mcp', 'agent-skills'
+  ]},
+  'multi-agent': {label:'Multi-Agent Systems', entries:[
+    'camel', 'autogen', 'magentic-one', 'a2a'
+  ]},
+  evaluation: {label:'Environments and Evaluation', entries:[
+    'webarena', 'agentbench', 'swe-bench', 'gaia', 'osworld', 'swe-agent', 'tau-bench', 'browsecomp'
+  ]}
+};
+const topicsByTrack = {LLM: llmTopics, Agent: agentTopics};
+const trackTopicUrl = (track, id) => trackUrl(track) + '/' + id;
 let entries, byId, repo, branch, papers, stopGraph;
 
 function indexPapers() {
@@ -64,18 +85,20 @@ function tabs(track) {
 }
 function showMap(track, topicId) {
   const trackEntries = entries.filter(entry=>track==='all'||entry.track===track);
-  const selected = track === 'LLM' && Object.hasOwn(llmTopics, topicId) ? topicId : '';
+  const groups = topicsByTrack[track] ?? {};
+  const filterId = track.toLowerCase() + '-topic';
+  const selected = Object.hasOwn(groups, topicId) ? topicId : '';
   function entriesForTopic(id) {
-    const topicEntries = llmTopics[id]?.entries;
+    const topicEntries = groups[id]?.entries;
     return topicEntries ? trackEntries.filter(entry=>topicEntries.includes(entry.id)) : trackEntries;
   }
   function mapTitle(id) {
-    return llmTopics[id]?.label ?? (track === 'all' ? 'Knowledge Map' : tracks[track].name);
+    return groups[id]?.label ?? (track === 'all' ? 'Knowledge Map' : tracks[track].name);
   }
   let subset = entriesForTopic(selected);
-  const topicFilter = track === 'LLM' ? `<label class="topic-filter">Topic
-    <select id="llm-topic"><option value="">All LLM topics</option>
-    ${Object.entries(llmTopics).map(([id, group])=>
+  const topicFilter = Object.hasOwn(topicsByTrack, track) ? `<label class="topic-filter">Topic
+    <select id="${filterId}"><option value="">All ${track} topics</option>
+    ${Object.entries(groups).map(([id, group])=>
       `<option value="${id}" ${id===selected?'selected':''}>${esc(group.label)}</option>`
     ).join('')}</select></label>` : '';
   main.innerHTML=`<header class="hero"><div><h1>Foundation Model Atlas</h1><p>Trace how language models evolved and how they came to work with images, actions, and tools.</p></div>
@@ -99,12 +122,12 @@ function showMap(track, topicId) {
     list.scrollTop=0;
   };
   input.oninput=update;update();
-  const filter = document.getElementById('llm-topic');
+  const filter = document.getElementById(filterId);
   if (filter) {
     filter.onchange = () => {
       subset = entriesForTopic(filter.value);
       document.getElementById('map-heading').textContent = mapTitle(filter.value);
-      const url = filter.value ? llmTopicUrl(filter.value) : trackUrl(track);
+      const url = filter.value ? trackTopicUrl(track, filter.value) : trackUrl(track);
       history.replaceState(history.state, '', url);
       stopGraph?.();
       stopGraph = renderGraph(graphArea, subset, track);
@@ -120,36 +143,37 @@ function showEntry(n) {
   const before=n.prereqs.map(id=>byId.get(id)), after=entries.filter(item=>item.prereqs.includes(n.id));
   const path='content/'+n.track.toLowerCase()+'/'+n.id+'.json';
   const edit=repo+'/edit/'+branch+'/'+path;
-  const group = n.track === 'LLM' && Object.entries(llmTopics).find(([, group])=>group.entries.includes(n.id));
-  const groupLink = group ? `<a href="${llmTopicUrl(group[0])}">${esc(group[1].label)}</a><span>/</span>` : '';
+  const group = Object.entries(topicsByTrack[n.track] ?? {}).find(([, group])=>group.entries.includes(n.id));
+  const groupLink = group ? `<a href="${trackTopicUrl(n.track, group[0])}">${esc(group[1].label)}</a><span>/</span>` : '';
+  const modelSource = n.model && n.sources[n.model.source];
   main.innerHTML=`<div class="breadcrumb"><a href="#/">Knowledge Map</a><span>/</span><a href="${trackUrl(n.track)}">${n.track} · ${tracks[n.track].name}</a><span>/</span>${groupLink}<span>${esc(n.title)}</span></div>
     <div class="detail-layout"><article><header class="article-head"><div class="meta">${marker(n.track)}<span class="date">First released · ${n.date}</span></div>
     <h1>${esc(n.title)}</h1><p class="subtitle">${esc(n.subtitle)}</p><p class="lede">${esc(n.summary)}</p></header>
     ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2>
       <p>${esc(s.body)}</p>${s.formula?`<pre class="formula">${esc(s.formula)}</pre>`:''}</section>`).join('')}
     <section class="bibliography"><h2>Papers and Reading Guide</h2>${n.sources.map(s=>
-      `<div class="paper-item">${external(s.url,s.title,'paper-title')}<p class="locator">${esc(s.locator)}</p>${external(s.pdf,'Read PDF')}</div>`).join('')}</section></article>
+      `<div class="paper-item">${external(s.url,s.title,'paper-title')}<p class="locator">${esc(s.locator)}</p>${s.pdf ? external(s.pdf,'Read PDF') : ''}</div>`).join('')}</section></article>
     <aside class="aside"><section class="side-card"><h2>Reading Path</h2><h3>Prerequisites</h3>${related(before)||'<p>You can start here.</p>'}
     ${after.length?`<h3>Read Next</h3>${related(after)}`:''}</section>
-    ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p>${external(n.sources[n.model.source].pdf,'Check the source','textlink')}</section>`:''}
+    ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p>${external(modelSource.pdf || modelSource.url,'Check the source','textlink')}</section>`:''}
     <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the explanation or sources in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}</section></aside></div>`;
 }
 function showHistory() {
   const years = [...new Set(entries.map(n=>n.date.slice(0,4)))];
-  main.innerHTML=`<header class="hero"><div><h1>Milestones</h1><p>Browse milestones by the month their source papers first appeared. Each entry covers the research question, method, and related work.</p></div></header>
+  main.innerHTML=`<header class="hero"><div><h1>Milestones</h1><p>Browse milestones by first release month. Each entry explains the contribution and points to its sources.</p></div></header>
     <div class="history">${years.map(year=>`<section class="epoch"><h2>${year}</h2><div>
       ${entries.filter(n=>n.date.startsWith(year)).map(n=>`<a class="event" href="${topic(n.id)}"><span class="date">${new Date(n.date + '-01T00:00:00Z').toLocaleString('en', {month:'short', timeZone:'UTC'})}</span>${marker(n.track)}<span><b>${esc(n.title)}</b><small>${esc(n.subtitle)}</small></span></a>`).join('')}
     </div></section>`).join('')}</div>`;
 }
 function showPapers() {
-  main.innerHTML=`<header class="hero"><div><h1>Paper Index</h1><p>Find the original papers. Each entry points to relevant sections, figures, tables, or pages.</p></div></header>
+  main.innerHTML=`<header class="hero"><div><h1>Paper Index</h1><p>Find the original papers and specifications. Each entry points to relevant sections, figures, tables, or pages.</p></div></header>
     <section class="surveybox"><div><h2>A Survey of Large Language Models</h2><p>Zhao et al., version 19. Figure 2 traces four stages of language modeling. Sections 4–7 cover pretraining, adaptation, utilization, and evaluation.</p></div>${external('https://arxiv.org/pdf/2303.18223v19','Read Survey')}</section>
-    <div class="section-tools"><h2 class="panel-title">Cited Papers</h2>${searchField('Search by paper or entry','paper-search')}</div><div class="paper-list"></div>`;
+    <div class="section-tools"><h2 class="panel-title">Cited Sources</h2>${searchField('Search by source or entry','paper-search')}</div><div class="paper-list"></div>`;
   const input=main.querySelector('input'), list=main.querySelector('.paper-list');
   const update=()=>{
     const q=input.value.trim().toLowerCase();
     list.innerHTML=papers.filter(s=>s.url!==survey&&[s.title,...s.items.map(n=>n.title)].join(' ').toLowerCase().includes(q)).map(s=>
-      `<div class="paper-row">${external(s.url,s.title,'paper-title')}<div>${related(s.items)}</div>${external(s.pdf,'PDF')}</div>`).join('')||'<p class="empty">No matching papers.</p>';
+      `<div class="paper-row">${external(s.url,s.title,'paper-title')}<div>${related(s.items)}</div>${external(s.pdf || s.url,s.pdf?'PDF':'Source')}</div>`).join('')||'<p class="empty">No matching sources.</p>';
   };
   input.oninput=update;update();
 }

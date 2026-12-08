@@ -1,0 +1,38 @@
+{
+  "id": "mcp",
+  "title": "Model Context Protocol (MCP)",
+  "subtitle": "A host–client–server interface for connecting tools and context",
+  "track": "Agent",
+  "date": "2024-11",
+  "summary": "MCP gives agent hosts a common protocol for discovering tools and exchanging context with servers.",
+  "sections": [
+    {
+      "heading": "The three roles",
+      "body": "An agent application acts as the host. It creates client instances that maintain server connections and negotiate capabilities. A server exposes features such as tools, resources, and prompts. This makes an integration reusable across compatible hosts."
+    },
+    {
+      "heading": "One discovery and call",
+      "body": "An inventory server advertises a stock-lookup tool and its input schema. The host can make that tool available to the model, invoke it through the client when appropriate, and pass the returned data back as an observation. The host handles permissions and consent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing the Model Context Protocol",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "locator": "The November 2024 announcement."
+    },
+    {
+      "title": "Model Context Protocol Specification · Architecture",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/architecture",
+      "locator": "Version 2025-11-25. Host, client, and server responsibilities."
+    },
+    {
+      "title": "Model Context Protocol Specification · Tools",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "locator": "Version 2025-11-25. Discovery, invocation, and input schemas."
+    }
+  ],
+  "prereqs": [
+    "function-calling"
+  ]
+}

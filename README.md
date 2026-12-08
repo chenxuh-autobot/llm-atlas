@@ -1,6 +1,6 @@
 # Model Atlas
 
-An open-source study guide to language models, vision-language models, vision-language-action models, and agents. Follow prerequisites through the knowledge map or read the papers in release order. Each entry explains the concept and points to relevant sections of the original English-language papers.
+An open-source study guide to language models, vision-language models, vision-language-action models, and agents. Follow prerequisites through the knowledge map or read milestones in release order. Each entry explains the concept and points to relevant sections of original papers or official specifications.
 
 [Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [Model Timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
 
@@ -13,7 +13,7 @@ An open-source study guide to language models, vision-language models, vision-la
 | LLM | How does a token read its context? How can multiple experts take the place of one feed-forward network? | [Transformer](content/llm/transformer.json) → [Position-Wise Feed-Forward Network](content/llm/ffn.json) → [Switch Transformer](content/llm/switch.json) |
 | VLM | How can an image be represented so a model can match it with text or generate a description? | [CLIP](content/vlm/clip.json) → [Flamingo](content/vlm/flamingo.json) → [BLIP-2](content/vlm/blip2.json) |
 | VLA | How does a robot turn a camera observation and an instruction into an action? | [RT-1](content/vla/rt1.json) → [RT-2](content/vla/rt2.json) → [OpenVLA](content/vla/openvla.json) |
-| Agent | How do retrieved documents, tool outputs, and environmental feedback inform the next decision? | [RAG](content/agent/rag.json) → [ReAct](content/agent/react.json) → [Reflexion](content/agent/reflexion.json) |
+| Agent | How does a language model use tools and observations to complete a task? | [The Agent Loop](content/agent/agent-loop.json) → [ReAct](content/agent/react.json) → [Reflexion](content/agent/reflexion.json) |
 
 The overview shows selected entries. Solid arrows represent direct prerequisites, and dashed arrows span intermediate entries. Select **All Links** to reveal shortcut connections. Hover over a node or use Tab to highlight its connections. Drag the map to pan or select **Fit Map** to see the full graph. Each track shows all of its entries, and entry pages list related topics across tracks.
 
@@ -46,6 +46,21 @@ For memory and reuse, read [PagedAttention](content/llm/pagedattention.json), [p
 
 [Speculative decoding](content/llm/speculative-decoding.json) and [EAGLE](content/llm/eagle.json) accelerate token generation. [Self-consistency](content/llm/self-consistency.json) spends additional inference work to select an answer, while [constrained decoding](content/llm/constrained-decoding.json) applies an output grammar.
 
+## Agent reading paths
+
+Use the **Topic** selector to focus the Agent map and entry index. The prerequisite links connect techniques across topics and tracks. [Open the Agent map](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent)
+
+| Topic | What to read |
+| --- | --- |
+| [Agent Fundamentals](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/fundamentals) | Follow an action and its observation through the agent loop. See how ReAct and PAL use model output and how workflows define control flow. |
+| [Planning and Feedback](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/planning) | Decompose tasks, search alternative paths, revise an output with Self-Refine, and retain feedback across attempts with Reflexion. |
+| [Memory and Retrieval](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/memory) | Compare retrieved documents in RAG, experience memories in Generative Agents, storage tiers in MemGPT, and reusable programs in Voyager. |
+| [Tools and Protocols](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/tools) | Learn how models select tools, how applications validate and execute calls, and how MCP and Agent Skills expose reusable capabilities and procedures. |
+| [Multi-Agent Systems](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/multi-agent) | Trace role-based conversations in CAMEL and AutoGen, orchestration in Magentic-One, and cross-service tasks in A2A. |
+| [Environments and Evaluation](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent/evaluation) | Compare answer accuracy, task success, and reliability across web, desktop, repository, and simulated user tasks. |
+
+To follow a tool call end to end, start with [The Agent Loop](content/agent/agent-loop.json), then read [Structured Function Calling](content/agent/function-calling.json) and [MCP](content/agent/mcp.json). [WebArena](content/agent/webarena.json) and [τ-bench](content/agent/tau-bench.json) show how a benchmark can verify what changed in the environment and measure whether the system succeeds on repeated attempts.
+
 ## Maintain your own copy
 
 1. Select **Fork** to create a copy in your GitHub account. You can also clone the repository or use **Code → Download ZIP**.
@@ -75,14 +90,14 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 | Field | What to include |
 | --- | --- |
 | `id`, `track` | A stable ID matching the filename, with lowercase letters, digits, or hyphens. Use LLM, VLM, VLA, or Agent as the track and put the file in its lowercase directory. |
-| `date` | The month the cited paper first appeared, formatted as YYYY-MM. For a preprint, use the month of its first version. |
+| `date` | The month of the first cited release, formatted as YYYY-MM. For a preprint, use the month of its first version. |
 | `title`, `subtitle`, `summary` | The topic name, a short subtitle, and a concise summary of how the method works or what it contributes. |
 | `sections` | A `heading` and plain-text `body` for each section. An optional `formula` provides a formula or worked calculation and can include line breaks. |
 | `prereqs` | IDs of existing entries to read first. Cross-track IDs are supported. Use an empty array for a starting point. |
-| `sources` | The original paper `title`, landing-page `url`, online `pdf`, and a `locator` such as a section, figure, table, or page. |
+| `sources` | The original paper or document `title`, its `url`, and a `locator` such as a section, figure, table, or page. Include a direct `pdf` link when available. |
 | `model` | Optional. The specific model variant `name`, total parameters in billions as `parametersB`, a counting `note`, and the zero-based index `source` in the sources array. |
 
-New entries automatically appear in their track map, milestones, and search. The overview uses the curated `overview` list in [graph.js](site/graph.js).
+New entries automatically appear in their track map, milestones, and search. For the LLM or Agent topic filter, add the entry ID to its topic in [app.js](site/app.js). The overview uses the curated `overview` list in [graph.js](site/graph.js).
 
 ## Read the model timelines
 

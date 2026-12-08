@@ -1,0 +1,29 @@
+{
+  "id": "pal",
+  "title": "PAL",
+  "subtitle": "Using a program to evaluate a decomposition",
+  "track": "Agent",
+  "date": "2022-11",
+  "summary": "PAL lets a language model translate a problem into a program and delegates computation to an interpreter.",
+  "sections": [
+    {
+      "heading": "Model as translator",
+      "body": "Demonstrations show how to express a word problem as variable assignments and operations. The model generates a program for the next problem. The interpreter computes the result, and the system returns it as an answer."
+    },
+    {
+      "heading": "A failure can occur before execution",
+      "body": "For a library collecting four boxes of six books and donating five books, the correct operations are multiplication and subtraction. An interpreter reliably evaluates the expression it receives. If the model treats the donation as addition, the number is mechanically correct for the wrong program."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PAL: Program-aided Language Models",
+      "url": "https://arxiv.org/abs/2211.10435",
+      "pdf": "https://arxiv.org/pdf/2211.10435",
+      "locator": "Section 2 and Figure 1 for generated programs and interpreter execution."
+    }
+  ],
+  "prereqs": [
+    "agent-loop"
+  ]
+}

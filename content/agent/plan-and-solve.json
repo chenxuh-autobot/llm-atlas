@@ -1,0 +1,30 @@
+{
+  "id": "plan-and-solve",
+  "title": "Plan-and-Solve Prompting",
+  "subtitle": "Decomposing a problem before solving it",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "Plan-and-Solve prompts a model to outline subtasks before carrying them out.",
+  "sections": [
+    {
+      "heading": "Plan first",
+      "body": "A prompt asks the model to understand the problem, produce a plan, and then solve each step. The resulting text describes a sequence of reasoning steps. It can prevent errors caused by omitting a step in an otherwise simple task."
+    },
+    {
+      "heading": "When an agent needs a new plan",
+      "body": "A model planning a report might decide to collect data, calculate totals, then check discrepancies. If the first observation reveals the data source is incomplete, the runtime can hand that observation back for replanning. This is a separate control decision layered on top of the prompting technique."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+      "url": "https://arxiv.org/abs/2305.04091",
+      "pdf": "https://arxiv.org/pdf/2305.04091",
+      "locator": "The Plan-and-Solve and PS+ prompts and the systematic error analysis."
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "agent-loop"
+  ]
+}

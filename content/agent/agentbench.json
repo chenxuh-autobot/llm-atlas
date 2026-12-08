@@ -1,0 +1,30 @@
+{
+  "id": "agentbench",
+  "title": "AgentBench",
+  "subtitle": "Testing interactive agents across different environments",
+  "track": "Agent",
+  "date": "2023-08",
+  "summary": "AgentBench compares models across interactive environments with distinct actions, observations, and success checks.",
+  "sections": [
+    {
+      "heading": "A common evaluation pattern",
+      "body": "An episode starts with a goal and an initial environment state. The model acts, reads feedback, and continues within an interaction limit. Each environment defines its own legal actions and completion check."
+    },
+    {
+      "heading": "Use traces to diagnose failure",
+      "body": "A task can fail because the model chooses a malformed action, repeats an unhelpful step, or runs out of turns. Two systems can achieve the same success rate while showing different breakdowns across environments. Inspect the trajectories and domain scores alongside the aggregate result."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "pdf": "https://arxiv.org/pdf/2308.03688",
+      "locator": "The benchmark construction, environment descriptions, and failure analysis."
+    }
+  ],
+  "prereqs": [
+    "agent-loop",
+    "webarena"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tree-of-thoughts",
+  "title": "Tree of Thoughts",
+  "subtitle": "Searching over intermediate reasoning states",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "Tree of Thoughts generates and scores alternative intermediate states before choosing which branches to explore.",
+  "sections": [
+    {
+      "heading": "State, proposal, and evaluator",
+      "body": "A thought can be a meaningful partial solution. At each state, the model proposes possible next thoughts and a scoring rule estimates whether to keep each branch. Breadth-first search keeps promising states at the current depth. Depth-first search follows one path and can backtrack."
+    },
+    {
+      "heading": "A toy search",
+      "body": "In a word puzzle, two candidates might satisfy the first clue. Keep both until the next clue rules out one. Search spends extra model calls on alternatives and evaluation. A misleading scorer may prune the right branch early."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "pdf": "https://arxiv.org/pdf/2305.10601",
+      "locator": "Section 3 and Figure 1 for thought generation, evaluation, and search."
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "plan-and-solve"
+  ]
+}

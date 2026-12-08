@@ -1,0 +1,30 @@
+{
+  "id": "magentic-one",
+  "title": "Magentic-One",
+  "subtitle": "Coordinating specialists with a progress ledger",
+  "track": "Agent",
+  "date": "2024-11",
+  "summary": "Magentic-One uses an orchestrator to track a plan and delegate work to specialized agents.",
+  "sections": [
+    {
+      "heading": "Task and progress ledgers",
+      "body": "The orchestrator’s outer loop records facts, guesses, and a plan in the task ledger. Its inner loop uses a progress ledger to decide whether the team is advancing and who should act next. Repeated stalls send control back to the outer loop to revisit the plan."
+    },
+    {
+      "heading": "A handoff example",
+      "body": "To summarize a public dataset, the orchestrator can send a browsing specialist to find the source and a file specialist to inspect the downloaded table. Before reporting, it can check that the file version and evidence match the original task."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks",
+      "url": "https://arxiv.org/abs/2411.04468",
+      "pdf": "https://arxiv.org/pdf/2411.04468",
+      "locator": "The team architecture and orchestrator description, including the task and progress ledgers."
+    }
+  ],
+  "prereqs": [
+    "autogen",
+    "gaia"
+  ]
+}

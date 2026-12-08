@@ -1,0 +1,33 @@
+{
+  "id": "agent-skills",
+  "title": "Agent Skills",
+  "subtitle": "Loading task procedures and references when they are needed",
+  "track": "Agent",
+  "date": "2025-10",
+  "summary": "Agent Skills package reusable task instructions and optional resources that a host can load on demand.",
+  "sections": [
+    {
+      "heading": "Progressive disclosure",
+      "body": "The host can use a short name and description to find relevant skills. It then loads the instructions for the selected skill and reads supporting files only when needed. This keeps the initial prompt smaller while making a more detailed procedure available."
+    },
+    {
+      "heading": "A practical example",
+      "body": "A quarterly reporting skill can explain which sources to check, how to reconcile totals, and which template to use. A spreadsheet tool still performs the calculations. The skill supplies a procedure and references, while tool permissions remain a decision for the host."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Equipping agents for the real world with Agent Skills",
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "locator": "The anatomy of a skill and progressive disclosure."
+    },
+    {
+      "title": "Agent Skills Format Specification",
+      "url": "https://agentskills.io/specification",
+      "locator": "Directory structure and the SKILL.md format."
+    }
+  ],
+  "prereqs": [
+    "function-calling"
+  ]
+}

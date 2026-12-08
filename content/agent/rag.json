@@ -4,7 +4,7 @@
   "subtitle": "Retrieval-augmented generation",
   "track": "Agent",
   "date": "2020-05",
-  "summary": "A generator can consult external documents when answering knowledge-intensive questions. RAG connects a language model to an updatable document index, giving downstream systems a way to retrieve evidence.",
+  "summary": "Retrieval-augmented generation conditions a generator on documents retrieved from an external index.",
   "sections": [
     {
       "heading": "How does an answer use multiple documents?",

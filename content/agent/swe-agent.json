@@ -1,0 +1,30 @@
+{
+  "id": "swe-agent",
+  "title": "SWE-agent",
+  "subtitle": "Designing a repository interface for a coding agent",
+  "track": "Agent",
+  "date": "2024-05",
+  "summary": "SWE-agent adapts search, file viewing, editing, and execution commands to a language model’s interaction loop.",
+  "sections": [
+    {
+      "heading": "The agent–computer interface",
+      "body": "The interface offers compact commands for searching a repository, opening relevant file ranges, and editing a selected region. Focused observations help the model use its context for the current problem."
+    },
+    {
+      "heading": "Follow a repair",
+      "body": "For a formatting defect, the agent can search for the formatter, inspect the relevant function and tests, edit a small region, and run the test suite. SWE-bench defines tasks and scoring. SWE-agent is a system that attempts those tasks."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "pdf": "https://arxiv.org/pdf/2405.15793",
+      "locator": "Section 3 and the agent–computer interface examples and ablations."
+    }
+  ],
+  "prereqs": [
+    "swe-bench",
+    "react"
+  ]
+}

@@ -42,8 +42,9 @@ def read_entries():
                 text_fields(section, ("formula",), path)
         require(isinstance(item.get("sources"), list) and item["sources"], f"{path}: sources")
         for source in item["sources"]:
-            text_fields(source, ("title", "url", "pdf", "locator"), path)
-            for field in ("url", "pdf"):
+            links = ("url", "pdf") if "pdf" in source else ("url",)
+            text_fields(source, ("title", "locator", *links), path)
+            for field in links:
                 link = urlsplit(source[field])
                 require(link.scheme == "https" and link.netloc, f"{path}: invalid {field}")
         require(isinstance(item.get("prereqs"), list), f"{path}: prereqs")

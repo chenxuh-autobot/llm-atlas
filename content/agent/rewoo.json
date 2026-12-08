@@ -1,0 +1,30 @@
+{
+  "id": "rewoo",
+  "title": "ReWOO",
+  "subtitle": "Planning dependent calls before reading their results",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "ReWOO separates planning, tool execution, and answer synthesis to reduce repeated prompting.",
+  "sections": [
+    {
+      "heading": "A plan with placeholders",
+      "body": "The planner specifies tool calls and names their future outputs. The worker executes the calls and substitutes results into dependent steps. The solver reads the plan and collected evidence to produce the final answer."
+    },
+    {
+      "heading": "A dependency example",
+      "body": "A first call retrieves a museum’s official name. A second call uses that name to search for visiting hours. The second only needs the first result. Independent steps can be executed separately when the runtime supports it. An unexpected result can make a later planned step unsuitable, which motivates explicit error handling or replanning."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+      "url": "https://arxiv.org/abs/2305.18323",
+      "pdf": "https://arxiv.org/pdf/2305.18323",
+      "locator": "Section 3 and the Planner–Worker–Solver diagram."
+    }
+  ],
+  "prereqs": [
+    "react",
+    "plan-and-solve"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "gaia",
+  "title": "GAIA",
+  "subtitle": "Evaluating general assistants on verifiable answers",
+  "track": "Agent",
+  "date": "2023-11",
+  "summary": "GAIA tests general assistants on questions that may combine reasoning, browsing, and file handling.",
+  "sections": [
+    {
+      "heading": "One short answer from several steps",
+      "body": "A task can require interpreting the question, locating public information, and extracting data from an attachment. Many questions combine several capabilities even though their answers are short and verifiable."
+    },
+    {
+      "heading": "Read accuracy by difficulty",
+      "body": "An assistant might need to identify a document, open an attached table, and compare the values in two rows. The benchmark grades the submitted answer. Inspecting a trace separately can reveal which step caused the failure."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GAIA: a benchmark for General AI Assistants",
+      "url": "https://arxiv.org/abs/2311.12983",
+      "pdf": "https://arxiv.org/pdf/2311.12983",
+      "locator": "The task creation, difficulty levels, and evaluation protocol."
+    }
+  ],
+  "prereqs": [
+    "agentbench",
+    "function-calling"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "agent-loop",
+  "title": "The Agent Loop",
+  "subtitle": "From a model decision to an observed state change",
+  "track": "Agent",
+  "date": "2022-10",
+  "summary": "An agent repeatedly chooses an action, receives an observation, and updates its working state.",
+  "sections": [
+    {
+      "heading": "Follow one iteration",
+      "body": "The application presents the goal, relevant state, and available actions to the model. The model proposes a call or a final response. The application executes permitted calls and records the actual result. The next decision uses this new observation."
+    },
+    {
+      "heading": "Keep the task and the record explicit",
+      "body": "Suppose an agent needs to locate a public report. It searches the catalog, opens a matching result, and verifies the title and date before returning a link. The run record can distinguish a proposed action from a completed action and evidence of success. Stop conditions can use the goal check, a user decision, or a step budget."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "pdf": "https://arxiv.org/pdf/2210.03629",
+      "locator": "Figure 1 and Sections 2–3 for interleaved actions and observations."
+    }
+  ],
+  "prereqs": [
+    "mrkl"
+  ]
+}

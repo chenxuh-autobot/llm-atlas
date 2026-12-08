@@ -1,0 +1,30 @@
+{
+  "id": "gorilla",
+  "title": "Gorilla",
+  "subtitle": "Retrieving API documentation for tool selection",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "Gorilla uses API documentation to help the model select tools and form valid calls.",
+  "sections": [
+    {
+      "heading": "Retrieval for APIs",
+      "body": "The retriever can supply current API documentation with the request. The model then generates the API name and arguments from that evidence. Retrieval can help when a signature changes or the catalog is large."
+    },
+    {
+      "heading": "A changed signature",
+      "body": "Suppose a transit API renames its direction argument. Retrieving the updated specification gives the model a chance to use the new field. A runtime can still validate the call against the actual schema and check that the returned result answers the user’s question."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gorilla: Large Language Model Connected with Massive APIs",
+      "url": "https://arxiv.org/abs/2305.15334",
+      "pdf": "https://arxiv.org/pdf/2305.15334",
+      "locator": "The retrieval-aware model, APIBench construction, and AST-based evaluation."
+    }
+  ],
+  "prereqs": [
+    "toolformer",
+    "rag"
+  ]
+}

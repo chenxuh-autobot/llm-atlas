@@ -2,7 +2,7 @@ export const tracks = {
   LLM: {name:'Language Models', color:'#28634e', detail:'Attention, sparse experts, and reasoning'},
   VLM: {name:'Vision-Language Models', color:'#3766a0', detail:'Image representations and text generation'},
   VLA: {name:'Vision-Language-Action Models', color:'#ac5b2c', detail:'From visual instructions to robot actions'},
-  Agent: {name:'Agent Applications', color:'#865187', detail:'Retrieval, tools, and feedback'}
+  Agent: {name:'Agent Applications', color:'#865187', detail:'Planning, memory, tools, and evaluation'}
 };
 
 export function esc(value) {

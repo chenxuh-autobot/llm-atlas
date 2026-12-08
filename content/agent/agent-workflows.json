@@ -1,0 +1,29 @@
+{
+  "id": "agent-workflows",
+  "title": "Workflows and Agents",
+  "subtitle": "Choosing where control flow lives",
+  "track": "Agent",
+  "date": "2024-12",
+  "summary": "Workflows define control flow in code. Agents can choose their next action based on observations.",
+  "sections": [
+    {
+      "heading": "Chaining, routing, and parallel work",
+      "body": "A chain supplies one step’s result to the next. A router selects among defined branches. A workflow can also run independent steps in parallel and then combine their outputs. In each case, the application specifies how the steps fit together."
+    },
+    {
+      "heading": "A workflow with an agent step",
+      "body": "A reading-list workflow can validate each citation and render a fixed report. If a citation lacks a link, a search agent can choose queries based on the results it sees. Control returns to the workflow when the agent finds a source or reaches its step limit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents. See the sections on prompt chaining, routing, and parallelization."
+    }
+  ],
+  "prereqs": [
+    "agent-loop",
+    "function-calling"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "memgpt",
+  "title": "MemGPT",
+  "subtitle": "Managing finite context with external memory tiers",
+  "track": "Agent",
+  "date": "2023-10",
+  "summary": "MemGPT moves information between the active prompt, recall memory, and archival storage.",
+  "sections": [
+    {
+      "heading": "Where information lives",
+      "body": "The active prompt contains the information visible on the current call. Older conversation can remain in recall storage, while archival storage holds other persisted information. The agent uses functions to read or update these stores as context needs change."
+    },
+    {
+      "heading": "A long conversation example",
+      "body": "A reader mentions a preference early in a long session. The active prompt can later omit the old turn while recall storage keeps it available. To answer a preference-related question, the agent must retrieve the right record and place it in the active context. Storage capacity and retrieval accuracy are different properties."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "url": "https://arxiv.org/abs/2310.08560",
+      "pdf": "https://arxiv.org/pdf/2310.08560",
+      "locator": "Sections 2.1–2.4 for memory tiers, the queue manager, and function-driven memory access."
+    }
+  ],
+  "prereqs": [
+    "generative-agents",
+    "agent-loop"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "camel",
+  "title": "CAMEL",
+  "subtitle": "Using role prompts to coordinate a conversation",
+  "track": "Agent",
+  "date": "2023-03",
+  "summary": "CAMEL assigns complementary roles and a shared task to language-model agents that communicate through messages.",
+  "sections": [
+    {
+      "heading": "Role and task specification",
+      "body": "A task-specifying agent turns a broad goal into a concrete assignment. A user-role agent gives instructions and an assistant-role agent responds within the role set by its prompt. The conversation continues until a completion signal or an interaction limit."
+    },
+    {
+      "heading": "Trace a division of work",
+      "body": "For a museum handout, an editor requests a three-section draft and a writer produces it. The editor can ask for a shorter opening. Different prompts give the roles different responsibilities, while the resulting conversation can still contain errors that neither role catches."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+      "url": "https://arxiv.org/abs/2303.17760",
+      "pdf": "https://arxiv.org/pdf/2303.17760",
+      "locator": "Section 3 and Figure 2 for task specification and role-playing."
+    }
+  ],
+  "prereqs": [
+    "agent-loop"
+  ]
+}

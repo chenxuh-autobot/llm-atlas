@@ -4,7 +4,7 @@
   "subtitle": "Learning from text when to call tools",
   "track": "Agent",
   "date": "2023-02",
-  "summary": "Training text usually contains answers with few examples of when to consult a dictionary or calculator. Toolformer proposes tool calls and uses the loss on subsequent tokens to filter them.",
+  "summary": "Toolformer uses improvements in next-token prediction to select useful tool calls for self-supervised training.",
   "sections": [
     {
       "heading": "Adding tool demonstrations to ordinary text",
