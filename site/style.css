@@ -175,6 +175,9 @@ footer a {font-size:13px}
 .loss-svg {display:block;width:100%;max-width:1230px;min-width:910px;height:auto;margin-inline:auto}
 .loss-point {outline:none}
 .loss-point:hover .loss-ring,.loss-point:focus .loss-ring {opacity:1}
+.gemini-release {outline:none}
+.gemini-release:hover .gemini-ring,.gemini-release:focus-visible .gemini-ring {opacity:1}
+.gemini-release:hover text,.gemini-release:focus-visible text {text-decoration:underline}
 .loss-caption {padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media(max-width:959px){.loss-scroll-hint {display:block;padding:7px 12px 0;color:var(--muted);font-size:13px}}
 table {width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;text-align:left}

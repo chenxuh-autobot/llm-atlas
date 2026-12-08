@@ -43,17 +43,24 @@
       {
         "name": "Gemini 1.0 Nano-1",
         "parametersB": 1.8,
+        "entry": "gemini",
+        "representative": true,
+        "sizeUrl": "https://deepmind.google/gemini/gemini_1_report.pdf#page=4",
         "report": "https://arxiv.org/abs/2312.11805",
-        "pdf": "https://arxiv.org/pdf/2312.11805",
-        "note": "Nano model sizes are reported in the Gemini 1.0 technical report."
+        "pdf": "https://deepmind.google/gemini/gemini_1_report.pdf",
+        "reportTitle": "Gemini: A Family of Highly Capable Multimodal Models",
+        "note": "Google reports 1.8B total parameters for the smaller on-device variant, designed for lower-memory devices."
       },
       {
         "name": "Gemini 1.0 Nano-2",
         "parametersB": 3.25,
+        "entry": "gemini",
+        "representative": true,
+        "sizeUrl": "https://deepmind.google/gemini/gemini_1_report.pdf#page=4",
         "report": "https://arxiv.org/abs/2312.11805",
-        "pdf": "https://arxiv.org/pdf/2312.11805",
-        "note": "Nano model sizes are reported in the Gemini 1.0 technical report.",
-        "representative": true
+        "pdf": "https://deepmind.google/gemini/gemini_1_report.pdf",
+        "reportTitle": "Gemini: A Family of Highly Capable Multimodal Models",
+        "note": "Google reports 3.25B total parameters for the larger on-device variant, designed for devices with more memory."
       }
     ]
   },

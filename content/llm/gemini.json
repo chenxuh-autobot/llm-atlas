@@ -1,0 +1,147 @@
+{
+  "id": "gemini",
+  "title": "Gemini Release History",
+  "subtitle": "Google DeepMind’s Gemini 1.0–4 model families",
+  "track": "LLM",
+  "date": "2023-12",
+  "summary": "Gemini progressed from native multimodal training to million-token context, reasoning at inference time, and longer tool-using workflows. The LLM parameter chart plots the two Nano variants with totals published in the original report.",
+  "releaseHistory": {
+    "1.x": [
+      {"name": "Gemini 1.0 Nano-1", "date": "2023-12-06", "source": 0},
+      {"name": "Gemini 1.0 Nano-2", "date": "2023-12-06", "source": 0},
+      {"name": "Gemini 1.0 Pro", "date": "2023-12-06", "source": 0, "announcement": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/"},
+      {"name": "Gemini 1.0 Ultra", "date": "2024-02-08", "source": 0, "announcement": "https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/"},
+      {"name": "Gemini 1.5 Pro", "date": "2024-02-15", "source": 1, "announcement": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/"},
+      {"name": "Gemini 1.5 Flash", "date": "2024-05-14", "source": 1, "announcement": "https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/"}
+    ],
+    "2.x": [
+      {"name": "Gemini 2.0 Flash", "date": "2024-12-11", "source": 2, "announcement": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/"},
+      {"name": "Gemini 2.5 Pro", "date": "2025-03-25", "source": 3, "announcement": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/"},
+      {"name": "Gemini 2.5 Flash", "date": "2025-04-17", "source": 3, "announcement": "https://developers.googleblog.com/en/start-building-with-gemini-25-flash/"}
+    ],
+    "3.x": [
+      {"name": "Gemini 3 Pro", "date": "2025-11-18", "source": 4, "announcement": "https://blog.google/products-and-platforms/products/gemini/gemini-3/"},
+      {"name": "Gemini 3 Flash", "date": "2025-12-17", "source": 5},
+      {"name": "Gemini 3.1 Pro", "date": "2026-02-19", "source": 6},
+      {"name": "Gemini 3.5 Flash", "date": "2026-05-19", "source": 7},
+      {"name": "Gemini 3.8 Flash", "date": "2026-09-02", "source": 8}
+    ],
+    "4.x": [
+      {"name": "Gemini 4 Argon", "date": "2026-10-13", "source": 9},
+      {"name": "Gemini 4 Carbon", "date": "2026-11-10", "source": 10, "announcement": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"},
+      {"name": "Gemini 4 Hydrogen", "date": "2026-11-12", "source": 11},
+      {"name": "Gemini 4 Neon", "date": "2026-11-18", "source": 12}
+    ]
+  },
+  "sections": [
+    {
+      "heading": "December 2023 · Gemini 1.0",
+      "body": "Ultra and Pro target larger workloads. Nano is distilled for on-device inference. Google reports 1.8B parameters for Nano-1 and 3.25B for Nano-2, targeting devices with different memory budgets."
+    },
+    {
+      "heading": "February 2024 · Gemini 1.5 Pro",
+      "body": "Gemini 1.5 Pro uses a sparse mixture of experts. Its first preview offered up to one million tokens of context for interleaved text, images, audio, and video. The report evaluates recall and reasoning at different positions in long inputs."
+    },
+    {
+      "heading": "December 2024 · Gemini 2.0 Flash",
+      "body": "The first Gemini 2.0 release combined low-latency multimodal inference with native tool use. The ability to call tools gave applications a way to retrieve information or perform actions during a task."
+    },
+    {
+      "heading": "March 2025 · Gemini 2.5",
+      "body": "Gemini 2.5 Pro introduced the family’s thinking models. They spend inference compute on intermediate reasoning before producing a response. The technical report compares Pro and Flash with the earlier 2.0 Flash and Flash-Lite releases."
+    },
+    {
+      "heading": "November–December 2025 · Gemini 3",
+      "body": "Gemini 3 Pro launched on November 18, followed by Gemini 3 Flash on December 17. The model cards document reasoning over multiple modalities and evaluation on coding and tool-use tasks."
+    },
+    {
+      "heading": "February–September 2026 · Gemini 3.1–3.8",
+      "body": "Gemini 3.1 Pro arrived on February 19. Gemini 3.5 Flash followed on May 19, with a focus on coding and multi-step tool use. Gemini 3.8 Flash arrived on September 2 and extended that work to longer tasks."
+    },
+    {
+      "heading": "October–November 2026 · Gemini 4",
+      "body": "Argon reached general availability on October 13, followed by Carbon on November 10, Hydrogen on November 12, and Neon on November 18. Carbon targets the most demanding reasoning workloads. Hydrogen is designed for fast, lower-cost agentic workflows, and Neon pairs fast task completion with stronger reasoning."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini 1.0 Technical Report",
+      "url": "https://arxiv.org/abs/2312.11805",
+      "pdf": "https://deepmind.google/gemini/gemini_1_report.pdf",
+      "locator": "Sections 2 and 5.1.3 cover Nano-1, Nano-2, and their published total parameter counts."
+    },
+    {
+      "title": "Gemini 1.5 Technical Report",
+      "url": "https://arxiv.org/abs/2403.05530",
+      "pdf": "https://arxiv.org/pdf/2403.05530",
+      "locator": "Read the introduction for sparse MoE and Section 5.2 for long-context evaluation."
+    },
+    {
+      "title": "Gemini 2.0 Flash Model Card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf",
+      "locator": "Model overview and input/output specifications."
+    },
+    {
+      "title": "Gemini 2.5 Technical Report",
+      "url": "https://arxiv.org/abs/2507.06261",
+      "pdf": "https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf",
+      "locator": "Covers Gemini 2.5 Pro and Flash as well as Gemini 2.0 Flash and Flash-Lite."
+    },
+    {
+      "title": "Gemini 3 Pro Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-pro/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "locator": "November 2025 model release, architecture summary, and model evaluations."
+    },
+    {
+      "title": "Gemini 3 Flash Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-flash/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Flash-Model-Card.pdf",
+      "locator": "December 2025 release and results by task."
+    },
+    {
+      "title": "Gemini 3.1 Pro Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
+      "locator": "February 2026 release and evaluation of reasoning and longer tasks."
+    },
+    {
+      "title": "Gemini 3.5 Flash Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Model-Card.pdf",
+      "locator": "May 2026 release, coding performance, and tool-use evaluations."
+    },
+    {
+      "title": "Gemini 3.8 Flash Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf",
+      "locator": "September 2026 release and evaluation on reasoning and longer tool-using tasks."
+    },
+    {
+      "title": "Gemini 4 Argon Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf",
+      "locator": "General availability in October 2026 and evaluations of software engineering and knowledge work."
+    },
+    {
+      "title": "Gemini 4 Carbon Safety and Security Report",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "locator": "Google’s evaluation report for the November 2026 Carbon release."
+    },
+    {
+      "title": "Gemini 4 Hydrogen Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Hydrogen-Model-Card.pdf",
+      "locator": "November 12 release, throughput, and agentic workflow evaluations."
+    },
+    {
+      "title": "Gemini 4 Neon Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "pdf": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
+      "locator": "November 18 release and results for code, knowledge work, and scientific reasoning."
+    }
+  ],
+  "prereqs": ["transformer", "moe"]
+}

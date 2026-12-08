@@ -1,5 +1,5 @@
 import {tracks, esc, topic, external, exportPlot} from './shared.js';
-import {lossLinks} from './loss-charts.js';
+import {llmChartLinks} from './loss-charts.js';
 
 export const timelineTracks = ['LLM', 'VLM', 'VLA'];
 const utcDate = date => Date.parse(date.length === 7 ? date + '-01' : date);
@@ -152,7 +152,7 @@ export function chartsPage(main, modelsByTrack, track) {
   const years = [...new Set(models.map(m=>m.date.slice(0,4)))].reverse();
   main.innerHTML = `<header class="hero timeline-hero"><div><h1>${track} Model Timeline</h1><p>${track==='LLM'?'Representative language models':esc(tracks[track].name)} by release date and ${track==='VLA'?'reported':'total'} parameter count.</p></div>
     <nav class="timeline-tabs tabs" aria-label="Model timelines">${timelineTracks.map(id=>`<a class="tab ${id===track?'on':''}" href="#/charts/${id}" ${id===track?'aria-current="page"':''}>${id}</a>`).join('')}</nav></header>
-    ${track==='LLM'?lossLinks():''}
+    ${track==='LLM'?llmChartLinks():''}
     <figure class="chartbox timeline" id="chart-${track}" aria-label="${track} model timeline">
       <div class="timeline-toolbar">
         <label>Developer<select id="timeline-lab" aria-label="Developer"><option value="">All developers</option>${labs.map(lab=>`<option>${esc(lab)}</option>`).join('')}</select></label>

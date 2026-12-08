@@ -10,10 +10,11 @@ export const lossRoute = id => '#/charts/LLM/'+id;
 export const lossPageTitle = id => lossSeries[id]?.name+' Pretraining Loss';
 export const isLossSeries = id => Object.hasOwn(lossSeries,id);
 
-export function lossLinks(current) {
-  return `<nav class="loss-links" aria-label="Pretraining loss charts">
-    <span>Pretraining loss</span>${Object.entries(lossSeries).map(([id,series])=>
-    `<a class="tab ${id===current?'on':''}" href="${lossRoute(id)}" ${id===current?'aria-current="page"':''}>${series.name}</a>`).join('')}
+export function llmChartLinks(current) {
+  const links = [...Object.entries(lossSeries).map(([id,series])=>[id,series.name]), ['gemini','Gemini']];
+  return `<nav class="loss-links" aria-label="LLM developer charts">
+    <span>Developer charts</span>${links.map(([id,name])=>
+    `<a class="tab ${id===current?'on':''}" href="${lossRoute(id)}" ${id===current?'aria-current="page"':''}>${name}</a>`).join('')}
   </nav>`;
 }
 
@@ -131,7 +132,7 @@ export function lossChartsPage(main, id) {
   const table = series.rows.map(([month,,value,name,type])=>`<tr><td>${formatMonth(month)}</td><td>${esc(name)}</td>
     <td>${value.toFixed(series.decimals)}</td><td>${statuses[type]}</td></tr>`).join('');
   main.innerHTML = `<div class="breadcrumb"><a href="#/charts/LLM">LLM Model Timeline</a><span>/</span><span>Pretraining Loss</span></div>
-    <header class="hero loss-hero"><h1>${lossPageTitle(id)}</h1>${lossLinks(id)}</header>
+    <header class="hero loss-hero"><h1>${lossPageTitle(id)}</h1>${llmChartLinks(id)}</header>
     <figure class="chartbox loss-figure" aria-label="${series.name} pretraining loss">
       <div class="loss-tools">
         ${external(series.source,'Original research')}

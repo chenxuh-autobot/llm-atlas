@@ -48,6 +48,21 @@ def read_entries():
             for field in links:
                 link = urlsplit(source[field])
                 require(link.scheme == "https" and link.netloc, f"{path}: invalid {field}")
+        if "releaseHistory" in item:
+            history = item["releaseHistory"]
+            require(isinstance(history, dict) and history, f"{path}: releaseHistory")
+            for generation, releases in history.items():
+                require(re.fullmatch(r"\d+\.x", generation) and isinstance(releases, list) and releases,
+                        f"{path}: invalid release generation")
+                for release in releases:
+                    text_fields(release, ("name", "date"), path)
+                    require(re.fullmatch(r"\d{4}-\d{2}-\d{2}", release["date"]), f"{path}: invalid release date")
+                    date.fromisoformat(release["date"])
+                    index = release.get("source")
+                    require(type(index) is int and 0 <= index < len(item["sources"]), f"{path}: release source")
+                    if "announcement" in release:
+                        link = urlsplit(release["announcement"])
+                        require(link.scheme == "https" and link.netloc, f"{path}: invalid announcement")
         require(isinstance(item.get("prereqs"), list), f"{path}: prereqs")
         if "model" in item:
             model = item["model"]

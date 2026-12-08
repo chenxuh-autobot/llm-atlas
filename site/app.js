@@ -2,6 +2,7 @@ import {tracks, esc, marker, topic, external} from './shared.js';
 import {renderGraph} from './graph.js';
 import {chartsPage, timelineModelPage, timelineTracks} from './charts.js';
 import {isLossSeries, lossChartsPage, lossPageTitle} from './loss-charts.js';
+import {geminiChartPage} from './gemini-chart.js';
 
 const main = document.querySelector('main');
 document.querySelector('.skip').onclick = event => {
@@ -20,7 +21,7 @@ const llmTopics = {
   architecture: {label:'Model Architecture', entries:[
     'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
     'rmsnorm', 'mqa', 'swiglu', 'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral',
-    'transformer-normalization', 'mamba', 'deepseek-v3', 'llama4', 'gemma4',
+    'transformer-normalization', 'mamba', 'gemini', 'deepseek-v3', 'llama4', 'gemma4',
     'qwen3-5', 'deepseek-v4'
   ]},
   pretraining: {label:'Pretraining', entries:[
@@ -215,6 +216,9 @@ function route() {
   if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all',topicId);
   else if(page==='entry' && byId.has(arg)){label=byId.get(arg).title;showEntry(byId.get(arg));}
   else if(page==='history'){tab='history';label='Milestones';showHistory();}
+  else if(page==='charts' && arg==='LLM' && topicId==='gemini'){
+    tab='charts'; label='Gemini Model Timeline'; geminiChartPage(main,byId.get('gemini'),timelines.LLM);
+  }
   else if(page==='charts' && arg==='LLM' && isLossSeries(topicId)){
     tab='charts'; label=lossPageTitle(topicId); lossChartsPage(main,topicId);
   }
