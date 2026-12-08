@@ -13,10 +13,16 @@
     {
       "heading": "From translation to language modeling",
       "body": "The original encoder reads the full source sentence. The decoder reads the source through cross-attention and uses causal masking to limit target-side self-attention to the available prefix. In the GPT entry, follow how the input and objective change in a decoder-only model."
+    },
+    {
+      "heading": "From a prompt to the next token",
+      "body": "In a decoder-only model, token IDs first retrieve embedding rows. Position information is then injected through input vectors or through attention, depending on the architecture. Each block applies causal self-attention and a position-wise feed-forward transformation with residual connections. The language modeling head converts the final hidden state at the last position into vocabulary logits. A decoding rule chooses the next token from those scores."
+    },
+    {
+      "heading": "Read the block by its two axes",
+      "body": "In a sequence representation of shape n × d, n counts positions and d counts features per position. Attention combines information across the n rows. A dense feed-forward block transforms features within each row and returns a vector of width d for the residual addition."
     }
   ],
-  "question": "During training, the entire target translation is in memory. What prevents the decoder from seeing the answer early?",
-  "answer": "The target sequence is shifted right, and decoder self-attention masks future positions before softmax. Each position sees only its permitted prefix, so the losses can still be computed in one forward pass.",
   "sources": [
     {
       "title": "Attention Is All You Need",

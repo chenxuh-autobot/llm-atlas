@@ -15,8 +15,6 @@
       "body": "Reversing the source brings the beginning of the original input closer to the first target predictions in the unfolded recurrent computation. The later attention mechanism offers a different approach by letting the decoder access individual source positions."
     }
   ],
-  "question": "Where must a detail from the middle of a long source sentence be stored in this model?",
-  "answer": "It must survive in the encoder’s final representation, which is the information passed to the decoder.",
   "sources": [
     {
       "title": "Sequence to Sequence Learning with Neural Networks",

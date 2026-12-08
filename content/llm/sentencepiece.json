@@ -15,8 +15,6 @@
       "body": "BPE learns a sequence of merges. The unigram model assigns probabilities to pieces and scores possible segmentations. Both algorithms can be run within SentencePiece."
     }
   ],
-  "question": "Does the name SentencePiece tell you whether a model uses BPE or unigram segmentation?",
-  "answer": "Check the tokenizer configuration. SentencePiece provides both methods.",
   "sources": [
     {
       "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",

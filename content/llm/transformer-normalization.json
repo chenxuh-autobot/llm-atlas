@@ -1,0 +1,42 @@
+{
+  "id": "transformer-normalization",
+  "title": "LayerNorm and Residual Connections",
+  "subtitle": "Understanding the data path through a pre-norm or post-norm block",
+  "track": "LLM",
+  "date": "2020-02",
+  "summary": "A Transformer block applies attention and a feed-forward network in separate residual sublayers. The residual stream preserves the token width and gives each sublayer a shared state to read and update. The placement of normalization changes how information and gradients flow through that stream.",
+  "sections": [
+    {
+      "heading": "LayerNorm within one token",
+      "body": "For each token vector, compute its mean μ and variance σ² across features. Center and rescale those features, then apply learned feature-wise gain γ and bias β. The learned scale and bias are shared across positions. RMSNorm uses a root-mean-square scale and skips mean subtraction.",
+      "formula": "LayerNorm(x) = γ ⊙ (x − μ) / √(σ² + ε) + β"
+    },
+    {
+      "heading": "Where normalization sits",
+      "body": "Let F be attention or the position-wise feed-forward network. In post-norm, normalization receives the sum of the skip path and the sublayer output. In pre-norm, F receives a normalized input, and the original residual stream is added afterward. Apply the pattern once for attention and again for the feed-forward sublayer.",
+      "formula": "Post-norm: y = Norm(x + F(x))\nPre-norm:  y = x + F(Norm(x))"
+    },
+    {
+      "heading": "One token across the block",
+      "body": "Attention first lets the current token combine information from other visible positions. Its residual update is available to the feed-forward network, which then transforms that token’s channels independently. Both sublayers return a d-dimensional output so their updates can be added to the d-dimensional residual stream."
+    }
+  ],
+  "sources": [
+    {
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "url": "https://arxiv.org/abs/2002.04745",
+      "pdf": "https://arxiv.org/pdf/2002.04745",
+      "locator": "Figure 1 and the Pre-LN and Post-LN analysis."
+    },
+    {
+      "title": "Layer Normalization",
+      "url": "https://arxiv.org/abs/1607.06450",
+      "pdf": "https://arxiv.org/pdf/1607.06450",
+      "locator": "The layer normalization definition and learned gain and bias."
+    }
+  ],
+  "prereqs": [
+    "attention",
+    "ffn"
+  ]
+}

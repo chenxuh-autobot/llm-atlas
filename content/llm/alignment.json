@@ -15,8 +15,6 @@
       "body": "Bahdanau attention links target positions to source positions within a recurrent encoder–decoder. In the Transformer, look for attention within the source, within the target prefix, and between the source and target."
     }
   ],
-  "question": "Why can the first and last words of a translation attend to different parts of the same source sentence?",
-  "answer": "The scoring function receives a new decoder state at every step. All source representations remain accessible, and the current target prefix changes their relative weights.",
   "sources": [
     {
       "title": "Neural Machine Translation by Jointly Learning to Align and Translate",

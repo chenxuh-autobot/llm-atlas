@@ -15,8 +15,6 @@
       "body": "For “Pick up the sponge,” the next action might move the end effector a little to the left. If the next frame shows that the gripper is still too far right, the following prediction can correct it. The original robot runs this loop at about 3 Hz."
     }
   ],
-  "question": "Why take another observation after executing an action?",
-  "answer": "Contact, slippage, and positioning errors can make the scene depart from the prediction. A fresh observation lets the policy adjust its next action.",
   "sources": [
     {
       "title": "RT-1: Robotics Transformer for Real-World Control at Scale",

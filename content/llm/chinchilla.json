@@ -15,8 +15,6 @@
       "body": "Chinchilla uses about 70 billion parameters and 1.4 trillion training tokens. Gopher uses about 280 billion parameters and 300 billion tokens. The parameter timeline shows one of the two quantities, and the token counts explain an important difference in the training setups."
     }
   ],
-  "question": "Does the ratio of roughly 20 training tokens per parameter apply to any budget?",
-  "answer": "The ratio describes the paper’s representative configuration. Changes in data quality, architecture, objectives, or inference requirements can shift the best allocation.",
   "sources": [
     {
       "title": "Training Compute-Optimal Large Language Models",

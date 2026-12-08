@@ -1,0 +1,36 @@
+{
+  "id": "causal-lm",
+  "title": "Autoregressive Language Modeling",
+  "subtitle": "Turning text into shifted next-token targets",
+  "track": "LLM",
+  "date": "2018-06",
+  "summary": "An autoregressive language model assigns a probability to a sequence by multiplying the probability of each token conditioned on its preceding tokens. A decoder-only Transformer implements this factorization with causal attention and one shared vocabulary head.",
+  "sections": [
+    {
+      "heading": "Shifted targets",
+      "body": "For the sequence “blue birds sing,” use the start marker, “blue,” “birds,” and “sing” as input positions. The corresponding targets are “blue,” “birds,” “sing,” and the end marker. The model can train all four predictions in one forward pass because each row sees only its available prefix.",
+      "formula": "Position  Input  Target\n   1      START  blue\n   2      blue   birds\n   3      birds  sing\n   4      sing   END"
+    },
+    {
+      "heading": "Cross-entropy as next-token loss",
+      "body": "At each scored position only the model probability of the gold next token enters the one-hot cross-entropy. If the model gives “sing” probability 0.25 after “blue birds,” that position contributes −ln(0.25) ≈ 1.386 nats. Average over the eligible target positions. Perplexity is exp(mean token loss) under the same tokenization and scoring convention.",
+      "formula": "P(x₁, …, xₙ) = ∏ₜ P(xₜ"
+    },
+    {
+      "heading": "Training and generation",
+      "body": "During teacher-forced training the context consists of gold tokens. At inference the model reads the last row’s logits, chooses a token, appends it to the context, and repeats. Earlier predictions can therefore influence every later step."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "url": "https://openai.com/index/language-unsupervised/",
+      "pdf": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "locator": "Section 3.1 for the language modeling objective and the Transformer decoder."
+    }
+  ],
+  "prereqs": [
+    "attention-masks",
+    "lm-head"
+  ]
+}

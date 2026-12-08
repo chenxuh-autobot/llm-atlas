@@ -15,8 +15,6 @@
       "body": "A corruption process replaces each removed span with a sentinel token. The decoder learns to reconstruct the removed spans in order, identifying them with the corresponding sentinels."
     }
   ],
-  "question": "Does the span-corruption decoder learn to reproduce all of the uncorrupted input text?",
-  "answer": "Its target contains the removed spans marked by sentinels. The remaining text is already present in the encoder input.",
   "sources": [
     {
       "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",

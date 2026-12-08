@@ -15,8 +15,6 @@
       "body": "First, freeze the vision encoder and language model and train the projection to turn visual features into language model inputs. Then update the projection and language model on instruction data. Ask about a specific color or position to see whether the response stays grounded in the image."
     }
   ],
-  "question": "What information does the teacher receive, and what does the student receive?",
-  "answer": "The teacher reads captions and box information. The student sees the image and the instruction. Visual details missing from the teacher’s input can limit the quality of the synthetic supervision.",
   "sources": [
     {
       "title": "Visual Instruction Tuning",

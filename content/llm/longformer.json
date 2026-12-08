@@ -15,8 +15,6 @@
       "body": "For document question answering, marking question tokens as global lets distant text positions use the question directly. Other information can also propagate across successive local-attention layers."
     }
   ],
-  "question": "Can two distant ordinary tokens attend directly to each other in a single local-attention layer?",
-  "answer": "They need to share a window or a connection involving a global token. With local attention alone, information moves farther through multiple layers.",
   "sources": [
     {
       "title": "Longformer: The Long-Document Transformer",

@@ -13,10 +13,12 @@
     {
       "heading": "Why tiling matters",
       "body": "Loading data from high-bandwidth memory can dominate runtime. Reusing tiles on chip reduces transfers. The dense algorithm still computes attention between every allowed pair of positions."
+    },
+    {
+      "heading": "Separate the two memory problems",
+      "body": "In dense prefill or training, the score matrix has n × n entries per head, and FlashAttention avoids writing that entire matrix to high-bandwidth memory. During cached decoding, the persistent keys and values remain relevant to memory use. The attention kernel and the layout of that persistent cache are different design choices."
     }
   ],
-  "question": "Does the original dense FlashAttention accelerate attention by dropping low-scoring token pairs?",
-  "answer": "It evaluates the same dense attention operation using a different memory schedule. Its savings come from tiling, fusion, and avoiding a stored quadratic attention matrix.",
   "sources": [
     {
       "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
@@ -26,6 +28,6 @@
     }
   ],
   "prereqs": [
-    "transformer"
+    "attention"
   ]
 }

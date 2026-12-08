@@ -32,15 +32,23 @@ function makeChart(track, entries) {
   function overlap(a,b){return a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;}
   for(const {p,px,py} of placements){
     const w=Math.ceil(measure.measureText(p.name).width)+8;
-    const options=[[12,-10],[12,23],[-w-6,-10],[-w-6,23],[12,-30],[-w-6,41],[12,42],[-w-6,-31]];
+    const options=[
+      [12,-10], [12,23], [-w-6,-10], [-w-6,23],
+      [12,-30], [-w-6,41], [12,42], [-w-6,-31],
+      [-w/2,-18], [-w/2,30], [12,-42], [28,36], [28,55], [12,82], [12,108]
+    ];
     const [dx,dy]=options.find(([dx,dy])=>{
       const box={x:px+dx,y:py+dy-14,w,h:18};
       return box.x>=left&&box.x+box.w<width-7&&box.y>=2&&box.y+box.h<bottom&&!used.some(b=>overlap(box,b));
     })||options[0];
-    used.push({x:px+dx,y:py+dy-14,w,h:18});
+    const labelX = px+dx, labelY = py+dy;
+    used.push({x:labelX,y:labelY-14,w,h:18});
+    const leader = Math.abs(dy)>29
+      ? `<line x1="${px}" y1="${py}" x2="${dx < 0 ? labelX+w-8 : labelX}" y2="${labelY-6}" stroke="${color}" stroke-opacity=".45"/>`
+      : '';
     markup.push(`<a href="${topic(p.id)}" aria-label="${esc(p.name)}, ${p.parametersB} B, ${p.date}"><title>${esc(p.name)} · ${p.date} · ${p.parametersB} B</title>
-      <g transform="translate(${px} ${py})"><circle r="10" fill="${color}" opacity=".14"/>${symbol(track,5,color)}</g>
-      <text x="${px+dx}" y="${py+dy}" font-size="15" fill="#263830" font-weight="600" stroke="#fdfdf8" stroke-width="3" paint-order="stroke">${esc(p.name)}</text></a>`);
+      ${leader}<g transform="translate(${px} ${py})"><circle r="10" fill="${color}" opacity=".14"/>${symbol(track,5,color)}</g>
+      <text x="${labelX}" y="${labelY}" font-size="15" fill="#263830" font-weight="600" stroke="#fdfdf8" stroke-width="3" paint-order="stroke">${esc(p.name)}</text></a>`);
   }
   return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="${track} paper dates and total parameters on a logarithmic scale" font-family="system-ui,sans-serif" font-size="13"><title>${track} · Total Parameters (billions, log scale)</title><rect width="100%" height="100%" fill="#fdfdf8"/>${markup.join('')}<text x="${width-25}" y="${bottom+32}" text-anchor="end" fill="#586760">Paper release date</text></svg>`;
 }

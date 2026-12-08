@@ -1,6 +1,6 @@
 # Model Atlas
 
-An open-source study guide to language models, vision-language models, vision-language-action models, and agents. Follow prerequisites through the knowledge map or read the papers in release order. Each entry includes study notes, a review question, and pointers to the original English-language papers.
+An open-source study guide to language models, vision-language models, vision-language-action models, and agents. Follow prerequisites through the knowledge map or read the papers in release order. Each entry explains the concept and points to relevant sections of the original English-language papers.
 
 [Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [Model Timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
 
@@ -29,6 +29,12 @@ Use the **Topic** selector on the LLM map to browse a smaller graph and index. E
 - **Distributed training and sparse experts** — Read [Megatron-LM](content/llm/megatron-lm.json), [ZeRO](content/llm/zero.json), [GShard](content/llm/gshard.json), and [Switch Transformer](content/llm/switch.json) for parallel computation, sharded state, and expert routing.
 - **Attention and serving** — Compare [MQA](content/llm/mqa.json), [GQA](content/llm/gqa.json), and [MLA](content/llm/mla.json). [FlashAttention](content/llm/flashattention.json) and [PagedAttention](content/llm/pagedattention.json) cover the attention computation and cache allocation.
 - **Adaptation, reasoning, and evaluation** — Start with [FLAN](content/llm/flan.json), [LoRA](content/llm/lora.json), and [InstructGPT](content/llm/instructgpt.json). Then follow [GRPO](content/llm/deepseekmath.json) to [DeepSeek-R1](content/llm/deepseek-r1.json), and compare what [HELM](content/llm/helm.json) and [GPQA](content/llm/gpqa.json) measure.
+
+### Follow a token through an LLM
+
+Start with the [embedding and LM head](content/llm/lm-head.json), then read [scaled attention](content/llm/attention.json), [causal masks](content/llm/attention-masks.json), and [residual stream and normalization](content/llm/transformer-normalization.json). The [autoregressive modeling entry](content/llm/causal-lm.json) works through target shifting and cross-entropy. [Sampling](content/llm/decoding.json) and the [KV cache](content/llm/kv-cache.json) cover inference.
+
+To see how the training signal changes after pretraining, compare [supervised fine-tuning](content/llm/sft.json), [DPO](content/llm/dpo.json), [RL with verifiable rewards](content/llm/rlvr.json), and [on-policy distillation](content/llm/on-policy-distillation.json). [Pass@k](content/llm/pass-at-k.json) explains how to interpret scores from multiple sampled attempts.
 
 ## Maintain your own copy
 
@@ -61,9 +67,8 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 | `id`, `track` | A stable ID matching the filename, with lowercase letters, digits, or hyphens. Use LLM, VLM, VLA, or Agent as the track and put the file in its lowercase directory. |
 | `date` | The month the cited paper first appeared, formatted as YYYY-MM. For a preprint, use the month of its first version. |
 | `title`, `subtitle`, `summary` | The topic name, a short description, and the research motivation. |
-| `sections` | A `heading` and plain-text `body` for each section. The body can include line breaks. |
+| `sections` | A `heading` and plain-text `body` for each section. An optional `formula` provides a formula or worked calculation and can include line breaks. |
 | `prereqs` | IDs of existing entries to read first. Cross-track IDs are supported. Use an empty array for a starting point. |
-| `question`, `answer` | A review question and its answer. |
 | `sources` | The original paper `title`, landing-page `url`, online `pdf`, and a `locator` such as a section, figure, table, or page. |
 | `model` | Optional. The specific model variant `name`, total parameters in billions as `parametersB`, a counting `note`, and the zero-based index `source` in the sources array. |
 

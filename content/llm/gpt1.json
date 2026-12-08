@@ -15,8 +15,6 @@
       "body": "Concatenate the question with each candidate answer in a separate sequence. The shared decoder scores each candidate, and the scores are normalized across choices. This preserves most of the pretrained architecture."
     }
   ],
-  "question": "How does an unlabeled passage provide a training signal?",
-  "answer": "Use each prefix as the input and the next token as its target. Moving the prediction position through the passage gives many such targets.",
   "sources": [
     {
       "title": "Improving Language Understanding by Generative Pre-Training",
@@ -32,6 +30,6 @@
     }
   ],
   "prereqs": [
-    "transformer"
+    "causal-lm"
   ]
 }

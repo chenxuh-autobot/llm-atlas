@@ -13,10 +13,17 @@
     {
       "heading": "Training and deployment",
       "body": "A separate adapter is convenient when several tasks share a base model. For fixed-adapter inference, the update can also be added to the base weights before serving."
+    },
+    {
+      "heading": "Which memory terms shrink",
+      "body": "A full Adam-style update can require model weights, gradients, two moment tensors, an optional higher-precision copy of weights, and activations. Freezing the base model removes its trainable-gradient and optimizer-state costs. LoRA still needs the base weights for the forward pass and can still retain activations for backpropagation. The exact memory footprint depends on numerical precision, sharding, and activation checkpointing."
+    },
+    {
+      "heading": "A projection-sized example",
+      "body": "For a 4,096 × 4,096 projection and rank r = 8, the two adapter factors contain 65,536 weights in total, compared with 16,777,216 weights in the full projection. This is a count for one adapted matrix. Total training memory also includes the rest of the model and activations.",
+      "formula": "Adapter parameter count = r × (input width + output width)"
     }
   ],
-  "question": "Can a rank-4 update express every possible change to a large square matrix?",
-  "answer": "Its rank is at most four. The method restricts the weight change to a low-rank form learned for the task.",
   "sources": [
     {
       "title": "LoRA: Low-Rank Adaptation of Large Language Models",

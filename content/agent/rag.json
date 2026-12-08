@@ -15,8 +15,6 @@
       "body": "RAG-Sequence scores the whole answer conditioned on each passage and then takes a weighted sum over passages. RAG-Token combines the conditional predictions at each output position. Both can reuse the same set of initially retrieved passages."
     }
   ],
-  "question": "Two passages give a book’s author and publication year, respectively. Does RAG-Token need a separate retrieval call for each fact?",
-  "answer": "One retrieval call can return both passages. RAG-Token combines their predictions at each output position, so the two passages can contribute differently to the name and year.",
   "sources": [
     {
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",

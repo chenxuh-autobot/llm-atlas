@@ -15,8 +15,6 @@
       "body": "GPT-2 tests task behavior from input formatting and cues. GPT-3 later systematically varies the number of labeled examples in the prompt as well as model size."
     }
   ],
-  "question": "How does zero-shot transfer in these experiments differ from fine-tuning GPT on a labeled task?",
-  "answer": "The prompt changes the context at inference. Fine-tuning uses task labels to update the model weights.",
   "sources": [
     {
       "title": "Language Models are Unsupervised Multitask Learners",
@@ -27,7 +25,7 @@
   ],
   "prereqs": [
     "gpt1",
-    "bpe"
+    "decoding"
   ],
   "model": {
     "name": "GPT-2 XL",

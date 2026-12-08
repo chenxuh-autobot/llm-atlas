@@ -15,8 +15,6 @@
       "body": "The paper uses t for the robot’s physical timestep and τ for progress from noise to an action chunk. A chunk spans 50 robot timesteps. One integration update refines the estimate of the entire chunk."
     }
   ],
-  "question": "Has the robot executed an action after one flow-matching integration step?",
-  "answer": "The update is part of sampling. After sampling finishes, the controller has a chunk whose actions it can execute in physical time.",
   "sources": [
     {
       "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",

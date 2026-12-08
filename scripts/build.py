@@ -28,8 +28,7 @@ def read_entries():
     entries = {}
     for path in sorted((ROOT / "content").glob("*/*.json")):
         item = json.loads(path.read_text(encoding="utf-8"))
-        text_fields(item, ("id", "title", "subtitle", "track", "date", "summary",
-                           "question", "answer"), path)
+        text_fields(item, ("id", "title", "subtitle", "track", "date", "summary"), path)
         key = item["id"]
         require(re.fullmatch(r"[a-z0-9-]+", key) and path.stem == key and key not in entries,
                 f"{path}: duplicate or mismatched id")
@@ -39,6 +38,8 @@ def read_entries():
         require(isinstance(item.get("sections"), list) and item["sections"], f"{path}: sections")
         for section in item["sections"]:
             text_fields(section, ("heading", "body"), path)
+            if "formula" in section:
+                text_fields(section, ("formula",), path)
         require(isinstance(item.get("sources"), list) and item["sources"], f"{path}: sources")
         for source in item["sources"]:
             text_fields(source, ("title", "url", "pdf", "locator"), path)

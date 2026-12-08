@@ -15,8 +15,6 @@
       "body": "The authors vary model size and the number of examples in the prompt using one family of autoregressive models. Table 2.1 lists eight configurations from 125 million to 175 billion parameters. When comparing results, check model size, demonstration count, and the scoring rule."
     }
   ],
-  "question": "What changes when you fine-tune on a set of examples or put those examples in a prompt?",
-  "answer": "Fine-tuning updates the weights by gradient descent. Prompt examples condition generation for the current request, and the weights remain fixed.",
   "sources": [
     {
       "title": "Language Models are Few-Shot Learners",

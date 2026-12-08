@@ -15,8 +15,6 @@
       "body": "Cached states are reused in a new segment. Relative position information lets attention distinguish tokens by their distance instead of treating identical within-segment position numbers as the same global position."
     }
   ],
-  "question": "Are the previous segment’s tokens recomputed for every new segment?",
-  "answer": "The model reuses previously computed hidden states. During training, the cache is detached from the gradient graph.",
   "sources": [
     {
       "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",

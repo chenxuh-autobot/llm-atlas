@@ -15,8 +15,6 @@
       "body": "An n-gram table must smooth sparse entries. A neural predictor can generalize through its shared embeddings and weights. The original model still conditions on a fixed number of preceding words."
     }
   ],
-  "question": "Can this model directly use a word outside its context window?",
-  "answer": "The input contains only the fixed window. The embeddings generalize across words within that window, while extending the context would require a design change.",
   "sources": [
     {
       "title": "A Neural Probabilistic Language Model (NIPS 2000)",

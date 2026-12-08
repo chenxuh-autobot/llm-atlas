@@ -1,0 +1,35 @@
+{
+  "id": "attention",
+  "title": "Scaled Dot-Product Attention",
+  "subtitle": "Mixing token information with learned queries, keys, and values",
+  "track": "LLM",
+  "date": "2017-06",
+  "summary": "Each token produces a query, a key, and a value. The query determines what that position looks for. Keys determine how strongly each source position matches it. Values carry the information that is mixed into the output.",
+  "sections": [
+    {
+      "heading": "From token matrix to output",
+      "body": "Let X have n token rows and d model features. Multiply X by three learned matrices to obtain Q, K, and V. The query and key widths must agree at dₖ. The n × n score matrix contains one row per query. Apply softmax across that row, then multiply by V to take a weighted sum of value vectors.",
+      "formula": "Q = XW_Q, K = XW_K, V = XW_V"
+    },
+    {
+      "heading": "Scaling and multiple heads",
+      "body": "A dot product sums dₖ components. Under a simple independent unit-variance approximation its standard deviation grows as √dₖ. Dividing by that factor keeps scores from becoming excessively large before softmax. Each head learns its own projections. Concatenate the resulting head outputs and apply an output projection.",
+      "formula": "Attention(Q, K, V) = softmax(QKᵀ / √dₖ)V"
+    },
+    {
+      "heading": "A two-key example",
+      "body": "Suppose one query has scaled scores [0, ln 3] for two keys. Their softmax weights are [0.25, 0.75]. If the values are [4, 0] and [0, 8], the attention output is [1, 6]. The keys set the weights, while the values set the vectors being combined."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "pdf": "https://arxiv.org/pdf/1706.03762",
+      "locator": "Sections 3.2.1–3.2.2 and Figure 2."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lm-head",
+  "title": "Token Embeddings and the LM Head",
+  "subtitle": "From integer token IDs to vectors and back to vocabulary scores",
+  "track": "LLM",
+  "date": "2016-08",
+  "summary": "A tokenizer produces discrete IDs. The input embedding maps each ID to a learned vector, while the language modeling head maps a final hidden state to one logit per vocabulary item.",
+  "sections": [
+    {
+      "heading": "Input lookup and output classifier",
+      "body": "For vocabulary size V and width d, the embedding matrix E has shape V × d. A token ID retrieves one row. The final hidden state h has d components. Multiplying by a d × V output matrix yields V logits, and softmax makes them a probability distribution. For an entire sequence this produces one row of vocabulary logits per position.",
+      "formula": "embedding(t) = E[t]\nlogits = h W_out\np(next token"
+    },
+    {
+      "heading": "Weight tying",
+      "body": "With matrix conventions as above, tying sets W_out = Eᵀ. The score for a vocabulary item then uses the dot product of h with its input embedding. This shares parameters, saving V × d weights relative to two separate matrices of the same size, though the input lookup and output classification remain different computations."
+    },
+    {
+      "heading": "A scale example",
+      "body": "With 50,000 vocabulary items and a hidden width of 1,024, each embedding-sized matrix has 51.2 million entries. Tying replaces two such matrices with one. The number of output classes still stays 50,000."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Using the Output Embedding to Improve Language Models",
+      "url": "https://arxiv.org/abs/1608.05859",
+      "pdf": "https://arxiv.org/pdf/1608.05859",
+      "locator": "The weight-tying method and the comparison of input and output embedding updates."
+    },
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "pdf": "https://arxiv.org/pdf/1706.03762",
+      "locator": "Section 3.4 for embeddings, the pre-softmax projection, and sharing."
+    }
+  ],
+  "prereqs": [
+    "nplm"
+  ]
+}

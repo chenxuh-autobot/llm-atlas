@@ -15,8 +15,6 @@
       "body": "An agent might find the right menu for exporting to PDF and save the file in the wrong directory. The evaluator checks the artifact, and the interaction trace can reveal a misread control, wrong action, or missed final step. Compare observation modes as well. Screenshots show icons, while an accessibility tree can expose control names and structure."
     }
   ],
-  "question": "Can two action sequences with different numbers of clicks both pass if they produce the same required file in the right location?",
-  "answer": "Both can pass if they satisfy all the evaluator’s conditions. Measuring efficiency calls for a separate metric.",
   "sources": [
     {
       "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",

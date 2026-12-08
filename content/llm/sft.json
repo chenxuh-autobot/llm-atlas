@@ -1,0 +1,41 @@
+{
+  "id": "sft",
+  "title": "Supervised Fine-Tuning for Instructions",
+  "subtitle": "Learning to respond from prompt–completion demonstrations",
+  "track": "LLM",
+  "date": "2022-03",
+  "summary": "Instruction SFT trains a pretrained model on examples of how a response should look. The model still predicts tokens with next-token cross-entropy, but the target sequence now comes from a demonstration paired with an instruction.",
+  "sections": [
+    {
+      "heading": "Prompt context and loss masking",
+      "body": "Put the prompt and reference response in one causal sequence. The response tokens can attend to the prompt. For assistant-only training, compute the loss only on designated assistant tokens. The loss mask chooses which predictions are scored, and the causal mask chooses which keys each query can read.",
+      "formula": "Response loss = −(1/m) ∑ᵢ log Pθ(yᵢ"
+    },
+    {
+      "heading": "A concrete sample",
+      "body": "For the prompt “Convert 2 m to centimeters” and the reference “200 cm,” the model first predicts the initial response token given the prompt, then predicts later response tokens given the prompt and the gold response prefix. The exact number of targets depends on tokenization and whether the template scores a separator or end marker."
+    },
+    {
+      "heading": "How the supervision changes across stages",
+      "body": "Pretraining predicts tokens from a broad corpus. Instruction SFT imitates a selected response. Preference optimization compares candidate responses, and reinforcement learning can update the model from the outcomes of its own generations."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Training language models to follow instructions with human feedback",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "pdf": "https://arxiv.org/pdf/2203.02155",
+      "locator": "Section 3.5 for the supervised demonstration baseline and training stages."
+    },
+    {
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "url": "https://arxiv.org/abs/2411.15124",
+      "pdf": "https://arxiv.org/pdf/2411.15124",
+      "locator": "Section 4 for supervised fine-tuning and instruction data."
+    }
+  ],
+  "prereqs": [
+    "causal-lm",
+    "flan"
+  ]
+}

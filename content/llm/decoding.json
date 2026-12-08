@@ -1,0 +1,34 @@
+{
+  "id": "decoding",
+  "title": "Temperature, Top-k, and Top-p Sampling",
+  "subtitle": "Converting next-token scores into a generated sequence",
+  "track": "LLM",
+  "date": "2019-04",
+  "summary": "Each decoding step starts from the latest vocabulary logits. Greedy decoding chooses the most likely token, while sampling draws from a distribution that can be reshaped or truncated.",
+  "sections": [
+    {
+      "heading": "Temperature controls concentration",
+      "body": "Divide the logits by a positive temperature before softmax. Values below one increase the differences in probability, while values above one flatten them. Greedy decoding uses the argmax and needs no random draw.",
+      "formula": "p_T = softmax(logits / T),  T > 0"
+    },
+    {
+      "heading": "Fixed count versus probability mass",
+      "body": "Top-k retains the k highest-probability tokens. Top-p, or nucleus sampling, keeps the smallest ranked prefix whose cumulative mass reaches p. Renormalize the retained probabilities before drawing. The size of a nucleus can change at every step."
+    },
+    {
+      "heading": "A four-token example",
+      "body": "For probabilities [0.50, 0.30, 0.15, 0.05], top-2 keeps the first two and samples with probabilities [0.625, 0.375]. Top-p with p = 0.90 keeps the first three because the top two reach only 0.80. These policies operate on scores from the same model."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Curious Case of Neural Text Degeneration",
+      "url": "https://arxiv.org/abs/1904.09751",
+      "pdf": "https://arxiv.org/pdf/1904.09751",
+      "locator": "The decoding strategies and the definition of nucleus sampling."
+    }
+  ],
+  "prereqs": [
+    "causal-lm"
+  ]
+}

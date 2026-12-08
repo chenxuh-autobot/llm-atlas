@@ -15,8 +15,6 @@
       "body": "Switch uses top-1 routing at each expert layer, while Mixtral uses top-2. Mixtral can combine two expert outputs and evaluates two feed-forward paths at each layer. Figure 1 traces selection, weighting, and aggregation."
     }
   ],
-  "question": "Once the first word has been assigned to two experts, do the other words follow the same path?",
-  "answer": "The router scores the current hidden state separately for each token in each layer. Different tokens can use different experts, and a token can change experts from layer to layer.",
   "sources": [
     {
       "title": "Mixtral of Experts",

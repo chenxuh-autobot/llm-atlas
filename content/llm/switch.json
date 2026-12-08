@@ -15,8 +15,6 @@
       "body": "Switch-C has 2,048 candidate experts and about 1.6 trillion total parameters. Each token uses one expert at each Switch layer. Compare expert count, per-token compute, and inter-device communication separately when reading the results."
     }
   ],
-  "question": "Why use a load-balancing loss if each token already selects just one expert?",
-  "answer": "Many tokens can still select the same few experts. The auxiliary loss encourages a more even assignment, reduces capacity overflow, and lets more experts see training examples.",
   "sources": [
     {
       "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",

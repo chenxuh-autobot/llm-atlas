@@ -15,8 +15,6 @@
       "body": "Suppose a program fails on an empty list. “Check whether the list is empty before reading its first item” gives the next attempt a specific change to test. If the evaluator provides misleading feedback, the stored reflection can steer the next attempt in the wrong direction."
     }
   ],
-  "question": "If episodic memory is cleared and the model retries with the same initial prompt, how can it recover the previous reflection?",
-  "answer": "The reflection must be stored elsewhere and supplied again. In the paper, adaptation across attempts depends on retaining text externally and reinserting it into context.",
   "sources": [
     {
       "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",

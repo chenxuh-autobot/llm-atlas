@@ -15,8 +15,6 @@
       "body": "Suppose demonstrations approach a cup from both the left and the right. Averaging the trajectories could produce a path through the cup. The diffusion head learns a conditional distribution that can represent multiple possible action sequences for the same observation."
     }
   ],
-  "question": "Which part of the model would change first when a robot adds a wrist camera?",
-  "answer": "Add an observation input for that view and adapt it using data from the new setup. The shared backbone and existing task representations provide a starting point.",
   "sources": [
     {
       "title": "Octo: An Open-Source Generalist Robot Policy",

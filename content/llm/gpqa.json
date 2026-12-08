@@ -15,8 +15,6 @@
       "body": "Check the split and evaluation setup before comparing models. The Diamond subset uses additional quality criteria. Prompting, tools, and reasoning budget can each affect the recorded score."
     }
   ],
-  "question": "Does a high GPQA score establish broad expert reliability?",
-  "answer": "It shows performance on the evaluated science questions under the reported conditions. Open-ended research and other fields require evidence from further evaluations.",
   "sources": [
     {
       "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",

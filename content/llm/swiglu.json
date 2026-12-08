@@ -15,8 +15,6 @@
       "body": "A gated block has two input projections and one output projection. Shazeer reduces the intermediate width in experiments to compare variants at similar parameter and compute budgets."
     }
   ],
-  "question": "Does the SwiGLU gate select a separate expert network for a token?",
-  "answer": "Both branches run for every token, and multiplication modulates channels within the same dense block. Expert routing selects among multiple networks.",
   "sources": [
     {
       "title": "GLU Variants Improve Transformer",

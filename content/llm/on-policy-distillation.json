@@ -1,0 +1,35 @@
+{
+  "id": "on-policy-distillation",
+  "title": "On-Policy Distillation",
+  "subtitle": "Learning the teacher’s next-token distribution on student-generated prefixes",
+  "track": "LLM",
+  "date": "2023-06",
+  "summary": "Sequence distillation can train a student on a fixed set of teacher-written answers. In on-policy distillation, the student samples the prefixes it will learn on, and a frozen teacher evaluates those same prefixes.",
+  "sections": [
+    {
+      "heading": "One update",
+      "body": "Start with a prompt. Generate a response with the student. At each position, feed the prompt and the preceding student tokens to both models. Compare their next-token distributions and update the student. A forward-KL objective is one choice, and the GKD paper considers other divergences and mixtures of data.",
+      "formula": "Forward KL at one prefix = ∑ᵥ q_teacher(v) log(q_teacher(v) / p_student(v))"
+    },
+    {
+      "heading": "An original worked example",
+      "body": "The student begins a unit conversion with “1 hour = 30 minutes, so”. A teacher-written demonstration usually never visits that prefix. On-policy training can score the teacher’s continuation distribution after the student’s mistake, so the student receives a learning signal in a context it actually generated. A teacher may still handle a flawed prefix poorly, so its outputs need evaluation."
+    },
+    {
+      "heading": "What on-policy describes",
+      "body": "On-policy refers to the source of the sampled prefixes. The supervision here is a full or approximated teacher token distribution. In RL with verifiable rewards, the signals come from evaluating sampled outcomes instead."
+    }
+  ],
+  "sources": [
+    {
+      "title": "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes",
+      "url": "https://arxiv.org/abs/2306.13649",
+      "pdf": "https://arxiv.org/pdf/2306.13649",
+      "locator": "Section 3.1 and Algorithm 1 for GKD and the student sampling fraction."
+    }
+  ],
+  "prereqs": [
+    "sft",
+    "decoding"
+  ]
+}

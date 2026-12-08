@@ -15,8 +15,6 @@
       "body": "To find a film director’s birthplace, the first lookup may reveal only the director’s name. The name then becomes the search term for a second lookup. In Figure 1, identify the first observation that provides enough evidence to answer the original question."
     }
   ],
-  "question": "A film search leads to two directors with the same name. What should the trajectory record so you can check which one the model selected?",
-  "answer": "Keep the actual queries and returned text. Check that the chosen page matches the film, year, and other identifying information before relying on the birthplace.",
   "sources": [
     {
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",

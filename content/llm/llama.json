@@ -15,8 +15,6 @@
       "body": "Table 2 lists the largest configuration as 65.2 billion parameters, 80 layers, and 1.4 trillion training tokens. The family name “65B” rounds the parameter count. Record the table entry and distinguish parameters from training tokens when reproducing a timeline point."
     }
   ],
-  "question": "Does optimizing a fixed training budget guarantee the lowest cost over the model’s deployed lifetime?",
-  "answer": "Total cost also depends on inference. When request volume is high, estimate the expected number of generated tokens and the cost of generating them.",
   "sources": [
     {
       "title": "LLaMA: Open and Efficient Foundation Language Models",
@@ -30,7 +28,8 @@
     "rmsnorm",
     "swiglu",
     "rope",
-    "sentencepiece"
+    "sentencepiece",
+    "transformer-normalization"
   ],
   "model": {
     "name": "LLaMA 65B",

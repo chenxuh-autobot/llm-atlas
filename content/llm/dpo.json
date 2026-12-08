@@ -13,10 +13,17 @@
     {
       "heading": "Which log-probability differences matter?",
       "body": "For each response, subtract the reference log probability from the current policy’s log probability. The loss encourages the resulting margin to favor the preferred response. This objective can train the policy directly from preference pairs."
+    },
+    {
+      "heading": "Writing the objective explicitly",
+      "body": "For one prompt x, let y₊ be the preferred completion and y₋ the other. Let Δ(y) be the log probability under the trainable policy minus the log probability under a frozen reference. The sigmoid turns the difference Δ(y₊) − Δ(y₋) into a modeled preference probability, scaled by β > 0. Sequence log probabilities are sums over scored completion tokens.",
+      "formula": "Δ(y) = log Pθ(y"
+    },
+    {
+      "heading": "A numerical margin",
+      "body": "If both completions have the same relative log-probability change, the modeled preference is 0.5. If the preferred completion gains 0.6 relative to the reference and the other gains 0.1, the margin becomes 0.5. At β = 1, the modeled preference rises to about 0.62. Both completions can gain probability while the preferred one gains more."
     }
   ],
-  "question": "What information would supervised fine-tuning lose if it retained only the preferred response?",
-  "answer": "It would discard the alternative response and the comparison between them. DPO uses that comparison together with the frozen reference policy’s probabilities.",
   "sources": [
     {
       "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",

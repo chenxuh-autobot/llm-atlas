@@ -15,8 +15,6 @@
       "body": "A simple question may need only a small number of attempts. A harder problem can benefit from search or revision if the proposer and verifier supply useful signals. The paper measures the trade-off in a specific math setting."
     }
   ],
-  "question": "Why could generating more candidates fail to improve the selected answer?",
-  "answer": "The proposer may rarely find a valid solution, or the verifier may rank incorrect solutions highly. More candidates help only when generation and selection together improve the outcome.",
   "sources": [
     {
       "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
@@ -27,6 +25,7 @@
   ],
   "prereqs": [
     "cot",
-    "chinchilla"
+    "chinchilla",
+    "pass-at-k"
   ]
 }

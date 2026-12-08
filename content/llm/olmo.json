@@ -15,8 +15,6 @@
       "body": "Inference from a final checkpoint requires weights and a model implementation. Reproducing a training run also calls for preprocessing, data order, optimization settings, infrastructure, and sufficient compute."
     }
   ],
-  "question": "What can researchers study with intermediate checkpoints that a final checkpoint alone cannot show?",
-  "answer": "They can measure how loss or task performance evolves and identify when a behavior appears or changes during training.",
   "sources": [
     {
       "title": "OLMo: Accelerating the Science of Language Models",

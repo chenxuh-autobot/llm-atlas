@@ -13,10 +13,17 @@
     {
       "heading": "Why the group matters",
       "body": "The group provides a comparison at a common prompt and replaces the separately trained value model used by many PPO implementations. The reward function and any reference-policy regularization still influence what the model learns."
+    },
+    {
+      "heading": "An outcome-supervised group",
+      "body": "Suppose four sampled solutions have rewards [1, 0, 0, 1]. Their mean is 0.5. Dividing each centered score by the group standard deviation gives positive advantages to attempts one and four and negative advantages to two and three. In the outcome-supervised variant, the completion’s advantage is used for its sampled tokens. An equal-reward group has no within-group reward signal.",
+      "formula": "Aᵢ = (rᵢ − mean(r)) / std(r), when std(r) > 0"
+    },
+    {
+      "heading": "What the advantage measures",
+      "body": "The raw reward can come from a learned scorer or a verifier. The advantage compares an attempt with other attempts for the same prompt. The clipped probability-ratio objective and reference-policy penalty are additional parts of GRPO."
     }
   ],
-  "question": "How much preference information does a group provide if every response receives the same reward?",
-  "answer": "The equal rewards offer no within-group signal for preferring one sampled answer over another.",
   "sources": [
     {
       "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",

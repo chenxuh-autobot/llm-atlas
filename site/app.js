@@ -16,20 +16,23 @@ const llmTopics = {
   ],
   'Attention and architecture': [
     'transformer', 'ffn', 'moe', 'transformer-xl', 'rmsnorm', 'mqa', 'swiglu',
-    'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral'
+    'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral', 'attention', 'attention-masks',
+    'transformer-normalization'
   ],
   'Pretraining and scale': [
     'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm',
-    'llama', 'olmo', 'dclm', 'gpt4'
+    'llama', 'olmo', 'dclm', 'gpt4', 'lm-head', 'causal-lm', 'llama3'
   ],
   'Training and serving systems': [
-    'megatron-lm', 'zero', 'gshard', 'flashattention', 'pagedattention', 'speculative-decoding'
+    'megatron-lm', 'zero', 'gshard', 'flashattention', 'pagedattention', 'speculative-decoding',
+    'decoding', 'kv-cache'
   ],
   'Fine-tuning and alignment': [
-    'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath'
+    'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath',
+    'sft', 'on-policy-distillation', 'galore'
   ],
   'Reasoning and evaluation': [
-    'cot', 'deepseek-r1', 'test-time-compute', 'qwen3', 'mmlu', 'helm', 'gpqa'
+    'cot', 'deepseek-r1', 'test-time-compute', 'qwen3', 'mmlu', 'helm', 'gpqa', 'rlvr', 'pass-at-k'
   ]
 };
 let entries, byId, repo, branch, papers, stopGraph;
@@ -100,14 +103,14 @@ function showEntry(n) {
   main.innerHTML=`<div class="breadcrumb"><a href="#/">Knowledge Map</a><span>/</span><a href="${trackUrl(n.track)}">${n.track} · ${tracks[n.track].name}</a><span>/</span><span>${esc(n.title)}</span></div>
     <div class="detail-layout"><article><header class="article-head"><div class="meta">${marker(n.track)}<span class="date">First released · ${n.date}</span></div>
     <h1>${esc(n.title)}</h1><p class="subtitle">${esc(n.subtitle)}</p><p class="lede">${esc(n.summary)}</p></header>
-    ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p></section>`).join('')}
-    <section class="quiz"><h2>Check Your Understanding</h2><p>${esc(n.question)}</p><details><summary>Show answer</summary><p>${esc(n.answer)}</p></details></section>
+    ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2>
+      <p>${esc(s.body)}</p>${s.formula?`<pre class="formula">${esc(s.formula)}</pre>`:''}</section>`).join('')}
     <section class="bibliography"><h2>Papers and Reading Guide</h2>${n.sources.map(s=>
       `<div class="paper-item">${external(s.url,s.title,'paper-title')}<p class="locator">${esc(s.locator)}</p>${external(s.pdf,'Read PDF')}</div>`).join('')}</section></article>
     <aside class="aside"><section class="side-card"><h2>Reading Path</h2><h3>Prerequisites</h3>${related(before)||'<p>You can start here.</p>'}
     ${after.length?`<h3>Read Next</h3>${related(after)}`:''}</section>
     ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p>${external(n.sources[n.model.source].pdf,'Check the source','textlink')}</section>`:''}
-    <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the notes, sources, or review question in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}</section></aside></div>`;
+    <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the explanation or sources in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}</section></aside></div>`;
 }
 function showHistory() {
   const years = [...new Set(entries.map(n=>n.date.slice(0,4)))];

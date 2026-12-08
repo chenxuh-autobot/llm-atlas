@@ -15,8 +15,6 @@
       "body": "Understanding “the smallest object” can help the robot choose a target. Picking it up still draws on motion skills from demonstrations. Look at tests with new objects, backgrounds, and instructions to understand what kind of generalization the paper measures."
     }
   ],
-  "question": "Why include visual question answering data during fine-tuning?",
-  "answer": "Those examples continue to supervise the original image–text relationships. Robot data teaches how to map a task to actions. The paper compares this setup with fine-tuning on robot data alone.",
   "sources": [
     {
       "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",

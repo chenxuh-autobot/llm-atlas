@@ -13,10 +13,12 @@
     {
       "heading": "Why frequency matters",
       "body": "Low and high frequencies vary at different rates with position. RoPE supplies the positional structure, while behavior outside the training context still depends on the model and any adjustments to the position scheme."
+    },
+    {
+      "heading": "Position signals and attention visibility",
+      "body": "Unmasked self-attention with no position signal is permutation-equivariant across token rows. A causal mask changes which positions can see one another, which supplies directional structure. RoPE instead changes the query–key score itself as a function of the relative position of the two tokens."
     }
   ],
-  "question": "If both tokens move forward by the same number of positions, what happens to the rotational part of their dot product?",
-  "answer": "Their relative offset is unchanged, so the combined positional rotation is unchanged for the same underlying query and key features.",
   "sources": [
     {
       "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",

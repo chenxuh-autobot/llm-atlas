@@ -15,8 +15,6 @@
       "body": "Table 2 reports trainable and total parameters separately. The ViT-g and FlanT5XXL configuration trains about 108 million parameters out of 12.1 billion total. The trainable count and total count answer different questions about training memory and model scale."
     }
   ],
-  "question": "How can generation loss improve visual question answering when the language model is frozen?",
-  "answer": "Gradients pass through the frozen language model into the projection and Q-Former. Those modules learn to supply visual prompts that the language model can use more effectively.",
   "sources": [
     {
       "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",

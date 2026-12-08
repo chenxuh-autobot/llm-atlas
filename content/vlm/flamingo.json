@@ -15,8 +15,6 @@
       "body": "Provide a picture of a pear with “Color? Green,” followed by a banana photo and “Color?”. The example specifies the answer format and the new image supplies the evidence. Record both the number of demonstrations and the model variant when reading the experiments."
     }
   ],
-  "question": "Why can a higher-resolution image leave the number of visual inputs to the language model unchanged?",
-  "answer": "The resampler maps a variable number of image features to a fixed-length representation. This controls how many visual positions the later cross-attention layers read.",
   "sources": [
     {
       "title": "Flamingo: a Visual Language Model for Few-Shot Learning",

@@ -15,8 +15,6 @@
       "body": "Each query head can still form its own attention weights over the tokens. The shared key and value projections reduce the amount of history stored and read."
     }
   ],
-  "question": "If there are 32 query heads, how many key-value heads does MQA store?",
-  "answer": "It stores one key-value head per layer for all 32 query heads.",
   "sources": [
     {
       "title": "Fast Transformer Decoding: One Write-Head is All You Need",
@@ -26,6 +24,6 @@
     }
   ],
   "prereqs": [
-    "transformer"
+    "kv-cache"
   ]
 }

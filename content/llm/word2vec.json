@@ -15,8 +15,6 @@
       "body": "A word type gets the same learned vector in different sentences. Context influences how the vector is trained, but the resulting lookup table returns a fixed vector for each vocabulary item."
     }
   ],
-  "question": "Do the two senses of “bank” get different vectors in the basic Word2Vec lookup?",
-  "answer": "Both uses share one vector. A contextual encoder such as ELMo can produce different representations for the two occurrences.",
   "sources": [
     {
       "title": "Efficient Estimation of Word Representations in Vector Space",

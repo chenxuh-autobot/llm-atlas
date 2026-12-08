@@ -1,0 +1,35 @@
+{
+  "id": "pass-at-k",
+  "title": "Pass@k",
+  "subtitle": "Measuring whether any of several sampled solutions succeeds",
+  "track": "LLM",
+  "date": "2021-07",
+  "summary": "Pass@k measures the probability that at least one of k sampled attempts passes a verifier. The Codex paper uses unit tests as the verifier for generated programs.",
+  "sections": [
+    {
+      "heading": "The probability for one problem",
+      "body": "If each independent attempt succeeds with probability p, all k attempts fail with probability (1 − p)ᵏ. Subtract that from one. At p = 0.2, pass@1 is 0.2 and pass@5 is about 0.672 for that problem. For a benchmark, average per-problem values.",
+      "formula": "Pass@k = 1 − (1 − p)ᵏ"
+    },
+    {
+      "heading": "Estimating it from samples",
+      "body": "With n sampled programs and c that pass, the estimator for k ≤ n uses the fraction of k-element subsets containing a passing program. C(a, k) counts the ways to choose k items from a. The contribution is one when fewer than k of the n samples failed.",
+      "formula": "Estimated pass@k = 1 − C(n − c, k) / C(n, k)"
+    },
+    {
+      "heading": "Coverage and answer selection",
+      "body": "A high pass@k means the generator can often produce a correct candidate within the budget. A deployed system still needs a test or a selector to identify a candidate. Its final-answer accuracy can differ from the any-success metric."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evaluating Large Language Models Trained on Code",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "pdf": "https://arxiv.org/pdf/2107.03374",
+      "locator": "Section 2, equation (1), and the appendix on the estimator."
+    }
+  ],
+  "prereqs": [
+    "decoding"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "rlvr",
+  "title": "Reinforcement Learning with Verifiable Rewards",
+  "subtitle": "Updating a policy from automatically checked outcomes",
+  "track": "LLM",
+  "date": "2024-11",
+  "summary": "RLVR uses an external checker to score model outputs against a verifiable outcome. For example, a math answer can be checked against a known result, or a candidate program can be tested on input–output pairs.",
+  "sections": [
+    {
+      "heading": "Sampling, scoring, and updating",
+      "body": "For each prompt, sample fresh completions from the current policy or its rollout snapshot. Extract the relevant output, apply the verifier, and use the resulting reward to update the policy. Repeat as the policy changes. The Tulu 3 report uses PPO with this setup, and DeepSeek-R1 uses GRPO in its reasoning training."
+    },
+    {
+      "heading": "Verifier and optimization algorithm",
+      "body": "RLVR describes where rewards come from. GRPO describes one way to estimate a relative advantage and perform the update. A group with scores [1, 0, 0, 1] has reward mean 0.5. GRPO favors the two above-mean outcomes relative to the two below-mean outcomes."
+    },
+    {
+      "heading": "Outcome checks and their limits",
+      "body": "An exact final answer can earn full reward even when an intermediate step is invalid. Conversely, a correct solution can be scored incorrectly if answer extraction fails. The verifier and the policy need separate evaluation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "url": "https://arxiv.org/abs/2411.15124",
+      "pdf": "https://arxiv.org/pdf/2411.15124",
+      "locator": "Section 6 and Figure 18 for binary verification and PPO."
+    },
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2501.12948v1",
+      "pdf": "https://arxiv.org/pdf/2501.12948v1",
+      "locator": "Section 2.2 for rule-based rewards and the GRPO objective."
+    }
+  ],
+  "prereqs": [
+    "sft",
+    "deepseekmath"
+  ]
+}

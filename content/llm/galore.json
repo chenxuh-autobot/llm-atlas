@@ -1,0 +1,41 @@
+{
+  "id": "galore",
+  "title": "Low-Memory Full-Parameter Optimization",
+  "subtitle": "Comparing projected gradients, block updates, and low-rank adapters",
+  "track": "LLM",
+  "date": "2024-03",
+  "summary": "Adam stores a first and a second moment for each parameter it tracks. GaLore and BAdam reduce the memory footprint of optimizer state while allowing the base model’s weights to change over training.",
+  "sections": [
+    {
+      "heading": "GaLore projects gradients",
+      "body": "For a weight gradient G of shape m × n, choose a projection basis P of shape m × r. Adam accumulates its moments and computes an update in the smaller r × n space. Map that update back to the original weight dimensions. The low-rank representation is in the optimizer, while the original weight matrix is updated.",
+      "formula": "Project: R = PᵀG\nUpdate in subspace: U = Adam(R)\nMap back: ΔW = PU"
+    },
+    {
+      "heading": "BAdam updates one block at a time",
+      "body": "Split parameters into blocks and run several Adam updates on the active block while the other blocks stay fixed. Move to another block and reset the moments for the next block. The optimizer carries its moment tensors for the active block instead of the full model at once."
+    },
+    {
+      "heading": "Putting the memory claims in context",
+      "body": "LoRA trains separate low-rank adapter matrices and freezes the base weights. GaLore and BAdam change the base weights. Each addresses a different part of the memory bill, which can also include model weights, gradients, activations, and temporary buffers."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+      "url": "https://arxiv.org/abs/2403.03507",
+      "pdf": "https://arxiv.org/pdf/2403.03507",
+      "locator": "Gradient projection, moment accumulation in the projected space, and weight updates."
+    },
+    {
+      "title": "BAdam: A Memory Efficient Full Parameter Optimization Method for Large Language Models",
+      "url": "https://arxiv.org/abs/2404.02827",
+      "pdf": "https://arxiv.org/pdf/2404.02827",
+      "locator": "The block-coordinate optimization method and Algorithm 2."
+    }
+  ],
+  "prereqs": [
+    "lora",
+    "zero"
+  ]
+}

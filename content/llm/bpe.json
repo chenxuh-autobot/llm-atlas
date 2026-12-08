@@ -15,8 +15,6 @@
       "body": "Common sequences become larger units, while rare words can be represented by several smaller units. The original translation method begins with characters. Byte-based tokenizers apply a related idea with a different initial alphabet."
     }
   ],
-  "question": "Does a word need to have its own vocabulary entry to be represented?",
-  "answer": "A sequence of known subword units can represent it. Coverage depends on the tokenizer’s initial symbols and fallback behavior.",
   "sources": [
     {
       "title": "Neural Machine Translation of Rare Words with Subword Units",

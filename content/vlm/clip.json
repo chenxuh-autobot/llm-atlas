@@ -15,8 +15,6 @@
       "body": "To classify a pet photo, encode “a photo of a cat” and “a photo of a dog” and compare them to the image embedding. The template can affect the result. Open-ended answers can be produced by adding a text generation module."
     }
   ],
-  "question": "Which layer must be retrained to add a candidate class at inference time?",
-  "answer": "Encode a description of the new class and compare it alongside the existing candidates. This relies on the image–text relationships learned during training.",
   "sources": [
     {
       "title": "Learning Transferable Visual Models From Natural Language Supervision",

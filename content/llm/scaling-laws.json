@@ -15,8 +15,6 @@
       "body": "Language modeling loss measures the probability assigned to observed text. Task accuracy also depends on the prompt, scoring rule, and data distribution. Measure the task directly when applying a scaling curve to a new evaluation."
     }
   ],
-  "question": "Does N in the paper use the same convention as a model card’s total parameter count?",
-  "answer": "Check the counting convention. Kaplan et al. primarily use non-embedding parameters, while model cards often include the embedding layers in the total.",
   "sources": [
     {
       "title": "Scaling Laws for Neural Language Models",

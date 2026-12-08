@@ -15,8 +15,6 @@
       "body": "Thinking mode can use more output tokens before presenting an answer. Compare accuracy alongside generated token counts and latency. Separately, the MoE variant’s active parameter count describes per-token model capacity."
     }
   ],
-  "question": "If the same checkpoint runs in direct-answer and thinking modes, which model-size number changes?",
-  "answer": "The checkpoint has the same total parameter count. The number of generated reasoning tokens, latency, and total work for the request can differ.",
   "sources": [
     {
       "title": "Qwen3 Technical Report",
@@ -28,7 +26,8 @@
   "prereqs": [
     "deepseek-r1",
     "test-time-compute",
-    "mixtral"
+    "mixtral",
+    "on-policy-distillation"
   ],
   "model": {
     "name": "Qwen3-235B-A22B",

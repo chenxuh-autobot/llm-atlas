@@ -15,8 +15,6 @@
       "body": "The paper compares combinations of vision and language components. In Appendix Table 12, hold the language model fixed and compare vision encoders, then hold the vision component fixed and compare language models. This helps explain differences between models of similar total size."
     }
   ],
-  "question": "What would a parameter count for only the language model leave out?",
-  "answer": "The vision encoder also contributes parameters and determines the quality of the image representations. Similar totals can come from different allocations between vision and language.",
   "sources": [
     {
       "title": "PaLI: A Jointly-Scaled Multilingual Language-Image Model",

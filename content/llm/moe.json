@@ -13,10 +13,13 @@
     {
       "heading": "How do experts get training examples?",
       "body": "If most inputs reach the same expert, the others receive few gradients. The authors add noise to the routing scores and use auxiliary losses to balance expert importance and load. Later Transformer MoE papers make different choices about these two mechanisms."
+    },
+    {
+      "heading": "Reading the routed update",
+      "body": "Only experts in the selected set S(x) are evaluated. Each returns an output with the same width as x so the weighted outputs can be added. A design may also include always-active shared experts. Whether selected weights are renormalized and how overflow is handled depend on the architecture. The residual skip belongs to the enclosing Transformer block.",
+      "formula": "Routed output = ∑ᵢ∈S(x) gᵢ(x) · Expertᵢ(x)"
     }
   ],
-  "question": "If you double the expert count from eight to sixteen and still select two per input, which two parameter counts should you report?",
-  "answer": "Report the total parameters the layer stores and the parameters one input actually uses. Adding experts increases the total. Keeping k and the expert width fixed keeps active expert parameters similar. Routing and communication still incur costs.",
   "sources": [
     {
       "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",

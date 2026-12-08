@@ -13,10 +13,12 @@
     {
       "heading": "From one MLP to multiple experts",
       "body": "In a dense FFN, every token passes through the same weights. Switch and Mixtral retain position-wise computation, give the block multiple sets of expert weights, and use a router to select which experts each token uses."
+    },
+    {
+      "heading": "What the two linear layers cost",
+      "body": "For sequence length n, model width d, and intermediate width d_ff, both projections together take O(n × d × d_ff) arithmetic. The intermediate activations have n × d_ff elements. The dependence on n is linear for fixed widths. Attention connects pairs of positions and has a different sequence-length cost."
     }
   ],
-  "question": "With just the position-wise FFN, can the input at position one change the output at position two in the same layer?",
-  "answer": "Each position processes its own vector with shared weights. Operations such as attention carry information between positions.",
   "sources": [
     {
       "title": "Attention Is All You Need",

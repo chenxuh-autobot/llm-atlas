@@ -15,8 +15,6 @@
       "body": "A word can have a high raw frequency because it nearly always follows the same word. The lower-order distribution instead considers how many distinct preceding contexts it appears in. This favors words that can plausibly continue a new context."
     }
   ],
-  "question": "Why might “Francisco” receive a low backoff probability even if it is frequent?",
-  "answer": "Most occurrences may follow “San.” Its limited variety of preceding contexts makes it a less plausible continuation after an unseen history.",
   "sources": [
     {
       "title": "Improved Backing-Off for M-Gram Language Modeling",

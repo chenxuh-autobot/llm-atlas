@@ -15,8 +15,6 @@
       "body": "Calculate the weighted loss on the same subsequent text under three conditions: with the full call and result, with the call alone, or with neither. Keep the full call only when it beats the stronger baseline by the required margin. The comparison isolates what the result adds beyond information already present in the call."
     }
   ],
-  "question": "A candidate’s losses are 1.0 with the full result, 1.1 with the call alone, and 1.8 with neither. Is it kept when the threshold is 0.2?",
-  "answer": "The stronger baseline is 1.1. Adding the result lowers the loss by 0.1, so the candidate is filtered out.",
   "sources": [
     {
       "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",

@@ -15,8 +15,6 @@
       "body": "The design handles rotary position information through a separate component. This allows positional signals to coexist with factorized content projections and efficient latent caching."
     }
   ],
-  "question": "What distinguishes latent caching from GQA’s cache sharing?",
-  "answer": "GQA explicitly shares key-value heads within groups. MLA caches a compressed representation from which the computation obtains head-specific content.",
   "sources": [
     {
       "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",

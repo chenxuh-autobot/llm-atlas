@@ -15,8 +15,6 @@
       "body": "The reward model scores two responses to the same prompt. Its training objective favors higher scores for the preferred response. Policy optimization also penalizes drift from a reference policy to constrain how far the model pursues reward."
     }
   ],
-  "question": "Which stage requires annotators to write a desired answer themselves?",
-  "answer": "Supervised fine-tuning uses human-written demonstrations. Reward modeling uses comparisons between candidate answers, and PPO can score responses sampled from the policy for each prompt.",
   "sources": [
     {
       "title": "Training language models to follow instructions with human feedback",
@@ -32,7 +30,7 @@
     }
   ],
   "prereqs": [
-    "flan",
-    "rlhf-summarization"
+    "rlhf-summarization",
+    "sft"
   ]
 }

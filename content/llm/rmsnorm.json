@@ -15,8 +15,6 @@
       "body": "LayerNorm subtracts the feature mean and divides by the feature standard deviation. RMSNorm operates on the original activations and controls their magnitude without explicit recentering."
     }
   ],
-  "question": "Will RMSNorm always produce a vector with mean zero?",
-  "answer": "A vector can retain a nonzero mean because RMSNorm performs no feature-mean subtraction.",
   "sources": [
     {
       "title": "Root Mean Square Layer Normalization",

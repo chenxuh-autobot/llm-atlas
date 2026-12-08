@@ -15,8 +15,6 @@
       "body": "Tensor parallelism divides operations within a layer. Pipeline parallelism places successive layers on different stages. Data parallelism divides the batch among model replicas. Each changes a different resource bottleneck."
     }
   ],
-  "question": "Why might two accelerators still need to communicate after a locally computed feed-forward projection?",
-  "answer": "Each device contributes only part of the full output. Their partial results must be combined before the next computation uses that output.",
   "sources": [
     {
       "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",

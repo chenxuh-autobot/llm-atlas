@@ -1,0 +1,34 @@
+{
+  "id": "attention-masks",
+  "title": "Causal and Padding Masks",
+  "subtitle": "Controlling which keys can influence a query",
+  "track": "LLM",
+  "date": "2017-06",
+  "summary": "Attention masks modify the scores before softmax. A causal mask encodes the direction of generation, while a padding mask excludes artificial positions added for batching.",
+  "sections": [
+    {
+      "heading": "Causal visibility",
+      "body": "For query i and key j, keep the score when j ≤ i and set it to negative infinity when j > i. Softmax then assigns the forbidden keys zero weight. The diagonal stays visible because the representation at i predicts the following token.",
+      "formula": "A = softmax(QKᵀ / √dₖ + M)"
+    },
+    {
+      "heading": "Padding in a batch",
+      "body": "If one sequence contains three real tokens and another contains five, the shorter sequence may be padded to five for batching. Mask the padding keys even when a causal mask would permit those indices. Padding positions are also normally excluded from the training loss."
+    },
+    {
+      "heading": "The training-time view",
+      "body": "With one token per word, the input “we read books” is present in one forward pass. The row for “read” sees “we read” and predicts “books” as its label. The final row can see “books” and predict the next token after it. The mask preserves each row’s causal context while the rows are computed in parallel."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "pdf": "https://arxiv.org/pdf/1706.03762",
+      "locator": "Sections 3.1 and 3.2.3 for masking future decoder positions."
+    }
+  ],
+  "prereqs": [
+    "attention"
+  ]
+}

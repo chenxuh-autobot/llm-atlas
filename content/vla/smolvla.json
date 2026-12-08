@@ -15,8 +15,6 @@
       "body": "While the robot executes its current action queue, the system can send a new observation and request the next chunk. This reduces idle time waiting for inference. Slow observation updates, however, can leave pending actions based on a scene that has since changed."
     }
   ],
-  "question": "Does the duration of one forward pass fully describe control responsiveness?",
-  "answer": "Measure observation capture, transmission, queuing, and execution as well. Asynchronous scheduling lets some of those costs overlap with execution of the previous chunk.",
   "sources": [
     {
       "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",

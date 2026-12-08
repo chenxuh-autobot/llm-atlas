@@ -15,8 +15,6 @@
       "body": "The paper uses multitask pretraining followed by task-specific fine-tuning. When comparing resolutions, record the transfer data, metric, and input resolution. Small text can become harder to recognize when an image is downsampled."
     }
   ],
-  "question": "How does higher image resolution change the sequence processed by the language model?",
-  "answer": "With a fixed patch size, doubling each side quadruples the number of image tokens. The paper reports 256 and 1,024 tokens for its 224 and 448 settings.",
   "sources": [
     {
       "title": "PaliGemma: A versatile 3B VLM for transfer",

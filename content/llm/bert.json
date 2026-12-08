@@ -15,8 +15,6 @@
       "body": "A classifier can use the final representation of the special [CLS] token. Extractive question answering scores each position as a possible start or end of the answer span. Both tasks can start from the same pretrained encoder weights."
     }
   ],
-  "question": "What would happen if a bidirectional encoder tried to predict the original token at every position of an intact sequence?",
-  "answer": "It could copy the input at each position. Corrupting selected positions creates an incentive to use the surrounding context.",
   "sources": [
     {
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",

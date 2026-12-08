@@ -15,8 +15,6 @@
       "body": "The aggregate training state still exists across the worker group. Saving device memory by sharding means that collective operations must gather weights or distribute reduced gradients at the appropriate time."
     }
   ],
-  "question": "With ZeRO Stage 1, which model state remains replicated?",
-  "answer": "Parameters and gradients remain replicated at Stage 1. The optimizer state is partitioned across the data-parallel group.",
   "sources": [
     {
       "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",

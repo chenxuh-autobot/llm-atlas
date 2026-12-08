@@ -15,8 +15,6 @@
       "body": "When consecutive proposals are accepted, one expensive target-model call advances several positions. The gain depends on draft cost, acceptance rate, and hardware parallelism. The acceptance and correction rules preserve the target model’s sampling distribution."
     }
   ],
-  "question": "Why does draft speed matter even if its distribution closely matches the target model’s?",
-  "answer": "Draft tokens are still generated sequentially. If drafting takes too long, the savings from fewer target-model calls can disappear.",
   "sources": [
     {
       "title": "Fast Inference from Transformers via Speculative Decoding",

@@ -15,8 +15,6 @@
       "body": "The learned reward captures patterns in the comparison data and can be unreliable beyond them. As optimization pushes generated summaries into new regions, human judgments remain useful for measuring whether those summaries actually improve."
     }
   ],
-  "question": "Does an annotator have to write a reference summary for every comparison?",
-  "answer": "A comparison can be collected by asking the annotator to choose between candidate summaries. Writing demonstrations is a different form of supervision.",
   "sources": [
     {
       "title": "Learning to summarize from human feedback",

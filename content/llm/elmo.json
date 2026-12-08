@@ -15,8 +15,6 @@
       "body": "ELMo learns task-specific weights over the pretrained language model’s layers. A downstream model can combine lower-level and higher-level representations without retraining the language model from scratch."
     }
   ],
-  "question": "How does ELMo distinguish “bank” in a sentence about a river from “bank” in a sentence about money?",
-  "answer": "Its output comes from hidden states computed in the current sentence, so the different neighboring words change the representation.",
   "sources": [
     {
       "title": "Deep contextualized word representations",

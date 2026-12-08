@@ -13,10 +13,12 @@
     {
       "heading": "Training R1-Zero and R1",
       "body": "R1-Zero applies reinforcement learning directly to the base model. R1 uses a small set of long reasoning examples for a cold start. After reasoning-focused reinforcement learning, it collects and filters samples for another fine-tuning stage, then continues optimization across tasks. The experiments distinguish both models from the smaller distilled models."
+    },
+    {
+      "heading": "Distillation and checkpoint comparisons",
+      "body": "The distilled variants train smaller checkpoints on selected generated solutions. This transfers examples of successful reasoning to the student and differs from repeating R1-Zero’s on-policy reinforcement learning. When comparing reported scores, record the checkpoint, the sampling setup, and whether the metric uses one answer or multiple attempts."
     }
   ],
-  "question": "Does a reward for a correct final answer certify every step in the solution?",
-  "answer": "An outcome verifier can check the final answer alone. Verifying a particular inference requires a separate check of the reasoning process.",
   "sources": [
     {
       "title": "DeepSeek-R1 · Expanded Technical Report",
@@ -38,8 +40,8 @@
     }
   ],
   "prereqs": [
-    "deepseekmath",
-    "mla"
+    "mla",
+    "rlvr"
   ],
   "model": {
     "name": "DeepSeek-R1",

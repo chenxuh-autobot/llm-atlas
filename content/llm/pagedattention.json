@@ -15,8 +15,6 @@
       "body": "Several generated branches can point to the same blocks while their prefixes match. Copy-on-write gives a branch its own block when it needs to modify shared storage."
     }
   ],
-  "question": "Why can two requests with a shared prefix use less memory than two independent copies?",
-  "answer": "Their cached keys and values for the shared portion can refer to the same physical blocks. Only the distinct continuation needs additional storage.",
   "sources": [
     {
       "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",

@@ -15,8 +15,6 @@
       "body": "For each action component, the training-data quantiles define a range split into 256 bins. Using rare outliers to set the full range would reduce effective resolution for common actions. At deployment, the selected dataset’s normalization statistics convert model outputs back to action units."
     }
   ],
-  "question": "Can two robots exchange controllers just because both output seven integers?",
-  "answer": "Check the meaning of each dimension, the coordinate frame, and the normalization statistics. The same bin can correspond to different physical displacements on two arms.",
   "sources": [
     {
       "title": "OpenVLA: An Open-Source Vision-Language-Action Model",

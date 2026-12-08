@@ -15,8 +15,6 @@
       "body": "The report documents many evaluation settings and results but withholds the architecture size and several training details. It can support claims about reported evaluations and forecasts. Parameter-based comparisons require a disclosed parameter count."
     }
   ],
-  "question": "Can a benchmark result determine GPT-4’s parameter count?",
-  "answer": "Many combinations of architecture, data, and training budget can yield a similar score. Use a directly reported parameter count for a model-size comparison.",
   "sources": [
     {
       "title": "GPT-4 Technical Report",

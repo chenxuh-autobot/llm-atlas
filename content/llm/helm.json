@@ -15,8 +15,6 @@
       "body": "A model can do well on accuracy while poorly tracking its own confidence. Evaluating multiple dimensions reveals trade-offs that an accuracy-only ranking would obscure."
     }
   ],
-  "question": "If two models have the same accuracy and different calibration, what does the calibration result tell you?",
-  "answer": "It tells you how closely reported confidence corresponds to observed correctness. The models can answer the same number of questions correctly while expressing confidence differently.",
   "sources": [
     {
       "title": "Holistic Evaluation of Language Models",

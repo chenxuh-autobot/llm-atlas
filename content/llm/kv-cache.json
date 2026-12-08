@@ -1,0 +1,40 @@
+{
+  "id": "kv-cache",
+  "title": "Key–Value Cache",
+  "subtitle": "Reusing the history during autoregressive decoding",
+  "track": "LLM",
+  "date": "2019-11",
+  "summary": "Appending a token to a causal prefix leaves earlier positions’ hidden states unchanged in ordinary inference. A key–value cache stores each layer’s projected keys and values for those positions.",
+  "sections": [
+    {
+      "heading": "Prefill and decode",
+      "body": "Prefill processes the input prompt and fills its per-layer cache. During decoding, compute the new position’s query, key, and value. Append the new key and value, then let the new query read the whole cached history. The past queries do not need to be stored to compute later outputs."
+    },
+    {
+      "heading": "Compute versus storage",
+      "body": "At history length t and fixed head dimensions, computing attention for just one new row costs O(t) in sequence length, versus O(t²) if every row is recomputed. The cache itself grows linearly with t. Its size also depends on batch size, layer count, number of key-value heads, head width, and storage precision.",
+      "formula": "Cache bytes ≈ 2 × batch × layers × tokens × KV heads × head width × bytes per element"
+    },
+    {
+      "heading": "A size example",
+      "body": "With one request, 32 layers, 4,096 cached tokens, eight key-value heads, head width 128, and two bytes per element, the cache occupies 512 MiB for keys and values before overhead. GQA reduces the number of cached heads, while PagedAttention changes where cache blocks are stored."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "pdf": "https://arxiv.org/pdf/1911.02150",
+      "locator": "Section 2 for incremental decoding and cached projections."
+    },
+    {
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "pdf": "https://arxiv.org/pdf/2309.06180",
+      "locator": "KV-cache memory analysis and block allocation."
+    }
+  ],
+  "prereqs": [
+    "causal-lm"
+  ]
+}

@@ -13,10 +13,12 @@
     {
       "heading": "Converting a trained checkpoint",
       "body": "The paper pools existing key and value heads into groups, then continues training to adapt the converted checkpoint. This gives a way to compare grouped attention without training the entire model from scratch."
+    },
+    {
+      "heading": "Measuring the cache savings",
+      "body": "With the same head width and precision, 32 query heads and eight key-value heads store one quarter as many key and value elements as a 32-key-value-head design. The model still computes attention for 32 query heads. The memory savings come from what is stored per past token."
     }
   ],
-  "question": "With 32 query heads and 8 key-value groups, how many query heads share each set of keys and values?",
-  "answer": "Four query heads share each key-value head when the groups are the same size.",
   "sources": [
     {
       "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",

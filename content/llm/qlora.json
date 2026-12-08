@@ -15,8 +15,6 @@
       "body": "Double quantization compresses quantization constants. Paged optimizers use managed memory to handle temporary peaks. These techniques address different sources of memory use."
     }
   ],
-  "question": "Which parameters are updated during QLoRA fine-tuning?",
-  "answer": "The adapter weights are trained. The quantized base weights supply the forward computation and stay frozen.",
   "sources": [
     {
       "title": "QLoRA: Efficient Finetuning of Quantized LLMs",

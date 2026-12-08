@@ -1,0 +1,42 @@
+{
+  "id": "llama3",
+  "title": "Llama 3",
+  "subtitle": "A case study connecting data, architecture, and post-training",
+  "track": "LLM",
+  "date": "2024-07",
+  "summary": "The Llama 3 report ties together corpus construction, a dense decoder architecture, distributed training, and post-training. It describes 8B, 70B, and 405B variants, with 405B as the largest model.",
+  "sections": [
+    {
+      "heading": "From raw text to the pretraining mixture",
+      "body": "The data pipeline extracts text, filters documents, and deduplicates records. Data selection determines what examples the model learns from. The technical report describes 15.6 trillion training tokens for the largest model and discusses how mixing data types affects downstream results."
+    },
+    {
+      "heading": "How architecture affects inference",
+      "body": "The model uses a vocabulary of about 128,000 tokens and eight key-value heads. The vocabulary determines the output classifier’s width, while grouped-query attention limits the number of cached key-value heads. The two decisions have different implications for memory and throughput."
+    },
+    {
+      "heading": "How to read the model family",
+      "body": "Separate the base checkpoint’s pretraining, the extension of context length, and later post-training. An evaluation of an instruction-tuned checkpoint reflects both the base model and the training stages that adapted it."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Llama 3 Herd of Models",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "pdf": "https://arxiv.org/pdf/2407.21783",
+      "locator": "Sections 3.1–3.4 for pretraining and Section 4 for post-training. Table 3 for architecture."
+    }
+  ],
+  "prereqs": [
+    "llama",
+    "gqa",
+    "dclm",
+    "sft"
+  ],
+  "model": {
+    "name": "Llama 3.1 405B",
+    "parametersB": 405,
+    "note": "The report’s largest dense model, with 405 billion parameters. Its results use Llama 3.1 checkpoints.",
+    "source": 0
+  }
+}

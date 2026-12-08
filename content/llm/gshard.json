@@ -15,8 +15,6 @@
       "body": "The authors describe how to specify desired tensor partitioning and use the compiler to generate distributed operations. Expert routing determines the computation topology, while sharding determines placement and communication."
     }
   ],
-  "question": "Why can an expert layer generate substantial communication even when each token activates only a few experts?",
-  "answer": "The chosen experts may be on different devices from the token. Routing has to move activations to those devices and collect the results.",
   "sources": [
     {
       "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",

@@ -15,8 +15,6 @@
       "body": "For “Where is the blue mug?”, the model can generate box coordinates as text. Training uses normalized coordinates across image sizes and special tags to distinguish object references from locations."
     }
   ],
-  "question": "How can you check whether a model that says “mug” found the correct mug?",
-  "answer": "Ask for its box, map it back to the original image, and compare its overlap with the annotated region. Category recognition and localization can be measured separately.",
   "sources": [
     {
       "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",

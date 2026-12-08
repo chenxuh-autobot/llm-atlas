@@ -15,8 +15,6 @@
       "body": "The authors group task types and hold out target clusters in their evaluation. This helps distinguish generalization to a task family from familiarity with a nearby training dataset."
     }
   ],
-  "question": "What does zero-shot mean for an instruction-tuned FLAN evaluation?",
-  "answer": "The test task is presented with its instruction and without worked examples in the evaluation prompt. The model was still trained on supervised examples from other tasks.",
   "sources": [
     {
       "title": "Finetuned Language Models Are Zero-Shot Learners",

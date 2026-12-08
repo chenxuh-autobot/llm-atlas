@@ -15,8 +15,6 @@
       "body": "Keep the model, test questions, and demonstrations fixed. Vary whether the example answers include reasoning steps and extract the final answer in the same way. The paper examines model scale and task type separately. Test a new setup before assuming it has the same gains."
     }
   ],
-  "question": "If changing the examples in a prompt improves accuracy, what happened to the model weights?",
-  "answer": "The weights stayed fixed. The examples changed the conditional distribution for generation, and earlier generated steps could inform the final answer.",
   "sources": [
     {
       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",

@@ -15,8 +15,6 @@
       "body": "Two models with the same aggregate score can have different strengths in mathematics and history. Compare subject-level results under the same settings to see which differences matter for a given task."
     }
   ],
-  "question": "Can a score gap between a zero-shot paper and a five-shot paper establish an architecture effect?",
-  "answer": "Demonstrations change the input and can change performance. Compare models on the same questions with the same prompts and scoring, and control factors such as training data before attributing a gap to architecture.",
   "sources": [
     {
       "title": "Measuring Massive Multitask Language Understanding",
