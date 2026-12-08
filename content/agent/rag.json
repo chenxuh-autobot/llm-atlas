@@ -1,0 +1,31 @@
+{
+  "id": "rag",
+  "title": "RAG",
+  "subtitle": "检索增强生成",
+  "track": "Agent",
+  "date": "2020-05",
+  "summary": "回答知识问题时，生成器可以查阅外部文档。RAG 把可更新的文档索引接入语言模型，为后续智能体提供了一种获取证据的方式。",
+  "sections": [
+    {
+      "heading": "一个问题怎样用到多篇文档？",
+      "body": "检索器先把问题编码成向量，从维基百科索引中取回得分最高的 K 个段落。BART 分别读取问题与每个候选段落。检索器给段落分配的权重，与生成器在该段落条件下给答案分配的概率，共同决定答案的概率。"
+    },
+    {
+      "heading": "段落在什么时候加权？",
+      "body": "RAG-Sequence 先为每个段落算出整句答案的概率，再对段落加权求和。RAG-Token 在每个生成位置上计算各段落对下一个词元的预测，再加权合并。两者都可以复用一开始检索到的同一组候选段落。"
+    }
+  ],
+  "question": "两段资料分别包含一本书的作者和出版年份。RAG-Token 生成两处信息时需要重新查两次索引吗？",
+  "answer": "一次检索可以同时取回两段资料。RAG-Token 在每个词元位置分别合并候选段落的预测，因此生成姓名和年份时，各段落对结果的贡献可以不同。",
+  "sources": [
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "pdf": "https://arxiv.org/pdf/2005.11401",
+      "locator": "图 1 与 §2.1–2.4，模型、检索器、生成器及训练方式"
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

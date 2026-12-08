@@ -1,0 +1,37 @@
+{
+  "id": "chinchilla",
+  "title": "Chinchilla",
+  "subtitle": "在固定训练算力下分配参数和数据",
+  "track": "LLM",
+  "date": "2022-03",
+  "summary": "用相近的训练算力，可以训练一个较大的模型较短时间，也可以让较小的模型读更多词元。Hoffmann 等人通过多组模型和训练长度的实验，估计这两项的组合。",
+  "sections": [
+    {
+      "heading": "怎样找到同一预算下的最低点",
+      "body": "在一档计算预算内比较不同参数量、不同训练词元数的模型，找出损失较低的组合。跨预算观察这些组合，作者发现两项的最优规模大致应同步增长。"
+    },
+    {
+      "heading": "从拟合走到验证",
+      "body": "Chinchilla 使用约 70B 参数和 1.4T 训练词元，与 Gopher 的 280B 参数、约 300B 词元形成对照。读模型发展图时，点的位置只展示参数规模，训练数据量解释了其中一项重要差异。"
+    }
+  ],
+  "question": "1.4T 除以 70B 约等于 20，可以把“每个参数 20 个词元”直接用于任何预算吗？",
+  "answer": "这个比值描述论文的代表性配置。若数据质量、架构、优化目标或推理需求改变，应重新估计给定约束下的合适配置。",
+  "sources": [
+    {
+      "title": "Training Compute-Optimal Large Language Models",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "pdf": "https://arxiv.org/pdf/2203.15556",
+      "locator": "式 (1)、表 1、§3 三种估计方法"
+    }
+  ],
+  "prereqs": [
+    "scaling-laws"
+  ],
+  "model": {
+    "name": "Chinchilla",
+    "parametersB": 70,
+    "note": "表 1 的稠密模型，70B 参数，对应 1.4T 训练词元。",
+    "source": 0
+  }
+}

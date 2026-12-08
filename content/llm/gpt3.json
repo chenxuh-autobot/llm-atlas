@@ -1,0 +1,44 @@
+{
+  "id": "gpt3",
+  "title": "GPT-3",
+  "subtitle": "在上下文中用示例指定任务",
+  "track": "LLM",
+  "date": "2020-05",
+  "summary": "把几组“输入→输出”放进提示，再追加一道新题，GPT-3 可以续写答案。这个过程称为上下文学习，任务示例只占用输入序列的位置。",
+  "sections": [
+    {
+      "heading": "用翻译演示 few-shot",
+      "body": "提示中先放“cat → 猫”和“book → 书”，再接“tree →”。模型根据前缀预测后续词元。删去所有示例、只给任务说明，就是另一种常用的零样本设置。"
+    },
+    {
+      "heading": "读原论文的比较",
+      "body": "作者用同一类自回归模型比较不同参数量和示例数。表 2.1 给出从 125M 到 175B 的八种配置。比较图表时要同时看模型规模、提示中放入的示例数和任务评分方式。"
+    }
+  ],
+  "question": "把同一批样例拿来做微调与放进提示，会分别改变什么？",
+  "answer": "微调通过梯度更新模型权重。放进提示会改变当前请求的条件上下文，下一次请求若省略这些样例，模型参数仍与之前相同。",
+  "sources": [
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "pdf": "https://arxiv.org/pdf/2005.14165",
+      "locator": "图 1.1、§2.1、表 2.1 与 §2.4"
+    },
+    {
+      "title": "A Survey of Large Language Models · v19",
+      "url": "https://arxiv.org/abs/2303.18223v19",
+      "pdf": "https://arxiv.org/pdf/2303.18223v19#page=49",
+      "locator": "In-Context Learning，PDF 第 49 页起"
+    }
+  ],
+  "prereqs": [
+    "gpt1",
+    "scaling-laws"
+  ],
+  "model": {
+    "name": "GPT-3 175B",
+    "parametersB": 175,
+    "note": "表 2.1 最大配置，模型总计 175B 可训练参数。",
+    "source": 0
+  }
+}

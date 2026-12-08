@@ -1,0 +1,37 @@
+{
+  "id": "rt1",
+  "title": "RT-1",
+  "subtitle": "把机器人控制写成离散预测",
+  "track": "VLA",
+  "date": "2022-12",
+  "summary": "给出最近几帧画面和一句任务描述，RT-1 在每个控制周期预测下一步动作。它是理解后续 VLA 如何连接视觉、指令与运动的一条起点。",
+  "sections": [
+    {
+      "heading": "视觉特征怎样与指令结合",
+      "body": "语言指令先被编码成向量，通过 FiLM 层调节卷积图像特征。TokenLearner 压缩每帧的视觉表示，Transformer 再汇总时间信息，预测机械臂、夹爪、底盘和控制模式对应的离散量。"
+    },
+    {
+      "heading": "闭环中的一小步",
+      "body": "以“拿起海绵”为例，下一步可以是末端稍微左移。执行后再拍到的画面可能显示夹爪仍然偏右，下一次预测就能继续修正。原文项目在约 3 Hz 的控制循环中重复这一过程。"
+    }
+  ],
+  "question": "为什么要在动作执行后再读取画面？",
+  "answer": "接触、滑动和定位误差都会让场景偏离预测；新的观测使策略有机会修正接下来的动作。",
+  "sources": [
+    {
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "url": "https://arxiv.org/abs/2212.06817",
+      "pdf": "https://arxiv.org/pdf/2212.06817",
+      "locator": "图 1、§IV 架构；引言报告完整策略规模及控制频率。"
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ],
+  "model": {
+    "name": "RT-1",
+    "parametersB": 0.035,
+    "note": "作者在论文引言报告机器人策略共 35M 参数，约 3 Hz 运行。",
+    "source": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "deepseek-r1",
+  "title": "DeepSeek-R1",
+  "subtitle": "用可验证结果训练推理策略",
+  "track": "LLM",
+  "date": "2025-01",
+  "summary": "如果一道数学题的最终答案可以自动核验，模型就能在同一道题上尝试多种解法并获得反馈。DeepSeek-R1 系列用这一设置研究强化学习怎样改变模型的解题行为。",
+  "sections": [
+    {
+      "heading": "同题多答怎样形成训练信号",
+      "body": "R1-Zero 从已预训练的基座出发，使用 GRPO 对每个问题采样一组回答，以组内相对奖励估计优势。对于可验证任务，答案正确性和输出格式可以由规则评分。"
+    },
+    {
+      "heading": "R1-Zero 和 R1 的训练路径",
+      "body": "R1-Zero 直接在基座上开始强化学习。R1 引入少量长推理样本做冷启动，在推理强化学习后收集筛选过的样本再次微调，并继续面向多种任务优化。读实验时须区分两个模型与蒸馏得到的小模型。"
+    }
+  ],
+  "question": "最终答案正确的奖励，是逐行检查推导后打出的奖励吗？",
+  "answer": "结果验证器可以只匹配最终答案。它能提供整段输出的反馈，若要判断某个具体推导步骤是否可靠，还需要额外的过程检验。",
+  "sources": [
+    {
+      "title": "DeepSeek-R1 · 扩充版技术报告",
+      "url": "https://arxiv.org/abs/2501.12948v2",
+      "pdf": "https://arxiv.org/pdf/2501.12948v2#page=41",
+      "locator": "附录 D.2，表 8，总参数与每词元激活参数"
+    },
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2501.12948v1",
+      "pdf": "https://arxiv.org/pdf/2501.12948v1",
+      "locator": "§2.2 R1-Zero，§2.3 R1 训练流程"
+    },
+    {
+      "title": "A Survey of Large Language Models · v19",
+      "url": "https://arxiv.org/abs/2303.18223v19",
+      "pdf": "https://arxiv.org/pdf/2303.18223v19#page=92",
+      "locator": "Complex Reasoning，PDF 第 92 页起"
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "instructgpt"
+  ],
+  "model": {
+    "name": "DeepSeek-R1",
+    "parametersB": 671,
+    "note": "扩充版论文表 8 的完整 MoE 模型，总参数 671B，每个词元激活 37B。日期取论文首版。",
+    "source": 0
+  }
+}

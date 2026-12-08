@@ -1,0 +1,38 @@
+{
+  "id": "pali",
+  "title": "PaLI",
+  "subtitle": "以多语言文本统一视觉任务",
+  "track": "VLM",
+  "date": "2022-09",
+  "summary": "同一张图可以配上不同语言的提问。PaLI 把图像描述、视觉问答等任务统一为带图像条件的文本生成。",
+  "sections": [
+    {
+      "heading": "输入和输出如何统一",
+      "body": "视觉 Transformer 提供图像块表示，文本编码器处理图像特征和输入指令，解码器生成目标文本。给同一张自行车照片配“图中有几个车轮？”或“请描述画面”，监督目标就分别变成数量和描述。"
+    },
+    {
+      "heading": "模型预算如何分配",
+      "body": "论文比较了不同的视觉与语言组件组合。读附录表 12 时可沿着同一个语言模型看更换视觉编码器后的变化，再固定视觉端比较语言端；这比只看总规模更能解释差异。"
+    }
+  ],
+  "question": "为什么只报告 PaLI 的语言模型大小会漏掉重要信息？",
+  "answer": "视觉编码器承担图像表征，也占用参数；总规模相近的组合仍可能有不同的视觉分辨能力和语言能力。",
+  "sources": [
+    {
+      "title": "PaLI: A Jointly-Scaled Multilingual Language-Image Model",
+      "url": "https://arxiv.org/abs/2209.06794",
+      "pdf": "https://arxiv.org/pdf/2209.06794",
+      "locator": "图 1；附录表 12 的 mT5-XXL 与 ViT-e 组合"
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "clip"
+  ],
+  "model": {
+    "name": "PaLI-17B",
+    "parametersB": 17,
+    "note": "取 ViT-e 与 mT5-XXL 组成的 PaLI-17B 变体，按论文公布的整体规模。",
+    "source": 0
+  }
+}

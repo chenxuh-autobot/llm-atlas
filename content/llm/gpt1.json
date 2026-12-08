@@ -1,0 +1,37 @@
+{
+  "id": "gpt1",
+  "title": "GPT",
+  "subtitle": "把生成式预训练用于语言理解",
+  "track": "LLM",
+  "date": "2018-06",
+  "summary": "GPT 在未标注文本上学习预测下一个词元，再把同一个解码器微调用于有标签的任务。一本书中的每个词元都能从其前缀构造一个训练例子。",
+  "sections": [
+    {
+      "heading": "同一模型，两种训练信号",
+      "body": "预训练阶段最大化真实后续词元的对数概率。微调阶段把任务输入串成序列，取末位隐藏状态接上预测层，并用任务标签更新参数。原文还研究了在微调时保留语言建模辅助目标。"
+    },
+    {
+      "heading": "怎样输入一道选择题",
+      "body": "把题干和每个候选答案分别拼成一条序列，用共享模型给每个候选答案打分，再在这些分数之间归一化。这样能保留预训练解码器的大部分结构。"
+    }
+  ],
+  "question": "一段没有人工标注的书籍文本怎样提供监督信号？",
+  "answer": "取一个前缀作输入，把紧接着的词元当作标签。沿整段文本移动预测位置即可产生许多训练目标。",
+  "sources": [
+    {
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "url": "https://openai.com/index/language-unsupervised/",
+      "pdf": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "locator": "§3.1–3.3，图 1"
+    },
+    {
+      "title": "A Survey of Large Language Models · v19",
+      "url": "https://arxiv.org/abs/2303.18223v19",
+      "pdf": "https://arxiv.org/pdf/2303.18223v19#page=7",
+      "locator": "Technical Evolution of GPT-series Models，PDF 第 7 页起"
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

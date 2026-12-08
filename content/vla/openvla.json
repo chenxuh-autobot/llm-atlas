@@ -1,0 +1,38 @@
+{
+  "id": "openvla",
+  "title": "OpenVLA",
+  "subtitle": "开放权重与跨平台示范学习",
+  "track": "VLA",
+  "date": "2024-06",
+  "summary": "OpenVLA 从图像和指令预测七维机器人动作。论文用约 97 万条真实机器人示范训练，并公开权重和微调流程，便于研究新环境下的适配。",
+  "sections": [
+    {
+      "heading": "两套视觉特征如何进入同一个模型",
+      "body": "DINOv2 与 SigLIP 提取相同图块的特征并沿通道拼接，投影后交给语言模型。读图 2 时，可以从相机图像一路追踪到位移、旋转和夹爪的动作 token。"
+    },
+    {
+      "heading": "为什么离散化要用分位数",
+      "body": "每个动作分量根据训练数据的分位数设定区间，再划为 256 个格子。罕见离群值若直接决定整个区间，会降低常见动作的有效精度。部署时还需按对应数据集的统计量还原动作尺度。"
+    }
+  ],
+  "question": "两个机器人都输出七个整数，就能直接交换控制器吗？",
+  "answer": "还需核对各维度的含义、动作坐标系及归一化统计量；相同编号在两个机械臂上可能对应不同的实际位移。",
+  "sources": [
+    {
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "pdf": "https://arxiv.org/pdf/2406.09246",
+      "locator": "摘要中的整模规模；图 2、§3 的动作离散化"
+    }
+  ],
+  "prereqs": [
+    "rt2",
+    "llava"
+  ],
+  "model": {
+    "name": "OpenVLA",
+    "parametersB": 7,
+    "note": "按原论文摘要对完整 VLA 的约数 7B 记录，包含视觉端、投影层及语言主干。",
+    "source": 0
+  }
+}

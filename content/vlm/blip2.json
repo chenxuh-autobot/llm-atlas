@@ -1,0 +1,38 @@
+{
+  "id": "blip2",
+  "title": "BLIP-2",
+  "subtitle": "用查询提取语言生成需要的图像信息",
+  "track": "VLM",
+  "date": "2023-01",
+  "summary": "BLIP-2 在冻结的图像编码器和大语言模型之间训练 Q-Former。少量可学习查询从视觉特征中挑出与文本有关的信息。",
+  "sections": [
+    {
+      "heading": "为何分两阶段训练",
+      "body": "第一阶段用图文对比、图文匹配和以图生文等目标训练查询与文本的对应关系。第二阶段把查询的输出投影到语言模型的输入空间，用生成目标教连接模块传递可被语言模型使用的视觉信息。"
+    },
+    {
+      "heading": "读懂两种参数量",
+      "body": "表 2 把可训练参数与总参数分列。ViT-g 与 FlanT5XXL 组合的可训练部分约 108M，完整模型约 12.1B。显存规划和跨模型规模比较要看使用场景，并区分这两列。"
+    }
+  ],
+  "question": "冻结语言模型后，文字生成损失还能怎样改善视觉问答？",
+  "answer": "损失的梯度可以经过冻结的语言模型回传到投影层和 Q-Former，使输入的视觉提示逐渐适合语言模型。",
+  "sources": [
+    {
+      "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+      "url": "https://arxiv.org/abs/2301.12597",
+      "pdf": "https://arxiv.org/pdf/2301.12597",
+      "locator": "图 1–3；表 2 的 ViT-g / FlanT5XXL 行"
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "flamingo"
+  ],
+  "model": {
+    "name": "BLIP-2 FlanT5XXL",
+    "parametersB": 12.1,
+    "note": "表 2 的 Total 列，包含冻结模块；同一行 Trainable 为 108M。",
+    "source": 0
+  }
+}

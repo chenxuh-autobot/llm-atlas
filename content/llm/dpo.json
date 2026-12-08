@@ -1,0 +1,37 @@
+{
+  "id": "dpo",
+  "title": "DPO",
+  "subtitle": "直接用回答对更新语言模型",
+  "track": "LLM",
+  "date": "2023-05",
+  "summary": "DPO 仍然使用“同一个提示下，更偏好哪份回答”的数据。它把带参考策略约束的奖励优化问题改写成一个可直接训练语言模型的成对分类目标。",
+  "sections": [
+    {
+      "heading": "一个训练样本包含什么",
+      "body": "每条数据含提示、较受偏好的回答和另一份回答。当前策略和冻结的参考策略分别计算两个回答的序列对数概率，四个数共同构成一次 DPO 损失。"
+    },
+    {
+      "heading": "读公式时盯住哪一个差",
+      "body": "先对每个回答算“当前策略减参考策略”的对数概率差，再比较两个回答的差值。训练鼓励受偏好回答相对参考策略的优势更大；这种写法省去了单独拟合奖励模型和在线 PPO 采样的环节。"
+    }
+  ],
+  "question": "如果只把偏好答案留下做监督微调，会丢失 DPO 样本中的哪部分信息？",
+  "answer": "会丢失同一提示下另一个候选回答，以及两者的比较关系。DPO 的目标显式使用这个关系和固定参考策略的概率。",
+  "sources": [
+    {
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "pdf": "https://arxiv.org/pdf/2305.18290",
+      "locator": "§4，式 (5)–(7)"
+    },
+    {
+      "title": "A Survey of Large Language Models · v19",
+      "url": "https://arxiv.org/abs/2303.18223v19",
+      "pdf": "https://arxiv.org/pdf/2303.18223v19#page=36",
+      "locator": "Alignment Tuning，PDF 第 36 页起"
+    }
+  ],
+  "prereqs": [
+    "instructgpt"
+  ]
+}

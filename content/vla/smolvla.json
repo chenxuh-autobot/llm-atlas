@@ -1,0 +1,38 @@
+{
+  "id": "smolvla",
+  "title": "SmolVLA",
+  "subtitle": "轻量策略与异步推理",
+  "track": "VLA",
+  "date": "2025-06",
+  "summary": "SmolVLA 用较小的视觉语言主干和动作专家生成控制序列，并把推理与执行解耦。它提供了观察模型规模、延迟和机器人反应速度之间关系的实例。",
+  "sections": [
+    {
+      "heading": "较小模型如何得到动作",
+      "body": "模型保留视觉语言主干的部分层，读入相机、指令和机器人状态。动作专家交替使用交叉注意力和自注意力，在条件流匹配训练下生成接下来的一段动作。"
+    },
+    {
+      "heading": "异步执行改变了什么",
+      "body": "执行当前动作队列时，可以提前发送新观测并请求下一段动作。这样能够减少机械臂等待推理时的停顿；若观测更新太慢，队列后半段的动作也可能来自已经过时的场景。"
+    }
+  ],
+  "question": "用一次前向推理耗时能完整描述控制流畅度吗？",
+  "answer": "还应观察采集观测、传输、排队和执行的时间；异步调度可以让部分开销与前一段动作的执行重叠。",
+  "sources": [
+    {
+      "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+      "url": "https://arxiv.org/abs/2506.01844",
+      "pdf": "https://arxiv.org/pdf/2506.01844",
+      "locator": "图 1；PDF 第 10 页的 450M 说明；图 5 同步与异步实验"
+    }
+  ],
+  "prereqs": [
+    "pi0",
+    "openvla"
+  ],
+  "model": {
+    "name": "SmolVLA",
+    "parametersB": 0.45,
+    "note": "论文主模型共 450M 参数，其中约 100M 属于动作专家。",
+    "source": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "paligemma",
+  "title": "PaliGemma",
+  "subtitle": "可迁移的视觉语言前缀模型",
+  "track": "VLM",
+  "date": "2024-07",
+  "summary": "PaliGemma 用线性投影连接 SigLIP 与 Gemma，让一套图像加文本输入适配问答、描述、检测和分割等任务。",
+  "sections": [
+    {
+      "heading": "同一序列中的两种注意力",
+      "body": "图像 token 和任务提示组成前缀，前缀内部可双向读取；输出答案采用因果掩码，逐个生成。这样输入的图像表示也能利用任务提示，例如关注“在哪个位置”所需的局部信息。"
+    },
+    {
+      "heading": "怎样看迁移结果",
+      "body": "论文先进行多任务预训练，再面向具体任务微调。读不同分辨率的结果时要同时记录迁移数据、任务指标和输入分辨率；例如细小文字在缩放后可能变得难以辨认。"
+    }
+  ],
+  "question": "提高输入分辨率会如何影响语言模型处理的序列？",
+  "answer": "图块尺寸固定时，边长翻倍会使图像 token 数约增至四倍。论文给出的 224 和 448 两个设置分别对应 256 和 1024 个图像 token。",
+  "sources": [
+    {
+      "title": "PaliGemma: A versatile 3B VLM for transfer",
+      "url": "https://arxiv.org/abs/2407.07726",
+      "pdf": "https://arxiv.org/pdf/2407.07726",
+      "locator": "图 1–2；§3.1 与 §3.2.1"
+    }
+  ],
+  "prereqs": [
+    "pali",
+    "clip"
+  ],
+  "model": {
+    "name": "PaliGemma",
+    "parametersB": 3,
+    "note": "按论文标题的 3B 级整模近似，正文说明实际总量略低于 3B，包含 SigLIP、投影和 Gemma。",
+    "source": 0
+  }
+}

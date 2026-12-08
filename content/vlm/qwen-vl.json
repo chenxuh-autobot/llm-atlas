@@ -1,0 +1,38 @@
+{
+  "id": "qwen-vl",
+  "title": "Qwen-VL",
+  "subtitle": "文字阅读与区域定位",
+  "track": "VLM",
+  "date": "2023-08",
+  "summary": "Qwen-VL 学习把图中的词语、物体和位置对应起来。回答既可以是一句文字，也可以是被问到的物体所在的框。",
+  "sections": [
+    {
+      "heading": "保留位置的视觉压缩",
+      "body": "视觉编码器把图片划分为图块，带二维位置编码的适配器通过交叉注意力将特征压缩至 256 个表示。语言模型由此获得定长图像输入，仍能利用空间位置信息。"
+    },
+    {
+      "heading": "坐标也是一种回答",
+      "body": "若问题是“蓝色杯子在哪里？”，模型可以用文本形式给出边界框坐标。训练时把不同分辨率图像上的坐标归一化，再用特定标记区分物体描述和位置，便于统一处理多种图像。"
+    }
+  ],
+  "question": "一个模型能答出“杯子”，怎样进一步检查它找对了杯子？",
+  "answer": "让它给出目标框，将框映射回原图，与标注区域比较重叠程度；图像类别答对和位置找对是两项独立观察。",
+  "sources": [
+    {
+      "title": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond",
+      "url": "https://arxiv.org/abs/2308.12966",
+      "pdf": "https://arxiv.org/pdf/2308.12966",
+      "locator": "§2.1–2.2、表 1；图 3"
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "llava"
+  ],
+  "model": {
+    "name": "Qwen-VL",
+    "parametersB": 9.6,
+    "note": "取表 1 公布的 Total，含视觉编码器、视觉语言适配器及语言模型，子项经舍入。",
+    "source": 0
+  }
+}

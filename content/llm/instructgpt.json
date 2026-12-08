@@ -1,0 +1,37 @@
+{
+  "id": "instructgpt",
+  "title": "InstructGPT",
+  "subtitle": "让回答更符合标注者的偏好",
+  "track": "LLM",
+  "date": "2022-03",
+  "summary": "给模型一句“用一句话总结”，预训练目标只要求它预测合理的后续文本。InstructGPT 在此基础上收集示范和回答排序，把“什么样的回答更合适”变成训练信号。",
+  "sections": [
+    {
+      "heading": "三次训练分别用什么数据",
+      "body": "首先用人工撰写的示范监督微调模型。然后对同一提示采样多个回答，请标注者排序，用排序训练奖励模型。最后让策略生成新回答，利用奖励模型评分，通过 PPO 更新策略。"
+    },
+    {
+      "heading": "看懂一次偏好比较",
+      "body": "奖励模型给同一提示下的两个回答各打一个分，训练目标鼓励受偏好的回答得分更高。论文还对策略加入偏离参考模型的惩罚，以约束追逐奖励的幅度。"
+    }
+  ],
+  "question": "这里哪些数据必须包含标注者亲自写出的理想答案？",
+  "answer": "监督微调阶段使用人工示范。奖励模型的标注只要求比较候选答案，PPO 阶段可在提示上用模型生成回答并计算奖励。",
+  "sources": [
+    {
+      "title": "Training language models to follow instructions with human feedback",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "pdf": "https://arxiv.org/pdf/2203.02155",
+      "locator": "图 2、§3.2–3.5，§5.2 讨论偏好的来源"
+    },
+    {
+      "title": "A Survey of Large Language Models · v19",
+      "url": "https://arxiv.org/abs/2303.18223v19",
+      "pdf": "https://arxiv.org/pdf/2303.18223v19#page=36",
+      "locator": "Alignment Tuning，PDF 第 36 页起"
+    }
+  ],
+  "prereqs": [
+    "gpt3"
+  ]
+}
