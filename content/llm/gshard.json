@@ -1,0 +1,32 @@
+{
+  "id": "gshard",
+  "title": "GShard",
+  "subtitle": "Combining sparse experts with compiler-assisted sharding",
+  "track": "LLM",
+  "date": "2020-06",
+  "summary": "GShard uses annotation-driven sharding to train a large sparse multilingual Transformer. It connects conditional computation with the communication required to distribute expert layers.",
+  "sections": [
+    {
+      "heading": "Top-2 routing at scale",
+      "body": "The model replaces some dense feed-forward blocks with experts. The routing mechanism sends each token to selected experts subject to capacity limits, and distributed execution exchanges token representations between devices."
+    },
+    {
+      "heading": "Turning annotations into execution",
+      "body": "The authors describe how to specify desired tensor partitioning and use the compiler to generate distributed operations. Expert routing determines the computation topology, while sharding determines placement and communication."
+    }
+  ],
+  "question": "Why can an expert layer generate substantial communication even when each token activates only a few experts?",
+  "answer": "The chosen experts may be on different devices from the token. Routing has to move activations to those devices and collect the results.",
+  "sources": [
+    {
+      "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+      "url": "https://arxiv.org/abs/2006.16668",
+      "pdf": "https://arxiv.org/pdf/2006.16668",
+      "locator": "The multilingual Transformer architecture, top-2 gating algorithm, and automatic sharding design."
+    }
+  ],
+  "prereqs": [
+    "moe",
+    "megatron-lm"
+  ]
+}

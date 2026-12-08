@@ -1,0 +1,32 @@
+{
+  "id": "lora",
+  "title": "LoRA",
+  "subtitle": "Fine-tuning with a low-rank update to frozen weights",
+  "track": "LLM",
+  "date": "2021-06",
+  "summary": "LoRA freezes pretrained matrices and learns an additive update factored into two small matrices. This reduces the number of trainable parameters.",
+  "sections": [
+    {
+      "heading": "Representing the update",
+      "body": "For a weight matrix W, LoRA learns an update BA. The inner dimension sets the maximum rank of the update. Each layer or projection can retain the original base weight while its adapter changes."
+    },
+    {
+      "heading": "Training and deployment",
+      "body": "A separate adapter is convenient when several tasks share a base model. For fixed-adapter inference, the update can also be added to the base weights before serving."
+    }
+  ],
+  "question": "Can a rank-4 update express every possible change to a large square matrix?",
+  "answer": "Its rank is at most four. The method restricts the weight change to a low-rank form learned for the task.",
+  "sources": [
+    {
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "pdf": "https://arxiv.org/pdf/2106.09685",
+      "locator": "Section 4.1 for the low-rank update, initialization, and merging at deployment."
+    }
+  ],
+  "prereqs": [
+    "gpt3",
+    "ffn"
+  ]
+}

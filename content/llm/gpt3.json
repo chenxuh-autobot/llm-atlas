@@ -32,7 +32,7 @@
     }
   ],
   "prereqs": [
-    "gpt1",
+    "gpt2",
     "scaling-laws"
   ],
   "model": {

@@ -36,6 +36,8 @@ h1 {font:600 clamp(38px,4.1vw,65px)/1.18 var(--serif);letter-spacing:-.045em}
 .stats div {padding-left:19px;border-left:1px solid var(--line)}
 .stats strong {display:block;font:normal 33px/1.1 var(--serif);font-variant-numeric:tabular-nums}
 .stats span {font-size:13px;color:var(--muted)}
+.topic-filter {display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:12px;color:var(--muted);font-size:14px}
+.topic-filter select {max-width:100%;padding:6px 10px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
 .workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(247px,23%);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .workspace h2,.panel-title {font:600 21px var(--serif)}
 .maphead,.indexhead {min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 21px;border-bottom:1px solid var(--line)}

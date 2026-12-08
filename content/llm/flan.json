@@ -1,0 +1,32 @@
+{
+  "id": "flan",
+  "title": "FLAN Instruction Tuning",
+  "subtitle": "Teaching transfer with natural-language task instructions",
+  "track": "LLM",
+  "date": "2021-09",
+  "summary": "FLAN fine-tunes a pretrained language model on many tasks written as natural-language instructions and evaluates zero-shot transfer to held-out task clusters.",
+  "sections": [
+    {
+      "heading": "What the model sees",
+      "body": "A template turns a labeled example into an instruction and an expected text response. The model learns to respond to varied task formulations using supervision across many datasets."
+    },
+    {
+      "heading": "Holding out related tasks",
+      "body": "The authors group task types and hold out target clusters in their evaluation. This helps distinguish generalization to a task family from familiarity with a nearby training dataset."
+    }
+  ],
+  "question": "What does zero-shot mean for an instruction-tuned FLAN evaluation?",
+  "answer": "The test task is presented with its instruction and without worked examples in the evaluation prompt. The model was still trained on supervised examples from other tasks.",
+  "sources": [
+    {
+      "title": "Finetuned Language Models Are Zero-Shot Learners",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "pdf": "https://arxiv.org/pdf/2109.01652",
+      "locator": "The instruction-tuning setup, held-out task clusters, and Figure 1."
+    }
+  ],
+  "prereqs": [
+    "t5",
+    "gpt3"
+  ]
+}

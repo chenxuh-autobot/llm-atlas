@@ -1,0 +1,32 @@
+{
+  "id": "elmo",
+  "title": "ELMo",
+  "subtitle": "Building token representations from both directions of a sentence",
+  "track": "LLM",
+  "date": "2018-02",
+  "summary": "ELMo derives contextual word representations from a pretrained bidirectional language model and lets downstream tasks mix its layers.",
+  "sections": [
+    {
+      "heading": "Context changes the representation",
+      "body": "Forward and backward LSTMs summarize context from opposite directions. Two occurrences of the same word can have different hidden states as their surrounding words change."
+    },
+    {
+      "heading": "Which layers should a task use?",
+      "body": "ELMo learns task-specific weights over the pretrained language model’s layers. A downstream model can combine lower-level and higher-level representations without retraining the language model from scratch."
+    }
+  ],
+  "question": "How does ELMo distinguish “bank” in a sentence about a river from “bank” in a sentence about money?",
+  "answer": "Its output comes from hidden states computed in the current sentence, so the different neighboring words change the representation.",
+  "sources": [
+    {
+      "title": "Deep contextualized word representations",
+      "url": "https://arxiv.org/abs/1802.05365",
+      "pdf": "https://arxiv.org/pdf/1802.05365",
+      "locator": "Sections 3.1–3.3 for bidirectional language modeling and the task-specific layer mixture."
+    }
+  ],
+  "prereqs": [
+    "word2vec",
+    "lstm"
+  ]
+}

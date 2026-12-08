@@ -1,0 +1,31 @@
+{
+  "id": "mqa",
+  "title": "Multi-Query Attention",
+  "subtitle": "Sharing key and value projections across query heads",
+  "track": "LLM",
+  "date": "2019-11",
+  "summary": "Multi-query attention gives each query head its own query projection while sharing one key and one value head across the queries.",
+  "sections": [
+    {
+      "heading": "Why decoding is expensive",
+      "body": "Autoregressive generation can reuse the keys and values of earlier tokens. As the prefix grows, each new token still needs to read that cache. With independent keys and values for all heads, cache traffic grows with head count."
+    },
+    {
+      "heading": "What changes with sharing",
+      "body": "Each query head can still form its own attention weights over the tokens. The shared key and value projections reduce the amount of history stored and read."
+    }
+  ],
+  "question": "If there are 32 query heads, how many key-value heads does MQA store?",
+  "answer": "It stores one key-value head per layer for all 32 query heads.",
+  "sources": [
+    {
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "pdf": "https://arxiv.org/pdf/1911.02150",
+      "locator": "Section 2 for the baseline attention and multi-query variants in incremental decoding."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

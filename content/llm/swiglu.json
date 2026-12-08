@@ -1,0 +1,31 @@
+{
+  "id": "swiglu",
+  "title": "SwiGLU",
+  "subtitle": "Gating a feed-forward projection with a learned input-dependent signal",
+  "track": "LLM",
+  "date": "2020-02",
+  "summary": "SwiGLU is a gated feed-forward variant that multiplies one input projection by another projection passed through Swish.",
+  "sections": [
+    {
+      "heading": "Two input branches",
+      "body": "Project the hidden state twice. Apply Swish to one branch, multiply the two branches elementwise, and project back to the model dimension. The gate depends on the current token representation."
+    },
+    {
+      "heading": "Budgeting the width",
+      "body": "A gated block has two input projections and one output projection. Shazeer reduces the intermediate width in experiments to compare variants at similar parameter and compute budgets."
+    }
+  ],
+  "question": "Does the SwiGLU gate select a separate expert network for a token?",
+  "answer": "Both branches run for every token, and multiplication modulates channels within the same dense block. Expert routing selects among multiple networks.",
+  "sources": [
+    {
+      "title": "GLU Variants Improve Transformer",
+      "url": "https://arxiv.org/abs/2002.05202",
+      "pdf": "https://arxiv.org/pdf/2002.05202",
+      "locator": "Section 2 for gated linear units and their variants, and Section 3 for the Transformer comparisons."
+    }
+  ],
+  "prereqs": [
+    "ffn"
+  ]
+}

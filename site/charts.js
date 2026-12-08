@@ -26,11 +26,13 @@ function makeChart(track, entries) {
     markup.push(`<path d="M${xx} ${bottom}v5" stroke="#9eada0"/><text x="${xx}" y="${bottom+21}" fill="#586760" text-anchor="middle">${year}</text>`);
   }
   const placements=data.map(p=>({p,px:x(p.time),py:y(p.parametersB)}));
-  const used=placements.map(({px,py})=>({x:px-7,y:py-7,w:14,h:14}));
+  const used=placements.map(({px,py})=>({x:px-10,y:py-10,w:20,h:20}));
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = '600 15px system-ui, sans-serif';
   function overlap(a,b){return a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;}
   for(const {p,px,py} of placements){
-    const w=p.name.length*8.2+5;
-    const options=[ [10,-10],[10,20],[-w-7,-10],[-w-7,20],[8,-28],[-w-7,38],[10,39] ];
+    const w=Math.ceil(measure.measureText(p.name).width)+8;
+    const options=[[12,-10],[12,23],[-w-6,-10],[-w-6,23],[12,-30],[-w-6,41],[12,42],[-w-6,-31]];
     const [dx,dy]=options.find(([dx,dy])=>{
       const box={x:px+dx,y:py+dy-14,w,h:18};
       return box.x>=left&&box.x+box.w<width-7&&box.y>=2&&box.y+box.h<bottom&&!used.some(b=>overlap(box,b));

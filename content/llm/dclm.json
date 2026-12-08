@@ -1,0 +1,32 @@
+{
+  "id": "dclm",
+  "title": "DataComp-LM",
+  "subtitle": "Comparing language model training datasets under controlled recipes",
+  "track": "LLM",
+  "date": "2024-06",
+  "summary": "DataComp-LM provides a shared web corpus, training recipes, and evaluation tools for testing how dataset construction affects language model performance.",
+  "sections": [
+    {
+      "heading": "Keeping the comparison informative",
+      "body": "Hold the model and compute budget fixed while comparing changes to data filtering, mixing, or deduplication. A consistent training recipe makes observed performance differences easier to attribute to data."
+    },
+    {
+      "heading": "Filtering changes which documents matter",
+      "body": "A quality classifier can rank documents before sampling. The chosen cutoff affects the number and composition of examples, so compare both the resulting corpus and downstream evaluations."
+    }
+  ],
+  "question": "Why is it difficult to isolate the effect of a new data filter if the comparison also changes model size and training steps?",
+  "answer": "Any change in the score could result from the filter, the architecture, the token budget, or their interaction. A controlled data experiment keeps the other choices aligned.",
+  "sources": [
+    {
+      "title": "DataComp-LM: In search of the next generation of training sets for language models",
+      "url": "https://arxiv.org/abs/2406.11794",
+      "pdf": "https://arxiv.org/pdf/2406.11794",
+      "locator": "The benchmark setup, corpus construction, and data filtering experiments."
+    }
+  ],
+  "prereqs": [
+    "olmo",
+    "chinchilla"
+  ]
+}

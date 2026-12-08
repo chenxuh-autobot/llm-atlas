@@ -32,6 +32,7 @@
     }
   ],
   "prereqs": [
-    "gpt3"
+    "flan",
+    "rlhf-summarization"
   ]
 }

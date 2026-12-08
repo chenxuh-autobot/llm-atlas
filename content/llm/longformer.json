@@ -1,0 +1,31 @@
+{
+  "id": "longformer",
+  "title": "Longformer",
+  "subtitle": "Combining local and task-specific global attention",
+  "track": "LLM",
+  "date": "2020-04",
+  "summary": "Longformer lets most tokens attend within a sliding window. Selected global tokens can read and be read from throughout the document.",
+  "sections": [
+    {
+      "heading": "A sparse attention pattern",
+      "body": "With a fixed window and a bounded number of global tokens, the number of attention connections per layer grows linearly with sequence length. Full attention creates a connection for every pair of positions."
+    },
+    {
+      "heading": "Why a question can be global",
+      "body": "For document question answering, marking question tokens as global lets distant text positions use the question directly. Other information can also propagate across successive local-attention layers."
+    }
+  ],
+  "question": "Can two distant ordinary tokens attend directly to each other in a single local-attention layer?",
+  "answer": "They need to share a window or a connection involving a global token. With local attention alone, information moves farther through multiple layers.",
+  "sources": [
+    {
+      "title": "Longformer: The Long-Document Transformer",
+      "url": "https://arxiv.org/abs/2004.05150",
+      "pdf": "https://arxiv.org/pdf/2004.05150",
+      "locator": "Section 3 and Figure 2 for sliding-window, dilated, and global attention."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

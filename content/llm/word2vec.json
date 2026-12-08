@@ -1,0 +1,31 @@
+{
+  "id": "word2vec",
+  "title": "Word2Vec",
+  "subtitle": "Training reusable word vectors from neighboring words",
+  "track": "LLM",
+  "date": "2013-01",
+  "summary": "Mikolov et al. propose two efficient prediction objectives for learning static word embeddings from a large corpus.",
+  "sections": [
+    {
+      "heading": "CBOW and Skip-gram",
+      "body": "Continuous Bag-of-Words predicts a word from its surrounding words. Skip-gram starts from a center word and predicts the words around it. The learned vectors can then be reused as input features."
+    },
+    {
+      "heading": "What the lookup stores",
+      "body": "A word type gets the same learned vector in different sentences. Context influences how the vector is trained, but the resulting lookup table returns a fixed vector for each vocabulary item."
+    }
+  ],
+  "question": "Do the two senses of “bank” get different vectors in the basic Word2Vec lookup?",
+  "answer": "Both uses share one vector. A contextual encoder such as ELMo can produce different representations for the two occurrences.",
+  "sources": [
+    {
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "pdf": "https://arxiv.org/pdf/1301.3781",
+      "locator": "Sections 3.1–3.2 and Figure 1 for CBOW and Skip-gram."
+    }
+  ],
+  "prereqs": [
+    "nplm"
+  ]
+}

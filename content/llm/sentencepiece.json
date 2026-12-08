@@ -1,0 +1,31 @@
+{
+  "id": "sentencepiece",
+  "title": "SentencePiece",
+  "subtitle": "Training a reversible tokenizer directly on raw text",
+  "track": "LLM",
+  "date": "2018-08",
+  "summary": "SentencePiece learns subword units from raw sentences and handles whitespace explicitly. Its implementation supports both BPE and unigram language model segmentation.",
+  "sections": [
+    {
+      "heading": "Keeping whitespace in the representation",
+      "body": "Treat spaces as visible symbols during segmentation, so the token sequence carries the information needed to reconstruct normalized text. This avoids depending on a language-specific word splitter."
+    },
+    {
+      "heading": "A package and a segmentation algorithm",
+      "body": "BPE learns a sequence of merges. The unigram model assigns probabilities to pieces and scores possible segmentations. Both algorithms can be run within SentencePiece."
+    }
+  ],
+  "question": "Does the name SentencePiece tell you whether a model uses BPE or unigram segmentation?",
+  "answer": "Check the tokenizer configuration. SentencePiece provides both methods.",
+  "sources": [
+    {
+      "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+      "url": "https://arxiv.org/abs/1808.06226",
+      "pdf": "https://arxiv.org/pdf/1808.06226",
+      "locator": "Section 3 for direct training from raw text, reversible segmentation, and subword algorithms."
+    }
+  ],
+  "prereqs": [
+    "bpe"
+  ]
+}

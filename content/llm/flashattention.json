@@ -1,0 +1,31 @@
+{
+  "id": "flashattention",
+  "title": "FlashAttention",
+  "subtitle": "Reducing memory traffic while computing exact attention",
+  "track": "LLM",
+  "date": "2022-05",
+  "summary": "FlashAttention tiles the attention computation around fast on-chip memory. It avoids materializing the full attention matrix in high-bandwidth GPU memory.",
+  "sections": [
+    {
+      "heading": "Online softmax",
+      "body": "Process blocks of keys and values while retaining running normalization statistics and a running weighted sum for each query. Updating the statistics as blocks arrive yields the full softmax result up to numerical rounding."
+    },
+    {
+      "heading": "Why tiling matters",
+      "body": "Loading data from high-bandwidth memory can dominate runtime. Reusing tiles on chip reduces transfers. The dense algorithm still computes attention between every allowed pair of positions."
+    }
+  ],
+  "question": "Does the original dense FlashAttention accelerate attention by dropping low-scoring token pairs?",
+  "answer": "It evaluates the same dense attention operation using a different memory schedule. Its savings come from tiling, fusion, and avoiding a stored quadratic attention matrix.",
+  "sources": [
+    {
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "pdf": "https://arxiv.org/pdf/2205.14135",
+      "locator": "Section 3, Algorithm 1, and the IO complexity analysis."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

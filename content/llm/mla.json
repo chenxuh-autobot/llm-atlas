@@ -1,0 +1,39 @@
+{
+  "id": "mla",
+  "title": "Multi-Head Latent Attention",
+  "subtitle": "Caching a compressed key-value representation for each token",
+  "track": "LLM",
+  "date": "2024-05",
+  "summary": "DeepSeek-V2 introduces MLA, which uses a shared low-dimensional latent representation to reduce the attention cache while preserving head-specific attention operations.",
+  "sections": [
+    {
+      "heading": "The cached information",
+      "body": "The layer compresses key and value information into a latent vector. During attention, projections recover or incorporate the head-specific components using that stored representation."
+    },
+    {
+      "heading": "Separating positional terms",
+      "body": "The design handles rotary position information through a separate component. This allows positional signals to coexist with factorized content projections and efficient latent caching."
+    }
+  ],
+  "question": "What distinguishes latent caching from GQA’s cache sharing?",
+  "answer": "GQA explicitly shares key-value heads within groups. MLA caches a compressed representation from which the computation obtains head-specific content.",
+  "sources": [
+    {
+      "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "pdf": "https://arxiv.org/pdf/2405.04434",
+      "locator": "Section 2.1.1 for key-value compression and decoupled rotary position embeddings. The abstract reports model size."
+    }
+  ],
+  "prereqs": [
+    "gqa",
+    "rope",
+    "mixtral"
+  ],
+  "model": {
+    "name": "DeepSeek-V2",
+    "parametersB": 236,
+    "note": "The report lists 236 billion total parameters, with 21 billion active per token.",
+    "source": 0
+  }
+}

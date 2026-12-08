@@ -1,0 +1,40 @@
+{
+  "id": "palm",
+  "title": "PaLM",
+  "subtitle": "Studying few-shot behavior in a 540-billion-parameter dense decoder",
+  "track": "LLM",
+  "date": "2022-04",
+  "summary": "PaLM trains dense Transformer language models up to 540 billion parameters and uses the Pathways system to train across multiple TPU pods.",
+  "sections": [
+    {
+      "heading": "Architectural choices at scale",
+      "body": "The model combines multi-query attention, SwiGLU feed-forward layers, and rotary position embeddings. These choices can be traced separately before reading the scaling and few-shot experiments."
+    },
+    {
+      "heading": "Reading the comparisons",
+      "body": "The paper compares model sizes across tasks including multilingual and reasoning benchmarks. Task accuracy depends on the prompting setup, so note whether a result comes from ordinary examples or worked reasoning demonstrations."
+    }
+  ],
+  "question": "Does a dense 540B configuration use the same parameter-count convention as a 540B total-parameter MoE?",
+  "answer": "Both totals measure stored parameters. The dense model does not use sparse expert selection, while the MoE can route each token through only a subset of its expert parameters.",
+  "sources": [
+    {
+      "title": "PaLM: Scaling Language Modeling with Pathways",
+      "url": "https://arxiv.org/abs/2204.02311",
+      "pdf": "https://arxiv.org/pdf/2204.02311",
+      "locator": "Table 1 for architecture and model sizes. See the model architecture, infrastructure, and few-shot evaluation sections."
+    }
+  ],
+  "prereqs": [
+    "gpt3",
+    "mqa",
+    "swiglu",
+    "rope"
+  ],
+  "model": {
+    "name": "PaLM 540B",
+    "parametersB": 540,
+    "note": "Table 1 reports 540 billion parameters for the largest densely activated variant.",
+    "source": 0
+  }
+}

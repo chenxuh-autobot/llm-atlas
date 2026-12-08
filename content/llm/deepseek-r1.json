@@ -38,8 +38,8 @@
     }
   ],
   "prereqs": [
-    "cot",
-    "instructgpt"
+    "deepseekmath",
+    "mla"
   ],
   "model": {
     "name": "DeepSeek-R1",

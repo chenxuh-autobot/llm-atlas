@@ -1,0 +1,32 @@
+{
+  "id": "t5",
+  "title": "T5",
+  "subtitle": "Casting many NLP tasks as text-to-text generation",
+  "track": "LLM",
+  "date": "2019-10",
+  "summary": "T5 uses one encoder–decoder interface for tasks such as translation, classification, and summarization, then studies the effect of data, objectives, architecture, and transfer setup.",
+  "sections": [
+    {
+      "heading": "One interface, different targets",
+      "body": "A task prefix identifies the operation and the decoder generates the target as text. For classification, that text can be a label such as “positive.” The interface can remain the same across tasks with very different output lengths."
+    },
+    {
+      "heading": "Pretraining by replacing spans",
+      "body": "A corruption process replaces each removed span with a sentinel token. The decoder learns to reconstruct the removed spans in order, identifying them with the corresponding sentinels."
+    }
+  ],
+  "question": "Does the span-corruption decoder learn to reproduce all of the uncorrupted input text?",
+  "answer": "Its target contains the removed spans marked by sentinels. The remaining text is already present in the encoder input.",
+  "sources": [
+    {
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "url": "https://arxiv.org/abs/1910.10683",
+      "pdf": "https://arxiv.org/pdf/1910.10683",
+      "locator": "Sections 2.1 and 3.3 for text-to-text formatting and pretraining objectives. Figure 2 illustrates span corruption."
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "bert"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "megatron-lm",
+  "title": "Megatron-LM",
+  "subtitle": "Splitting Transformer layers across accelerators",
+  "track": "LLM",
+  "date": "2019-09",
+  "summary": "Megatron-LM demonstrates tensor model parallelism for training multi-billion-parameter Transformers by distributing attention heads and feed-forward matrix operations across devices.",
+  "sections": [
+    {
+      "heading": "Splitting the feed-forward block",
+      "body": "A device computes a slice of the first projection’s intermediate features. The corresponding slice of the second projection produces a partial output. Combining partial outputs yields the full layer result."
+    },
+    {
+      "heading": "Separating parallelism strategies",
+      "body": "Tensor parallelism divides operations within a layer. Pipeline parallelism places successive layers on different stages. Data parallelism divides the batch among model replicas. Each changes a different resource bottleneck."
+    }
+  ],
+  "question": "Why might two accelerators still need to communicate after a locally computed feed-forward projection?",
+  "answer": "Each device contributes only part of the full output. Their partial results must be combined before the next computation uses that output.",
+  "sources": [
+    {
+      "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+      "url": "https://arxiv.org/abs/1909.08053",
+      "pdf": "https://arxiv.org/pdf/1909.08053",
+      "locator": "Section 3 and Figure 2 for parallel Transformer blocks."
+    }
+  ],
+  "prereqs": [
+    "gpt2",
+    "ffn"
+  ]
+}

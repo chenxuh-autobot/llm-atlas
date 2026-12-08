@@ -1,0 +1,32 @@
+{
+  "id": "olmo",
+  "title": "OLMo",
+  "subtitle": "Publishing the artifacts needed to study language model training",
+  "track": "LLM",
+  "date": "2024-02",
+  "summary": "OLMo releases model checkpoints alongside training data, code, and evaluation artifacts. This makes more of the training process available for inspection.",
+  "sections": [
+    {
+      "heading": "A checkpoint with provenance",
+      "body": "Training data and intermediate checkpoints make it possible to investigate how behavior changes during training and to test hypotheses about corpus composition."
+    },
+    {
+      "heading": "Weights and reproducibility",
+      "body": "Inference from a final checkpoint requires weights and a model implementation. Reproducing a training run also calls for preprocessing, data order, optimization settings, infrastructure, and sufficient compute."
+    }
+  ],
+  "question": "What can researchers study with intermediate checkpoints that a final checkpoint alone cannot show?",
+  "answer": "They can measure how loss or task performance evolves and identify when a behavior appears or changes during training.",
+  "sources": [
+    {
+      "title": "OLMo: Accelerating the Science of Language Models",
+      "url": "https://arxiv.org/abs/2402.00838",
+      "pdf": "https://arxiv.org/pdf/2402.00838",
+      "locator": "Section 2.2 for Dolma, Section 3 for training, and Section 5 for released artifacts."
+    }
+  ],
+  "prereqs": [
+    "llama",
+    "chinchilla"
+  ]
+}

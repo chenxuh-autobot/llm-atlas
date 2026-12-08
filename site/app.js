@@ -10,6 +10,28 @@ document.querySelector('.skip').onclick = event => {
 const survey = 'https://arxiv.org/abs/2303.18223v19';
 const glass = '<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>';
 const trackUrl = t=>t==='all'?'#/':'#/track/'+t;
+const llmTopics = {
+  'Foundations and tokenization': [
+    'kneser-ney', 'lstm', 'nplm', 'word2vec', 'seq2seq', 'alignment', 'bpe', 'sentencepiece', 'elmo'
+  ],
+  'Attention and architecture': [
+    'transformer', 'ffn', 'moe', 'transformer-xl', 'rmsnorm', 'mqa', 'swiglu',
+    'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral'
+  ],
+  'Pretraining and scale': [
+    'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm',
+    'llama', 'olmo', 'dclm', 'gpt4'
+  ],
+  'Training and serving systems': [
+    'megatron-lm', 'zero', 'gshard', 'flashattention', 'pagedattention', 'speculative-decoding'
+  ],
+  'Fine-tuning and alignment': [
+    'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath'
+  ],
+  'Reasoning and evaluation': [
+    'cot', 'deepseek-r1', 'test-time-compute', 'qwen3', 'mmlu', 'helm', 'gpqa'
+  ]
+};
 let entries, byId, repo, branch, papers, stopGraph;
 
 function indexPapers() {
@@ -31,16 +53,21 @@ function tabs(track) {
     `<a class="tab ${t===track?'on':''}" href="${trackUrl(t)}" ${t===track?'aria-current="true"':''}>${t==='all'?'Overview':t}</a>`).join('')}</div>`;
 }
 function showMap(track) {
-  const subset = entries.filter(n=>track==='all'||n.track===track);
+  let subset = entries.filter(n=>track==='all'||n.track===track);
+  const topicFilter = track === 'LLM' ? `<label class="topic-filter">Topic
+    <select id="llm-topic"><option value="">All LLM topics</option>
+    ${Object.keys(llmTopics).map(name=>`<option>${esc(name)}</option>`).join('')}</select></label>` : '';
   main.innerHTML=`<header class="hero"><div><h1>Foundation Model Atlas</h1><p>Trace how language models evolved and how they came to work with images, actions, and tools.</p></div>
     <div class="stats"><div><strong>${entries.length}</strong><span>Entries</span></div><div><strong>${Object.keys(tracks).length}</strong><span>Tracks</span></div><div><strong>${papers.length}</strong><span>References</span></div></div></header>
+    ${topicFilter}
     <section class="workspace" aria-label="Knowledge map and entry index"><div class="map-panel"><div class="maphead"><h2>${track==='all'?'Knowledge Map':tracks[track].name}</h2>${tabs(track)}</div>
     <div class="graph-area"></div><div class="mapfoot"><div class="legend">${Object.keys(tracks).map(marker).join('')}</div><small>${track==='all'?'Drag to pan. Dashed links span other entries.':'Drag to pan. Arrows point to follow-on topics.'}</small></div></div>
     <aside class="index-panel"><div class="indexhead"><h2>Entry Index</h2><span class="count" id="matches" aria-live="polite"></span></div>
     ${searchField('Search entries or papers','entry-search')}<div class="index-list"></div></aside></section>
     <section class="routes"><h2>Explore by Track</h2><div class="route-grid">${Object.entries(tracks).map(([key,t])=>
       `<a class="route-card" href="${trackUrl(key)}">${marker(key)}<strong>${t.name}</strong><small>${t.detail}</small></a>`).join('')}</div></section>`;
-  stopGraph=renderGraph(main.querySelector('.graph-area'),entries,track);
+  const graphArea = main.querySelector('.graph-area');
+  stopGraph = renderGraph(graphArea, entries, track);
   const input=document.getElementById('entry-search');
   const list=main.querySelector('.index-list');
   const update=()=>{
@@ -51,6 +78,16 @@ function showMap(track) {
     list.scrollTop=0;
   };
   input.oninput=update;update();
+  const filter = document.getElementById('llm-topic');
+  if (filter) {
+    filter.onchange = () => {
+      const ids = llmTopics[filter.value];
+      subset = entries.filter(entry => entry.track === track && (!ids || ids.includes(entry.id)));
+      stopGraph?.();
+      stopGraph = renderGraph(graphArea, subset, track);
+      update();
+    };
+  }
 }
 
 function related(items) {

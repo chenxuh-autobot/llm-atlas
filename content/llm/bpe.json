@@ -1,0 +1,31 @@
+{
+  "id": "bpe",
+  "title": "Byte Pair Encoding",
+  "subtitle": "Building a subword vocabulary through frequent pair merges",
+  "track": "LLM",
+  "date": "2015-08",
+  "summary": "Sennrich et al. adapt byte pair encoding to segment words into reusable subword units for neural machine translation.",
+  "sections": [
+    {
+      "heading": "How a vocabulary grows",
+      "body": "Start with characters and a word-boundary convention. Repeatedly find an adjacent symbol pair with a high corpus count, merge it, and record the operation. Apply the learned merges when segmenting new text."
+    },
+    {
+      "heading": "What happens to rare words",
+      "body": "Common sequences become larger units, while rare words can be represented by several smaller units. The original translation method begins with characters. Byte-based tokenizers apply a related idea with a different initial alphabet."
+    }
+  ],
+  "question": "Does a word need to have its own vocabulary entry to be represented?",
+  "answer": "A sequence of known subword units can represent it. Coverage depends on the tokenizer’s initial symbols and fallback behavior.",
+  "sources": [
+    {
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "url": "https://arxiv.org/abs/1508.07909",
+      "pdf": "https://arxiv.org/pdf/1508.07909",
+      "locator": "Section 3.2 and Algorithm 1 for the subword merge procedure."
+    }
+  ],
+  "prereqs": [
+    "seq2seq"
+  ]
+}

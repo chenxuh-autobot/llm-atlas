@@ -1,0 +1,37 @@
+{
+  "id": "nplm",
+  "title": "Neural Probabilistic Language Model",
+  "subtitle": "Learning word embeddings and next-word probabilities together",
+  "track": "LLM",
+  "date": "2000-11",
+  "summary": "Bengio et al. jointly learn word vectors and a neural function that predicts the next word from a fixed window of preceding words.",
+  "sections": [
+    {
+      "heading": "Sharing strength across contexts",
+      "body": "The network concatenates learned vectors for the words in its history and maps them to a probability distribution over the vocabulary. Similar vectors allow information learned from one phrase to help with another phrase that never appeared in training."
+    },
+    {
+      "heading": "From counts to a learned function",
+      "body": "An n-gram table must smooth sparse entries. A neural predictor can generalize through its shared embeddings and weights. The original model still conditions on a fixed number of preceding words."
+    }
+  ],
+  "question": "Can this model directly use a word outside its context window?",
+  "answer": "The input contains only the fixed window. The embeddings generalize across words within that window, while extending the context would require a design change.",
+  "sources": [
+    {
+      "title": "A Neural Probabilistic Language Model (NIPS 2000)",
+      "url": "https://proceedings.neurips.cc/paper/2000/hash/728f206c2a01bf572b5940d7d9a8fa4c-Abstract.html",
+      "pdf": "https://papers.nips.cc/paper_files/paper/2000/file/728f206c2a01bf572b5940d7d9a8fa4c-Paper.pdf",
+      "locator": "Conference version. Sections 1.1 and 2 explain distributed word features and next-word prediction."
+    },
+    {
+      "title": "A Neural Probabilistic Language Model",
+      "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+      "pdf": "https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf",
+      "locator": "Expanded 2003 journal version. Section 3 and Figure 1 describe the model and learned word features."
+    }
+  ],
+  "prereqs": [
+    "kneser-ney"
+  ]
+}

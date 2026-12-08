@@ -1,0 +1,29 @@
+{
+  "id": "kneser-ney",
+  "title": "Kneser–Ney Backoff",
+  "subtitle": "Estimating unseen n-grams from the contexts a word appears in",
+  "track": "LLM",
+  "date": "1995-05",
+  "summary": "An n-gram model estimates the next word from a short suffix of the history. Kneser and Ney improve the lower-order distribution used when the full history is rare or unseen.",
+  "sections": [
+    {
+      "heading": "Discount and back off",
+      "body": "Discounting removes some probability mass from observed events so unseen events can receive probability. Backoff uses a shorter history to distribute that reserved mass."
+    },
+    {
+      "heading": "Continuation counts",
+      "body": "A word can have a high raw frequency because it nearly always follows the same word. The lower-order distribution instead considers how many distinct preceding contexts it appears in. This favors words that can plausibly continue a new context."
+    }
+  ],
+  "question": "Why might “Francisco” receive a low backoff probability even if it is frequent?",
+  "answer": "Most occurrences may follow “San.” Its limited variety of preceding contexts makes it a less plausible continuation after an unseen history.",
+  "sources": [
+    {
+      "title": "Improved Backing-Off for M-Gram Language Modeling",
+      "url": "https://www-i6.informatik.rwth-aachen.de/publications/singlebibtex.php?id=951",
+      "pdf": "https://www-i6.informatik.rwth-aachen.de/publications/download/951/KneserReinhardNeyHermann--ImprovedBacking-offforM-gramLanguageModeling--1995.pdf",
+      "locator": "The derivation of backing-off distributions and the speech recognition experiments."
+    }
+  ],
+  "prereqs": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "gpt2",
+  "title": "GPT-2",
+  "subtitle": "Evaluating zero-shot transfer through autoregressive generation",
+  "track": "LLM",
+  "date": "2019-02",
+  "summary": "GPT-2 scales decoder-only language modeling on WebText and investigates whether tasks can be elicited by formatting them as continuations of a prompt.",
+  "sections": [
+    {
+      "heading": "The same objective across tasks",
+      "body": "A translation prompt or a summarization cue can turn a target task into next-token prediction. The model uses the prefix as context and generates a continuation with fixed weights."
+    },
+    {
+      "heading": "From zero-shot prompts to demonstrations",
+      "body": "GPT-2 tests task behavior from input formatting and cues. GPT-3 later systematically varies the number of labeled examples in the prompt as well as model size."
+    }
+  ],
+  "question": "How does zero-shot transfer in these experiments differ from fine-tuning GPT on a labeled task?",
+  "answer": "The prompt changes the context at inference. Fine-tuning uses task labels to update the model weights.",
+  "sources": [
+    {
+      "title": "Language Models are Unsupervised Multitask Learners",
+      "url": "https://openai.com/index/better-language-models/",
+      "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "locator": "Sections 2.1–2.4 for the task setup, WebText, tokenization, and model variants. Table 2 reports parameter counts."
+    }
+  ],
+  "prereqs": [
+    "gpt1",
+    "bpe"
+  ],
+  "model": {
+    "name": "GPT-2 XL",
+    "parametersB": 1.542,
+    "note": "Table 2 of the technical report lists 1,542 million parameters for the largest variant.",
+    "source": 0
+  }
+}

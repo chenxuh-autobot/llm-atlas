@@ -1,0 +1,31 @@
+{
+  "id": "pagedattention",
+  "title": "PagedAttention",
+  "subtitle": "Allocating KV-cache blocks on demand during serving",
+  "track": "LLM",
+  "date": "2023-09",
+  "summary": "PagedAttention stores each request’s key-value cache in blocks that can reside in noncontiguous GPU memory. vLLM uses the method to support efficient batching and sharing.",
+  "sections": [
+    {
+      "heading": "Virtual sequence order",
+      "body": "A block table maps each logical piece of a request’s history to a physical block. A response can grow by adding blocks without reserving one fixed, contiguous maximum-length region."
+    },
+    {
+      "heading": "Sharing common prefixes",
+      "body": "Several generated branches can point to the same blocks while their prefixes match. Copy-on-write gives a branch its own block when it needs to modify shared storage."
+    }
+  ],
+  "question": "Why can two requests with a shared prefix use less memory than two independent copies?",
+  "answer": "Their cached keys and values for the shared portion can refer to the same physical blocks. Only the distinct continuation needs additional storage.",
+  "sources": [
+    {
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "pdf": "https://arxiv.org/pdf/2309.06180",
+      "locator": "The KV-cache memory analysis, PagedAttention block mapping, and parallel-sampling examples."
+    }
+  ],
+  "prereqs": [
+    "mqa"
+  ]
+}

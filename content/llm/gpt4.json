@@ -1,0 +1,33 @@
+{
+  "id": "gpt4",
+  "title": "GPT-4",
+  "subtitle": "Reporting predictive scaling and evaluations for a multimodal model",
+  "track": "LLM",
+  "date": "2023-03",
+  "summary": "The GPT-4 report describes a model that takes text and images as input and produces text. It uses runs with smaller compute budgets to predict some training and capability outcomes and reports results across several evaluations.",
+  "sections": [
+    {
+      "heading": "Predictable scaling",
+      "body": "The authors fit a scaling relation for language modeling loss and use smaller runs to forecast final loss. They also report a separate forecast on a subset of HumanEval. Different metrics can have different scaling behavior."
+    },
+    {
+      "heading": "Interpreting a technical report",
+      "body": "The report documents many evaluation settings and results but withholds the architecture size and several training details. It can support claims about reported evaluations and forecasts. Parameter-based comparisons require a disclosed parameter count."
+    }
+  ],
+  "question": "Can a benchmark result determine GPT-4’s parameter count?",
+  "answer": "Many combinations of architecture, data, and training budget can yield a similar score. Use a directly reported parameter count for a model-size comparison.",
+  "sources": [
+    {
+      "title": "GPT-4 Technical Report",
+      "url": "https://arxiv.org/abs/2303.08774",
+      "pdf": "https://arxiv.org/pdf/2303.08774",
+      "locator": "Sections 2–4 for scope, predictable scaling, and evaluations."
+    }
+  ],
+  "prereqs": [
+    "instructgpt",
+    "scaling-laws",
+    "helm"
+  ]
+}

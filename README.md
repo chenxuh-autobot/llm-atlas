@@ -19,6 +19,17 @@ The overview shows selected entries. Solid arrows represent direct prerequisites
 
 The LLM track draws on version 19 of *A Survey of Large Language Models* by Zhao et al. Figure 2 traces four stages of language modeling. Sections 4–7 cover pretraining, adaptation, utilization, and evaluation. Entries across all four tracks link to their primary sources. [Survey PDF](https://arxiv.org/pdf/2303.18223v19)
 
+## LLM reading paths
+
+Use the **Topic** selector on the LLM map to browse a smaller graph and index. Entry pages link to prerequisites across topics. [Open the LLM map](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM)
+
+- **Statistical and neural foundations** — Follow [Kneser–Ney backoff](content/llm/kneser-ney.json), [the neural probabilistic language model](content/llm/nplm.json), [Word2Vec](content/llm/word2vec.json), and [ELMo](content/llm/elmo.json) to see how models represent words and context.
+- **Sequence models and tokenization** — Read [LSTM](content/llm/lstm.json), [Seq2Seq](content/llm/seq2seq.json), [Additive Attention](content/llm/alignment.json), and [Transformer](content/llm/transformer.json). [BPE](content/llm/bpe.json) and [SentencePiece](content/llm/sentencepiece.json) explain the units these models process.
+- **Pretraining and scale** — Compare [GPT-2](content/llm/gpt2.json), [T5](content/llm/t5.json), [Chinchilla](content/llm/chinchilla.json), and [PaLM](content/llm/palm.json). Continue with [OLMo](content/llm/olmo.json) and [DataComp-LM](content/llm/dclm.json) for training artifacts and data quality.
+- **Distributed training and sparse experts** — Read [Megatron-LM](content/llm/megatron-lm.json), [ZeRO](content/llm/zero.json), [GShard](content/llm/gshard.json), and [Switch Transformer](content/llm/switch.json) for parallel computation, sharded state, and expert routing.
+- **Attention and serving** — Compare [MQA](content/llm/mqa.json), [GQA](content/llm/gqa.json), and [MLA](content/llm/mla.json). [FlashAttention](content/llm/flashattention.json) and [PagedAttention](content/llm/pagedattention.json) cover the attention computation and cache allocation.
+- **Adaptation, reasoning, and evaluation** — Start with [FLAN](content/llm/flan.json), [LoRA](content/llm/lora.json), and [InstructGPT](content/llm/instructgpt.json). Then follow [GRPO](content/llm/deepseekmath.json) to [DeepSeek-R1](content/llm/deepseek-r1.json), and compare what [HELM](content/llm/helm.json) and [GPQA](content/llm/gpqa.json) measure.
+
 ## Maintain your own copy
 
 1. Select **Fork** to create a copy in your GitHub account. You can also clone the repository or use **Code → Download ZIP**.

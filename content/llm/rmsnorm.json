@@ -1,0 +1,31 @@
+{
+  "id": "rmsnorm",
+  "title": "RMSNorm",
+  "subtitle": "Normalizing by root mean square without mean subtraction",
+  "track": "LLM",
+  "date": "2019-10",
+  "summary": "RMSNorm rescales activations using the root mean square of their features and learns a gain for each feature. It simplifies the normalization used in a Transformer block.",
+  "sections": [
+    {
+      "heading": "The normalization formula",
+      "body": "Square and average the features, take the square root with numerical stabilization, and divide the input by that scale. Learned gains then rescale individual features."
+    },
+    {
+      "heading": "Comparing with LayerNorm",
+      "body": "LayerNorm subtracts the feature mean and divides by the feature standard deviation. RMSNorm operates on the original activations and controls their magnitude without explicit recentering."
+    }
+  ],
+  "question": "Will RMSNorm always produce a vector with mean zero?",
+  "answer": "A vector can retain a nonzero mean because RMSNorm performs no feature-mean subtraction.",
+  "sources": [
+    {
+      "title": "Root Mean Square Layer Normalization",
+      "url": "https://arxiv.org/abs/1910.07467",
+      "pdf": "https://arxiv.org/pdf/1910.07467",
+      "locator": "Section 3 for the normalization formula and invariance analysis."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

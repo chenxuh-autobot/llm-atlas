@@ -1,0 +1,31 @@
+{
+  "id": "rlhf-summarization",
+  "title": "Summarization from Human Feedback",
+  "subtitle": "Turning human comparisons into a reward for generated text",
+  "track": "LLM",
+  "date": "2020-09",
+  "summary": "Stiennon et al. collect human judgments comparing candidate summaries. A learned reward model turns those comparisons into a training signal for a summarization policy.",
+  "sections": [
+    {
+      "heading": "From comparisons to a scalar reward",
+      "body": "Annotators choose a better summary from a pair for the same source text. The reward model learns to give preferred summaries higher scores. The language model then optimizes its generations against that reward using reinforcement learning."
+    },
+    {
+      "heading": "Why retain a human evaluation?",
+      "body": "The learned reward captures patterns in the comparison data and can be unreliable beyond them. As optimization pushes generated summaries into new regions, human judgments remain useful for measuring whether those summaries actually improve."
+    }
+  ],
+  "question": "Does an annotator have to write a reference summary for every comparison?",
+  "answer": "A comparison can be collected by asking the annotator to choose between candidate summaries. Writing demonstrations is a different form of supervision.",
+  "sources": [
+    {
+      "title": "Learning to summarize from human feedback",
+      "url": "https://arxiv.org/abs/2009.01325",
+      "pdf": "https://arxiv.org/pdf/2009.01325",
+      "locator": "The human comparison collection, reward-model training, and policy optimization sections."
+    }
+  ],
+  "prereqs": [
+    "gpt3"
+  ]
+}

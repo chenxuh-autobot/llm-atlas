@@ -1,0 +1,31 @@
+{
+  "id": "zero",
+  "title": "ZeRO",
+  "subtitle": "Sharding redundant training state across data-parallel workers",
+  "track": "LLM",
+  "date": "2019-10",
+  "summary": "Data-parallel replicas ordinarily keep the same parameters, gradients, and optimizer states. ZeRO shards this model state across workers to reduce memory per device.",
+  "sections": [
+    {
+      "heading": "Three stages of partitioning",
+      "body": "Stage 1 partitions optimizer state. Stage 2 also partitions gradients. Stage 3 further partitions parameters and gathers them when the computation needs them."
+    },
+    {
+      "heading": "Memory and communication",
+      "body": "The aggregate training state still exists across the worker group. Saving device memory by sharding means that collective operations must gather weights or distribute reduced gradients at the appropriate time."
+    }
+  ],
+  "question": "With ZeRO Stage 1, which model state remains replicated?",
+  "answer": "Parameters and gradients remain replicated at Stage 1. The optimizer state is partitioned across the data-parallel group.",
+  "sources": [
+    {
+      "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+      "url": "https://arxiv.org/abs/1910.02054",
+      "pdf": "https://arxiv.org/pdf/1910.02054",
+      "locator": "The ZeRO-DP design and model-state memory analysis."
+    }
+  ],
+  "prereqs": [
+    "megatron-lm"
+  ]
+}

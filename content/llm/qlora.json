@@ -1,0 +1,31 @@
+{
+  "id": "qlora",
+  "title": "QLoRA",
+  "subtitle": "Training low-rank adapters with a frozen 4-bit base model",
+  "track": "LLM",
+  "date": "2023-05",
+  "summary": "QLoRA combines low-rank adaptation with a quantized base model to reduce the memory required to fine-tune large language models.",
+  "sections": [
+    {
+      "heading": "Four-bit storage and higher-precision computation",
+      "body": "The frozen weights are stored in 4-bit NormalFloat (NF4), with dequantization for computation. Gradients through operations using the base model are used to update the LoRA parameters."
+    },
+    {
+      "heading": "Accounting for training memory",
+      "body": "Double quantization compresses quantization constants. Paged optimizers use managed memory to handle temporary peaks. These techniques address different sources of memory use."
+    }
+  ],
+  "question": "Which parameters are updated during QLoRA fine-tuning?",
+  "answer": "The adapter weights are trained. The quantized base weights supply the forward computation and stay frozen.",
+  "sources": [
+    {
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "url": "https://arxiv.org/abs/2305.14314",
+      "pdf": "https://arxiv.org/pdf/2305.14314",
+      "locator": "Section 3 for NF4, double quantization, and paged optimizers."
+    }
+  ],
+  "prereqs": [
+    "lora"
+  ]
+}

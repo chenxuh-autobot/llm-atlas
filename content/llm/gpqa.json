@@ -1,0 +1,31 @@
+{
+  "id": "gpqa",
+  "title": "GPQA",
+  "subtitle": "Expert-written graduate-level questions for knowledge and reasoning evaluation",
+  "track": "LLM",
+  "date": "2023-11",
+  "summary": "GPQA uses expert-written multiple-choice questions in biology, physics, and chemistry. Expert review and attempted solutions by non-experts help the authors test whether the questions are hard to answer with ordinary search.",
+  "sections": [
+    {
+      "heading": "What Google-proof means in the paper",
+      "body": "The benchmark is designed to resist quick lookup by non-experts. Its validation compares expert and non-expert performance under documented conditions."
+    },
+    {
+      "heading": "Reading a benchmark score",
+      "body": "Check the split and evaluation setup before comparing models. The Diamond subset uses additional quality criteria. Prompting, tools, and reasoning budget can each affect the recorded score."
+    }
+  ],
+  "question": "Does a high GPQA score establish broad expert reliability?",
+  "answer": "It shows performance on the evaluated science questions under the reported conditions. Open-ended research and other fields require evidence from further evaluations.",
+  "sources": [
+    {
+      "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+      "url": "https://arxiv.org/abs/2311.12022",
+      "pdf": "https://arxiv.org/pdf/2311.12022",
+      "locator": "The dataset construction, expert and non-expert validation, and Diamond subset description."
+    }
+  ],
+  "prereqs": [
+    "mmlu"
+  ]
+}

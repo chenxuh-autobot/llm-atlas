@@ -1,0 +1,32 @@
+{
+  "id": "seq2seq",
+  "title": "Sequence-to-Sequence Learning",
+  "subtitle": "Encoding one sequence and generating another",
+  "track": "LLM",
+  "date": "2014-09",
+  "summary": "Sutskever et al. use an LSTM encoder and an LSTM decoder to translate between variable-length sequences.",
+  "sections": [
+    {
+      "heading": "A fixed-size interface",
+      "body": "The encoder reads the source sentence into a vector. The decoder uses this vector to initialize generation, predicting target tokens one at a time until an end-of-sequence marker."
+    },
+    {
+      "heading": "Why reverse the source?",
+      "body": "Reversing the source brings the beginning of the original input closer to the first target predictions in the unfolded recurrent computation. The later attention mechanism offers a different approach by letting the decoder access individual source positions."
+    }
+  ],
+  "question": "Where must a detail from the middle of a long source sentence be stored in this model?",
+  "answer": "It must survive in the encoder’s final representation, which is the information passed to the decoder.",
+  "sources": [
+    {
+      "title": "Sequence to Sequence Learning with Neural Networks",
+      "url": "https://arxiv.org/abs/1409.3215",
+      "pdf": "https://arxiv.org/pdf/1409.3215",
+      "locator": "Section 2 and Figure 1 for the encoder–decoder interface and source reversal."
+    }
+  ],
+  "prereqs": [
+    "nplm",
+    "lstm"
+  ]
+}

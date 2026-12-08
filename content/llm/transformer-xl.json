@@ -1,0 +1,31 @@
+{
+  "id": "transformer-xl",
+  "title": "Transformer-XL",
+  "subtitle": "Reusing attention context across segment boundaries",
+  "track": "LLM",
+  "date": "2019-01",
+  "summary": "Transformer-XL caches hidden states from the preceding segment so the current segment can attend to information beyond its own boundary.",
+  "sections": [
+    {
+      "heading": "Segment recurrence",
+      "body": "Store hidden states from the previous segment and make them available as additional attention context for the current segment. Gradients stop through the cached states so the training graph does not grow across all prior segments."
+    },
+    {
+      "heading": "Relative positions",
+      "body": "Cached states are reused in a new segment. Relative position information lets attention distinguish tokens by their distance instead of treating identical within-segment position numbers as the same global position."
+    }
+  ],
+  "question": "Are the previous segment’s tokens recomputed for every new segment?",
+  "answer": "The model reuses previously computed hidden states. During training, the cache is detached from the gradient graph.",
+  "sources": [
+    {
+      "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+      "url": "https://arxiv.org/abs/1901.02860",
+      "pdf": "https://arxiv.org/pdf/1901.02860",
+      "locator": "Sections 3.2–3.3 and Figure 1 for recurrence and relative positional encoding."
+    }
+  ],
+  "prereqs": [
+    "transformer"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "rope",
+  "title": "Rotary Position Embedding",
+  "subtitle": "Encoding relative position through rotations of queries and keys",
+  "track": "LLM",
+  "date": "2021-04",
+  "summary": "RoPE rotates pairs of query and key features by angles determined by token position. The resulting attention score exposes relative offsets through those rotations.",
+  "sections": [
+    {
+      "heading": "From absolute angles to relative offsets",
+      "body": "Each feature pair uses a frequency. In the query–key dot product, the query rotation and the key rotation combine into a rotation determined by their position difference."
+    },
+    {
+      "heading": "Why frequency matters",
+      "body": "Low and high frequencies vary at different rates with position. RoPE supplies the positional structure, while behavior outside the training context still depends on the model and any adjustments to the position scheme."
+    }
+  ],
+  "question": "If both tokens move forward by the same number of positions, what happens to the rotational part of their dot product?",
+  "answer": "Their relative offset is unchanged, so the combined positional rotation is unchanged for the same underlying query and key features.",
+  "sources": [
+    {
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "pdf": "https://arxiv.org/pdf/2104.09864",
+      "locator": "Section 3.2 for the relative-position derivation and the rotary construction."
+    }
+  ],
+  "prereqs": [
+    "transformer-xl"
+  ]
+}

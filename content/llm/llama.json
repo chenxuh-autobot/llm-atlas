@@ -26,8 +26,11 @@
     }
   ],
   "prereqs": [
-    "ffn",
-    "chinchilla"
+    "chinchilla",
+    "rmsnorm",
+    "swiglu",
+    "rope",
+    "sentencepiece"
   ],
   "model": {
     "name": "LLaMA 65B",

@@ -1,0 +1,39 @@
+{
+  "id": "qwen3",
+  "title": "Qwen3",
+  "subtitle": "Training one model to support thinking and direct-answer modes",
+  "track": "LLM",
+  "date": "2025-05",
+  "summary": "The Qwen3 report describes dense and MoE variants with a post-training pipeline that combines long reasoning with direct-answer behavior. A chat-template setting controls the interaction mode.",
+  "sections": [
+    {
+      "heading": "How the modes are trained",
+      "body": "The report describes a long-chain-of-thought cold start and reasoning reinforcement learning, followed by mode fusion and general reinforcement learning. Training examples and the chat template teach the model to distinguish modes."
+    },
+    {
+      "heading": "Which budget is being compared?",
+      "body": "Thinking mode can use more output tokens before presenting an answer. Compare accuracy alongside generated token counts and latency. Separately, the MoE variant’s active parameter count describes per-token model capacity."
+    }
+  ],
+  "question": "If the same checkpoint runs in direct-answer and thinking modes, which model-size number changes?",
+  "answer": "The checkpoint has the same total parameter count. The number of generated reasoning tokens, latency, and total work for the request can differ.",
+  "sources": [
+    {
+      "title": "Qwen3 Technical Report",
+      "url": "https://arxiv.org/abs/2505.09388",
+      "pdf": "https://arxiv.org/pdf/2505.09388",
+      "locator": "Section 2 for architecture and parameter counts. Sections 4.1–4.4 and 4.7 cover post-training and thinking budgets."
+    }
+  ],
+  "prereqs": [
+    "deepseek-r1",
+    "test-time-compute",
+    "mixtral"
+  ],
+  "model": {
+    "name": "Qwen3-235B-A22B",
+    "parametersB": 235,
+    "note": "Largest MoE variant in the initial technical report, with about 235 billion total parameters and 22 billion active per token.",
+    "source": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "test-time-compute",
+  "title": "Test-Time Compute Scaling",
+  "subtitle": "Allocating a reasoning budget to search and revision",
+  "track": "LLM",
+  "date": "2024-08",
+  "summary": "Snell et al. study whether a model can improve math problem solving by using additional inference compute for candidate generation, verification, or revision.",
+  "sections": [
+    {
+      "heading": "Two ways to spend the budget",
+      "body": "A system can explore multiple answers and use a verifier to select one. It can also condition later attempts on earlier drafts and revise them. Both change inference behavior while the proposer’s trained weights stay fixed during a question."
+    },
+    {
+      "heading": "Matching budget to difficulty",
+      "body": "A simple question may need only a small number of attempts. A harder problem can benefit from search or revision if the proposer and verifier supply useful signals. The paper measures the trade-off in a specific math setting."
+    }
+  ],
+  "question": "Why could generating more candidates fail to improve the selected answer?",
+  "answer": "The proposer may rarely find a valid solution, or the verifier may rank incorrect solutions highly. More candidates help only when generation and selection together improve the outcome.",
+  "sources": [
+    {
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "pdf": "https://arxiv.org/pdf/2408.03314",
+      "locator": "Sections 2–3 for the proposer–verifier framework and budget allocation. Sections 5–7 cover search, revision, and compute comparisons."
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "chinchilla"
+  ]
+}
