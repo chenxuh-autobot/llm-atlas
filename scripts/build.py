@@ -26,7 +26,8 @@ def text_fields(obj, fields, context):
 
 def read_entries():
     entries = {}
-    for path in sorted((ROOT / "content").glob("*/*.json")):
+    paths = [path for path in (ROOT / "content").glob("*/*.json") if path.parent.name != "timelines"]
+    for path in sorted(paths):
         item = json.loads(path.read_text(encoding="utf-8"))
         text_fields(item, ("id", "title", "subtitle", "track", "date", "summary"), path)
         key = item["id"]
@@ -72,6 +73,84 @@ def read_entries():
     return sorted(entries.values(), key=lambda item: (item["date"], order[item["id"]]))
 
 
+def timeline_date(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", value), f"Invalid timeline date {value}")
+    date.fromisoformat(value + "-01" if len(value) == 7 else value)
+    return value
+
+
+def positive_number(value):
+    return type(value) in (int, float) and math.isfinite(value) and value > 0
+
+
+def read_timelines(entries):
+    tracks = TRACKS[:3]
+    by_id = {item["id"]: item for item in entries}
+    timelines = {track: [] for track in tracks}
+    covered = set()
+    names = set()
+    for path in sorted((ROOT / "content" / "timelines").glob("*.json")):
+        for release in json.loads(path.read_text(encoding="utf-8")):
+            text_fields(release, ("organization", "family", "date", "url", "dateBasis"), path)
+            timeline_date(release["date"])
+            for model in release["models"]:
+                text_fields(model, ("name",), path)
+                record = {key: value for key, value in release.items() if key != "models"}
+                record.update(model)
+                timeline_date(record["date"])
+                for field in ("url", "sizeUrl", "report", "pdf"):
+                    if field in record:
+                        link = urlsplit(record[field])
+                        require(link.scheme == "https" and link.netloc, f"{path}: invalid {field}")
+                total = record["parametersB"]
+                require(positive_number(total), f"{path}: invalid total for {record['name']}")
+                if "activeB" in record:
+                    require(positive_number(record["activeB"]) and positive_number(total) and record["activeB"] <= total,
+                            f"{path}: invalid active parameters for {record['name']}")
+                entry = record.get("entry")
+                require(entry is None or entry in by_id, f"{path}: unknown entry {entry}")
+                record_tracks = record.pop("tracks", ["LLM"])
+                require(isinstance(record_tracks, list) and record_tracks, f"{path}: missing tracks")
+                for track in record_tracks:
+                    name = (track, record["name"].casefold())
+                    require(track in timelines and name not in names, f"{path}: duplicate or invalid chart record {name}")
+                    names.add(name)
+                    if entry:
+                        covered.add((track, entry))
+                    timelines[track].append(record)
+
+    labs = {"bert": "Google", "chinchilla": "Google DeepMind", "palm": "Google", "switch": "Google",
+            "transformer": "Google", "clip": "OpenAI", "flamingo": "Google DeepMind", "blip2": "Salesforce",
+            "pali": "Google", "paligemma": "Google", "qwen-vl": "Alibaba Qwen", "chameleon": "Meta",
+            "idefics2": "Hugging Face", "qwen2-vl": "Alibaba Qwen", "deepseek-vl2": "DeepSeek",
+            "qwen3-vl": "Alibaba Qwen", "rt1": "Google", "rt2": "Google DeepMind", "openvla": "Stanford and collaborators",
+            "pi0": "Physical Intelligence", "gpt2": "OpenAI", "gpt3": "OpenAI", "llama": "Meta",
+            "llama3": "Meta", "mla": "DeepSeek", "deepseek-r1": "DeepSeek", "mixtral": "Mistral AI",
+            "qwen3": "Alibaba Qwen"}
+    for item in entries:
+        track, key = item["track"], item["id"]
+        model = item.get("model")
+        if track in timelines and model and (track, key) not in covered:
+            source = item["sources"][model["source"]]
+            timelines[track].append({
+                "name": model["name"], "organization": labs.get(key, item["title"]), "family": item["title"],
+                "date": item["date"], "dateBasis": "Paper date", "parametersB": model["parametersB"],
+                "url": item["sources"][0]["url"], "sizeUrl": source.get("pdf", source["url"]),
+                "report": item["sources"][0]["url"],
+                "note": model["note"], "entry": key
+            })
+            if "pdf" in item["sources"][0]:
+                timelines[track][-1]["pdf"] = item["sources"][0]["pdf"]
+    for track, records in timelines.items():
+        ids = set()
+        for record in records:
+            identifier = re.sub(r"[^a-z0-9]+", "-", record["organization"].lower() + "-" + record["name"].lower()).strip("-")
+            require(identifier and identifier not in ids, f"{track}: duplicate model ID {identifier}")
+            record["id"] = identifier
+            ids.add(identifier)
+    return {track: sorted(records, key=lambda r: (r["date"], r["organization"], r["name"])) for track, records in timelines.items()}
+
+
 def repository():
     if os.environ.get("GITHUB_REPOSITORY"):
         return os.environ["GITHUB_REPOSITORY"]
@@ -82,7 +161,8 @@ def repository():
 
 
 if __name__ == "__main__":
-    data = {"entries": read_entries(), "repository": repository(),
+    entries = read_entries()
+    data = {"entries": entries, "timelines": read_timelines(entries), "repository": repository(),
             "branch": os.environ.get("GITHUB_REF_NAME", "main")}
     out = ROOT / "dist"
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)

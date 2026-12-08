@@ -1,0 +1,29 @@
+{
+  "id": "qwen3-5",
+  "title": "Qwen3.5",
+  "subtitle": "Hybrid sequence mixing for native multimodal inputs",
+  "track": "LLM",
+  "date": "2026-02",
+  "summary": "Qwen3.5 combines gated delta updates and full attention in a natively multimodal model family.",
+  "sections": [
+    {
+      "heading": "Mixing layer types",
+      "body": "Gated DeltaNet layers update a recurrent state, while full-attention layers still compare positions directly. Reading both layer types helps explain why the inference state can contain both a recurrent component and cached attention keys and values."
+    },
+    {
+      "heading": "Read variant scope",
+      "body": "The flagship open model is labeled 397B total and 17B active. Dense and sparse Qwen3.5 variants share a family name. The version in the chart identifies a specific release and parameter denominator."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Qwen3.5-397B-A17B Model Card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "locator": "Model architecture or specifications and the parameter-count discussion."
+    }
+  ],
+  "prereqs": [
+    "qwen3",
+    "mla"
+  ]
+}

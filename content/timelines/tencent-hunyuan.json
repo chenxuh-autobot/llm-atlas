@@ -1,0 +1,233 @@
+[
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hunyuan",
+    "date": "2024-11",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2411.02265",
+    "models": [
+      {
+        "name": "Hunyuan-Large",
+        "parametersB": 389.0,
+        "activeB": 52.0,
+        "entry": "hunyuan-large",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2411.02265",
+        "pdf": "https://arxiv.org/pdf/2411.02265",
+        "reportTitle": "Hunyuan-Large Technical Report"
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hunyuan",
+    "date": "2025-06-27",
+    "dateBasis": "Release date",
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan-A13B",
+    "models": [
+      {
+        "name": "Hunyuan-A13B",
+        "parametersB": 80.0,
+        "activeB": 13.0,
+        "report": "https://arxiv.org/abs/2609.27284",
+        "pdf": "https://arxiv.org/pdf/2609.27284"
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hunyuan",
+    "date": "2025-07-30",
+    "dateBasis": "Release date",
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan-4B",
+    "models": [
+      {
+        "name": "Hunyuan-0.5B",
+        "parametersB": 0.5
+      },
+      {
+        "name": "Hunyuan-1.8B",
+        "parametersB": 1.8
+      },
+      {
+        "name": "Hunyuan-4B",
+        "parametersB": 4
+      },
+      {
+        "name": "Hunyuan-7B",
+        "parametersB": 7
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy3",
+    "date": "2026-04-23",
+    "dateBasis": "Release date",
+    "url": "https://github.com/Tencent-Hunyuan/Hy3-preview",
+    "models": [
+      {
+        "name": "Hy3 preview",
+        "parametersB": 295.0,
+        "activeB": 21.0
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-05-11",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT2-1.8B",
+    "models": [
+      {
+        "name": "Hy-MT2-1.8B",
+        "parametersB": 2.04,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT2-1.8B?expand=safetensors",
+        "note": "The provider checkpoint contains 2,038,515,712 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-05-11",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT2-7B",
+    "models": [
+      {
+        "name": "Hy-MT2-7B",
+        "parametersB": 8.03,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT2-7B?expand=safetensors",
+        "note": "The provider checkpoint contains 8,029,540,352 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-05-11",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT2-30B-A3B",
+    "models": [
+      {
+        "name": "Hy-MT2-30B-A3B",
+        "parametersB": 30.1,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT2-30B-A3B?expand=safetensors",
+        "note": "The provider checkpoint contains 30,064,725,888 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy3",
+    "date": "2026-07",
+    "dateBasis": "Release month",
+    "url": "https://github.com/Tencent-Hunyuan/Hy3",
+    "models": [
+      {
+        "name": "Hy3",
+        "parametersB": 295.0,
+        "activeB": 21.0
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy4",
+    "date": "2026-08-28",
+    "dateBasis": "Release date",
+    "url": "https://www.tencent.com/tencent-releases-and-open-sources-tencent-hy4-preview/",
+    "models": [
+      {
+        "name": "Hy4 preview",
+        "parametersB": 770.0,
+        "activeB": 49.0,
+        "featured": true
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-Memory",
+    "date": "2026-10-15",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "models": [
+      {
+        "name": "Hy-Memory-30B-A3B",
+        "parametersB": 30.1,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-Memory-30B-A3B?expand=safetensors",
+        "note": "The provider checkpoint contains 30,064,725,888 stored parameter elements. The date is the repository creation date in the registry.",
+        "report": "https://arxiv.org/abs/2610.22196",
+        "pdf": "https://arxiv.org/pdf/2610.22196"
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-11-17",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+    "models": [
+      {
+        "name": "Hy-MT3-1.8B",
+        "parametersB": 1.79,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT3-1.8B?expand=safetensors",
+        "note": "The provider checkpoint contains 1,791,080,448 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-11-17",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT3-7B",
+    "models": [
+      {
+        "name": "Hy-MT3-7B",
+        "parametersB": 7.5,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT3-7B?expand=safetensors",
+        "note": "The provider checkpoint contains 7,504,568,320 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy-MT",
+    "date": "2026-11-17",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+    "models": [
+      {
+        "name": "Hy-MT3-30B-A3B",
+        "parametersB": 30.1,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-MT3-30B-A3B?expand=safetensors",
+        "note": "The provider checkpoint contains 30,064,725,888 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Tencent Hunyuan",
+    "family": "Hy4",
+    "date": "2026-11-20",
+    "dateBasis": "Release date",
+    "url": "https://github.com/Tencent-Hunyuan/Hy4",
+    "models": [
+      {
+        "name": "Hy4",
+        "parametersB": 770,
+        "activeB": 49,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "note": "The date marks the open-weight release.",
+        "report": "https://github.com/Tencent-Hunyuan/Hy4#system-card",
+        "reportTitle": "Hy4 System Card on the official model repository"
+      }
+    ]
+  }
+]

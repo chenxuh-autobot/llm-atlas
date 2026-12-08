@@ -1,0 +1,175 @@
+[
+  {
+    "organization": "Z.ai",
+    "family": "GLM",
+    "date": "2023-03",
+    "dateBasis": "Release month",
+    "url": "https://github.com/THUDM/ChatGLM-6B",
+    "models": [
+      {
+        "name": "ChatGLM-6B",
+        "parametersB": 6.2
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM",
+    "date": "2023-06",
+    "dateBasis": "Release month",
+    "url": "https://github.com/THUDM/ChatGLM2-6B",
+    "models": [
+      {
+        "name": "ChatGLM2-6B",
+        "parametersB": 6.2
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM",
+    "date": "2023-10",
+    "dateBasis": "Release month",
+    "url": "https://github.com/THUDM/ChatGLM3",
+    "models": [
+      {
+        "name": "ChatGLM3-6B",
+        "parametersB": 6.2
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-4",
+    "date": "2024-06",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2406.12793",
+    "models": [
+      {
+        "name": "GLM-4-9B",
+        "parametersB": 9.0,
+        "report": "https://arxiv.org/abs/2406.12793",
+        "pdf": "https://arxiv.org/pdf/2406.12793"
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-4",
+    "date": "2025-07",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/zai-org/GLM-4.5",
+    "models": [
+      {
+        "name": "GLM-4.5-Air",
+        "parametersB": 106.0,
+        "activeB": 12.0,
+        "report": "https://arxiv.org/abs/2508.06471",
+        "pdf": "https://arxiv.org/pdf/2508.06471"
+      },
+      {
+        "name": "GLM-4.5",
+        "parametersB": 355.0,
+        "activeB": 32.0,
+        "entry": "glm-4-5-mid-training",
+        "report": "https://arxiv.org/abs/2508.06471",
+        "pdf": "https://arxiv.org/pdf/2508.06471",
+        "reportTitle": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-4",
+    "date": "2025-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/zai-org/GLM-4.6",
+    "models": [
+      {
+        "name": "GLM-4.6",
+        "parametersB": 355.0,
+        "activeB": 32.0
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-5",
+    "date": "2026-02",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2602.15763",
+    "models": [
+      {
+        "name": "GLM-5",
+        "parametersB": 744.0,
+        "activeB": 40.0,
+        "entry": "glm-5-mid-training",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2602.15763",
+        "pdf": "https://arxiv.org/pdf/2602.15763",
+        "reportTitle": "GLM-5: from Vibe Coding to Agentic Engineering"
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-5",
+    "date": "2026-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/zai-org/GLM-5.1",
+    "models": [
+      {
+        "name": "GLM-5.1",
+        "parametersB": 744.0,
+        "activeB": 40.0
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-5",
+    "date": "2026-06",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/zai-org/GLM-5.2",
+    "models": [
+      {
+        "name": "GLM-5.2",
+        "parametersB": 744.0,
+        "activeB": 40.0
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-5",
+    "date": "2026-08",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/zai-org/GLM-5.3",
+    "models": [
+      {
+        "name": "GLM-5.3",
+        "parametersB": 744.0,
+        "activeB": 40.0
+      }
+    ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-5",
+    "date": "2026-08-25",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "models": [
+      {
+        "name": "GLM-5.3-Flash",
+        "parametersB": 321.3,
+        "sizeUrl": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash?expand=safetensors",
+        "note": "The provider checkpoint contains 321,323,031,390 stored parameter elements. The date is the repository creation date in the registry.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  }
+]

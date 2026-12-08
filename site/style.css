@@ -11,7 +11,7 @@ body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 var(--sans
 a {color:inherit;text-decoration:none}
 button,input {font:inherit;color:inherit}
 button {cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:3px solid #ad652f;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:3px solid #ad652f;outline-offset:3px}
 #main-content:focus {outline:none}
 .skip {position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem;z-index:8}
 .skip:focus {top:.5rem}
@@ -135,16 +135,38 @@ footer a {font-size:13px}
 .paper-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,23%) auto;gap:22px;align-items:center;border-top:1px solid var(--line);padding:15px 0}
 .paper-row .paper-title {font-size:18px}
 .paper-row .textlink {font-size:14px;color:var(--green)}
-.chart-index {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
-.chart-index a {border:1px solid var(--line);padding:5px 12px;border-radius:4px}
-.chartbox {margin-bottom:24px;overflow:hidden}
-.chart-head {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 23px;border-bottom:1px solid var(--line)}
-.chart-head h2 {font:600 25px var(--serif);display:inline;margin-right:12px}
-.chart-head small,.chartnote {color:var(--muted);font-size:14px}
-.chart-scroll {overflow-x:auto}
-.chart-svg {display:block;width:100%;height:auto;min-width:690px}
-.chartnote {margin:0 23px 16px}
-.data-table {margin:0 23px 16px;overflow:auto}
+.timeline-hero {padding-block:30px 22px}
+.timeline-hero h1 {font-size:clamp(36px,4vw,60px)}
+.timeline-tabs .tab {min-width:58px;min-height:44px;display:grid;place-items:center}
+.timeline {margin:0 0 30px;overflow:hidden}
+.timeline-toolbar {display:grid;grid-template-columns:minmax(150px,1fr) minmax(110px,.55fr) minmax(175px,1.4fr) auto;align-items:end;gap:12px;padding:17px 22px;border-bottom:1px solid var(--line)}
+.timeline-toolbar label {display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px}
+.timeline-toolbar input,.timeline-toolbar select {width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.timeline-toolbar button {min-height:44px;white-space:nowrap}
+.timeline-toolbar button:disabled {opacity:.45;cursor:default}
+.timeline-key {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 22px;padding:12px 22px;color:var(--muted);font-size:13px}
+.timeline-key p {font-variant-numeric:tabular-nums}
+.timeline-legend {display:flex;flex-wrap:wrap;gap:3px 15px}
+.timeline-legend span {display:inline-flex;align-items:center;gap:5px}
+.timeline-legend i {width:7px;height:7px;border-radius:50%;flex:none}
+.timeline-scroll-hint {display:none}
+@media(max-width:868px){.timeline-scroll-hint {display:block;margin:0 12px;color:var(--muted);font-size:13px}}
+.chart-scroll {overflow-x:auto;overscroll-behavior-x:contain}
+.chart-scroll .empty {min-height:220px;display:grid;place-items:center}
+.chart-svg {display:block;width:100%;height:auto;min-width:820px}
+.chart-point {cursor:pointer;outline:none}
+.chart-point .point-mark {transition:stroke-width .16s}
+.chart-point:hover .point-mark,.chart-point:focus-visible .point-mark,.chart-point.selected .point-mark {stroke:var(--ink);stroke-width:3}
+.timeline-inspector {padding:16px 22px;border-top:1px solid var(--line)}
+.timeline-inspector:not([hidden]) {display:flex;align-items:start;justify-content:space-between;gap:15px}
+.inspected-models {display:grid;gap:13px;min-width:0}
+.inspected-models h2 {font:600 23px var(--serif);overflow-wrap:anywhere}
+.inspected-models p {font-size:14px;color:var(--muted)}
+.inspected-models .textlink,.timeline-table .textlink {display:inline-block;margin-right:13px}
+.timeline-data {border-top:1px solid var(--line);padding:0 22px 12px}
+.timeline-data summary {cursor:pointer;min-height:44px;align-content:center;font-size:14px;color:var(--green)}
+.timeline-table {overflow-x:auto}
+.timeline-table table {min-width:660px}
 table {width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;text-align:left}
 td,th {border-top:1px solid var(--line);padding:9px;vertical-align:top}
 td a {color:var(--green);text-decoration:underline}
@@ -183,9 +205,10 @@ td a {color:var(--green);text-decoration:underline}
  .paper-row{grid-template-columns:1fr auto;gap:6px 12px}
  .paper-row .paper-title{grid-column:1/-1}
  .section-tools{flex-wrap:wrap}
- .chart-head{padding:13px;align-items:start}
- .chart-head h2,.chart-head small{display:block}
- .chartnote,.data-table{margin-inline:13px}
+ .timeline-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}
+ .timeline-key,.timeline-inspector,.timeline-data{padding-inline:12px}
+ .timeline-inspector:not([hidden]){flex-direction:column}
+ .timeline-key{gap:3px 13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:761px){.index-panel{contain:size}}

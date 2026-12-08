@@ -1,0 +1,40 @@
+[
+  {
+    "organization": "01.AI",
+    "family": "Yi",
+    "date": "2023-11",
+    "dateBasis": "Release month",
+    "url": "https://github.com/01-ai/Yi",
+    "models": [
+      {
+        "name": "Yi-6B",
+        "parametersB": 6.0
+      },
+      {
+        "name": "Yi-34B",
+        "parametersB": 34.0
+      }
+    ]
+  },
+  {
+    "organization": "01.AI",
+    "family": "Yi 1.5",
+    "date": "2024-05",
+    "dateBasis": "Release month",
+    "url": "https://github.com/01-ai/Yi-1.5",
+    "models": [
+      {
+        "name": "Yi-1.5-6B",
+        "parametersB": 6.0
+      },
+      {
+        "name": "Yi-1.5-9B",
+        "parametersB": 9.0
+      },
+      {
+        "name": "Yi-1.5-34B",
+        "parametersB": 34.0
+      }
+    ]
+  }
+]

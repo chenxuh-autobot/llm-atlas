@@ -1,87 +1,236 @@
-import {tracks, esc, topic, external, symbol} from './shared.js';
+import {tracks, esc, topic, external} from './shared.js';
 
-function makeChart(track, entries) {
-  const width=1060, height=295, left=77, right=120, top=33, bottom=242;
-  const data=entries.map(item=>({...item.model,id:item.id,date:item.date,time:Date.parse(item.date+'-01T00:00:00Z')}));
-  const first=new Date(Math.min(...data.map(p=>p.time))).getUTCFullYear();
-  const last=new Date(Math.max(...data.map(p=>p.time))).getUTCFullYear();
-  const start=Date.UTC(first,0), end=Date.UTC(last+1,0);
-  const logs=data.map(p=>Math.log10(p.parametersB));
-  const lower=Math.floor((Math.min(...logs)-.12)*2)/2;
-  const upper=Math.ceil((Math.max(...logs)+.12)*2)/2;
-  const x=time=>left+(time-start)/(end-start)*(width-left-right);
-  const y=value=>bottom-(Math.log10(value)-lower)/(upper-lower)*(bottom-top);
-  const color=tracks[track].color;
-  const markup=[];
-  for(let power=Math.floor(lower);power<=Math.ceil(upper);power++){
-    for(const factor of (upper-lower>3?[1]:[1,2,5])){
-      const value=factor*10**power, yy=y(value);
-      if(yy<top || yy>bottom)continue;
-      markup.push(`<line x1="${left}" x2="${width-25}" y1="${yy}" y2="${yy}" stroke="#d2d9ce" stroke-dasharray="3 5"/><text x="${left-10}" y="${yy+4}" text-anchor="end" fill="#586760">${Number(value.toPrecision(3))} B</text>`);
+export const timelineTracks = ['LLM', 'VLM', 'VLA'];
+const palette = ['#236957', '#3d60a1', '#a85331', '#795489', '#a38119', '#3e8090', '#a24765',
+  '#53673a', '#674c36', '#57599c', '#b23f32', '#426956', '#8a5e1b', '#426278', '#9b5079', '#697535'];
+const graphFont = '600 14px system-ui, sans-serif';
+const utcDate = date => Date.parse(date.length === 7 ? date + '-01' : date);
+const monthText = new Intl.DateTimeFormat('en', {month:'short', year:'numeric', timeZone:'UTC'});
+const dayText = new Intl.DateTimeFormat('en', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+const formatDate = date => (date.length === 7 ? monthText : dayText).format(utcDate(date));
+const size = value => value >= 1000 ? (value/1000)+' T' : value < 1 ? Math.round(value*1000)+' M' : value+' B';
+const modelRoute = (track, model) => '#/models/'+track+'/'+model.id;
+const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g,'');
+
+function dateTicks(first, last, x, axis) {
+  const span = last-first;
+  const startYear = new Date(first).getUTCFullYear();
+  const endYear = new Date(last).getUTCFullYear();
+  if (span <= 370*86400000) {
+    const ticks = [];
+    for (let year = startYear; year <= endYear; year++) {
+      for (let month = 0; month < 12; month++) {
+        const time = Date.UTC(year,month,1);
+        if (time >= first && time <= last) ticks.push([time,monthText.format(time)]);
+      }
     }
+    return ticks.filter((_,index) => span <= 185*86400000 || index%2 === 0);
   }
-  markup.push(`<path d="M${left} ${top}V${bottom}H${width-25}" fill="none" stroke="#9eada0"/>`);
-  for(let year=first;year<=last;year+=Math.max(1,Math.ceil((last-first+1)/12))){
-    const xx=x(Date.UTC(year,0));
-    markup.push(`<path d="M${xx} ${bottom}v5" stroke="#9eada0"/><text x="${xx}" y="${bottom+21}" fill="#586760" text-anchor="middle">${year}</text>`);
-  }
-  const placements=data.map(p=>({p,px:x(p.time),py:y(p.parametersB)}));
-  const used=placements.map(({px,py})=>({x:px-10,y:py-10,w:20,h:20}));
-  const measure = document.createElement('canvas').getContext('2d');
-  measure.font = '600 15px system-ui, sans-serif';
-  function overlap(a,b){return a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;}
-  for(const {p,px,py} of placements){
-    const w=Math.ceil(measure.measureText(p.name).width)+8;
-    const options=[
-      [12,-10], [12,23], [-w-6,-10], [-w-6,23],
-      [12,-30], [-w-6,41], [12,42], [-w-6,-31],
-      [-w/2,-18], [-w/2,30], [12,-42], [28,36], [28,55], [12,82], [12,108]
-    ];
-    const [dx,dy]=options.find(([dx,dy])=>{
-      const box={x:px+dx,y:py+dy-14,w,h:18};
-      return box.x>=left&&box.x+box.w<width-7&&box.y>=2&&box.y+box.h<bottom&&!used.some(b=>overlap(box,b));
-    })||options[0];
-    const labelX = px+dx, labelY = py+dy;
-    used.push({x:labelX,y:labelY-14,w,h:18});
-    const leader = Math.abs(dy)>29
-      ? `<line x1="${px}" y1="${py}" x2="${dx < 0 ? labelX+w-8 : labelX}" y2="${labelY-6}" stroke="${color}" stroke-opacity=".45"/>`
-      : '';
-    markup.push(`<a href="${topic(p.id)}" aria-label="${esc(p.name)}, ${p.parametersB} B, ${p.date}"><title>${esc(p.name)} · ${p.date} · ${p.parametersB} B</title>
-      ${leader}<g transform="translate(${px} ${py})"><circle r="10" fill="${color}" opacity=".14"/>${symbol(track,5,color)}</g>
-      <text x="${labelX}" y="${labelY}" font-size="15" fill="#263830" font-weight="600" stroke="#fdfdf8" stroke-width="3" paint-order="stroke">${esc(p.name)}</text></a>`);
-  }
-  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="${track} paper dates and total parameters on a logarithmic scale" font-family="system-ui,sans-serif" font-size="13"><title>${track} · Total Parameters (billions, log scale)</title><rect width="100%" height="100%" fill="#fdfdf8"/>${markup.join('')}<text x="${width-25}" y="${bottom+32}" text-anchor="end" fill="#586760">Paper release date</text></svg>`;
+  return Array.from({length:endYear-startYear+1}, (_,index)=>startYear+index)
+    .filter((year,index)=>index % Math.max(1,Math.ceil((endYear-startYear)/12)) === 0)
+    .map(year=>[Date.UTC(year,0),year])
+    .filter(([time])=>time < last && x(time) >= axis);
 }
 
-export function chartsPage(main,entries) {
-  const measured=entries.filter(n=>n.model);
-  const names=['LLM','VLM','VLA'];
-  main.innerHTML=`<header class="hero"><div><h1>Model Timelines</h1><p>Track model size by the month each paper first appeared. Select a point to open its entry.</p></div></header>
-  <div class="chart-index" aria-label="Jump to a chart">${names.map(t=>`<button class="source-btn" data-jump="${t}">${t} · ${tracks[t].name}</button>`).join('')}</div>
-  ${names.map(track=>{
-    const items=measured.filter(x=>x.track===track);
-    const rows=items.map(n=>{
-      const m=n.model, s=n.sources[m.source];
-      return `<tr><td>${n.date}</td><td><a href="${topic(n.id)}">${esc(m.name)}</a></td><td>${m.parametersB} B</td><td>${esc(m.note)} ${external(s.pdf || s.url,s.pdf?'Paper':'Source','textlink')}</td></tr>`;
-    }).join('');
-    return `<section class="chartbox" id="chart-${track}"><div class="chart-head"><div><h2>${track} · ${tracks[track].name}</h2><small>Total parameters (billions, log₁₀)</small></div><button class="source-btn" data-export="${track}">Download SVG</button></div>
-      ${items.length?`<div class="chart-scroll">${makeChart(track,items)}</div>`:'<p class="empty">No entries in this track report a total parameter count.</p>'}
-      <p class="chartnote">Each point represents a specific model variant. B denotes billions of parameters. Each chart uses its own scale.</p>
-      <details class="data-table"><summary>Data and sources for ${items.length} models</summary><table><thead><tr><th>Paper date</th><th>Model variant</th><th>Total parameters</th><th>Counting method and source</th></tr></thead><tbody>${rows}</tbody></table></details></section>`;
-  }).join('')}`;
-  main.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById('chart-'+b.dataset.jump).scrollIntoView({block:'start'}));
-  main.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{
-    const svg=document.getElementById('plot-'+b.dataset.export)?.cloneNode(true);
-    if(!svg)return;
-    const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-    label.setAttribute('x','17');label.setAttribute('y','21');
-    label.setAttribute('fill','#263830');
-    label.textContent=b.dataset.export+' · Total Parameters (billions, log scale)';
-    svg.append(label);
-    svg.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
-    const file=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
-    const anchor=document.createElement('a');
-    anchor.href=file;anchor.download='model-atlas-'+b.dataset.export+'.svg';anchor.click();
-    setTimeout(()=>URL.revokeObjectURL(file),10000);
-  });
+function chooseLabels(positions, bounds, labelAll) {
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = graphFont;
+  const boxes = positions.map(p=>({left:p.x-7,right:p.x+7,top:p.y-7,bottom:p.y+7}));
+  const labels = [];
+  for (const point of positions) {
+    const label = point.items[0].name;
+    if (point.items.length !== 1 || (!labelAll && !point.items[0].featured)) continue;
+    const width = Math.ceil(measure.measureText(label).width)+3;
+    for (const [dx,dy] of [[11,-8],[11,20],[-width-11,-8],[-width-11,20],[-width/2,-15]]) {
+      const left = point.x+dx, y = point.y+dy;
+      const box = {left,right:left+width,top:y-14,bottom:y+3};
+      if (box.left < bounds.left || box.right > bounds.right || box.top < bounds.top || box.bottom > bounds.bottom ||
+          boxes.some(b=>box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top)) continue;
+      boxes.push(box);
+      labels.push({point,label,x:left,y});
+      break;
+    }
+  }
+  return labels;
+}
+
+function plot(track, models, labs, paletteByLab, keyByModel) {
+  const WIDTH=1400, HEIGHT=635, LEFT=98, RIGHT=1364, TOP=55, BASE=582, AXIS=582;
+  const times = models.map(m=>utcDate(m.date));
+  const sizes = models.map(m=>Math.log10(m.parametersB));
+  const min = Math.min(...times), max = Math.max(...times);
+  const span = max-min;
+  const day = 86400000;
+  const first = span > 400*day ? Date.UTC(new Date(min).getUTCFullYear(),0) : min-Math.max(16*day,span*.05);
+  const last = span > 400*day ? Date.UTC(new Date(max).getUTCFullYear()+1,0) : max+Math.max(16*day,span*.05);
+  const lower = Math.floor((Math.min(...sizes)-.14)*2)/2;
+  const upper = Math.ceil((Math.max(...sizes)+.14)*2)/2;
+  const x = time => LEFT+(time-first)/(last-first)*(RIGHT-LEFT);
+  const y = amount => BASE-(Math.log10(amount)-lower)/(upper-lower)*(BASE-TOP);
+  const tickSvg = dateTicks(first,last,x,LEFT).map(([time,label])=>{
+    const px = x(time);
+    return `<path d="M${px} ${TOP}V${AXIS}" stroke="#e7e9e0"/><text x="${px}" y="${AXIS+23}" text-anchor="middle">${label}</text>`;
+  }).join('');
+  const ySvg = [];
+  for (let power=Math.floor(lower); power<=Math.ceil(upper); power++) {
+    for (const factor of (upper-lower>3?[1]:[1,2,5])) {
+      const v=factor*10**power, py=y(v);
+      if(py>BASE || py<TOP) continue;
+      ySvg.push(`<path d="M${LEFT} ${py}H${RIGHT}" stroke="#dce2d8" stroke-dasharray="4 5"/><text x="${LEFT-12}" y="${py+5}" text-anchor="end">${size(Number(v.toPrecision(3)))}</text>`);
+    }
+  }
+  const locations = new Map();
+  for (const m of models) {
+    const px = x(utcDate(m.date));
+    const py = y(m.parametersB);
+    const key = m.date+':'+m.parametersB;
+    if (!locations.has(key)) locations.set(key,{x:px,y:py,items:[]});
+    locations.get(key).items.push(m);
+  }
+  const positions = [...locations.values()];
+  const points = positions.map(point=>{
+    const model=point.items[0], count=point.items.length;
+    const color=paletteByLab.get(model.organization);
+    const radius=count>1 ? 9 : 5;
+    const summary = count>1 ? point.items.map(m=>m.name).join(', ') : model.name+' · '+size(model.parametersB)+' · '+formatDate(model.date);
+    const href = modelRoute(track, model);
+    return `<a class="chart-point" href="${esc(href)}" data-models="${point.items.map(m=>keyByModel.get(m)).join(',')}" aria-label="${esc(summary)}">
+      <title>${esc(summary)}</title>
+      <circle class="point-hit" cx="${point.x}" cy="${point.y}" r="12" fill="transparent"/>
+      <circle class="point-mark" cx="${point.x}" cy="${point.y}" r="${radius}" fill="${color}" stroke="#fff" stroke-width="1.25"/>
+      ${count>1?`<text x="${point.x}" y="${point.y+3.4}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${count}</text>`:''}
+    </a>`;
+  }).join('');
+  const labels = chooseLabels(positions,
+    {left:LEFT+2,right:RIGHT,top:TOP-10,bottom:BASE-1}, models.length<32 || labs.length===1)
+    .map(({point,label,x,y})=>`<text x="${x}" y="${y}" class="plot-label" font-size="14" font-weight="600" fill="${paletteByLab.get(point.items[0].organization)}">${esc(label)}</text>`).join('');
+  return `<svg class="chart-svg" id="plot-${track}" xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="${track} model release dates and total parameters" font-family="system-ui,sans-serif" font-size="14">
+    <title>${track} Model Timeline</title><rect width="${WIDTH}" height="${HEIGHT}" fill="#fdfdf8"/>
+    <g fill="#526056">${tickSvg}${ySvg.join('')}</g>
+    <path d="M${LEFT} ${TOP}V${BASE}H${RIGHT}" stroke="#9ba99c" fill="none"/>
+    <text x="${LEFT}" y="28" fill="#263830" font-weight="600">Total parameters · log scale</text>
+    <text x="${RIGHT}" y="28" fill="#526056" text-anchor="end">${track} · Model dates</text>
+    ${points}<g pointer-events="none" paint-order="stroke" stroke="#fdfdf8" stroke-width="3" stroke-linejoin="round">${labels}</g>
+  </svg>`;
+}
+
+function sourceLinks(model) {
+  return external(model.url,model.dateBasis,'textlink')+
+    (model.sizeUrl && model.sizeUrl!==model.url ? external(model.sizeUrl,'Parameter source','textlink') : '');
+}
+
+function exportPlot(svg,name) {
+  const clone=svg.cloneNode(true);
+  clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
+  const file=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));
+  const anchor=document.createElement('a');
+  anchor.href=file;
+  anchor.download='model-atlas-'+name+'.svg';
+  anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(file),10000);
+}
+
+export function chartsPage(main, modelsByTrack, track) {
+  const models = modelsByTrack[track];
+  const labs = [...new Set(models.map(m=>m.organization))].sort((a,b)=>a.localeCompare(b));
+  const paletteByLab = new Map(labs.map((lab,index)=>[lab,palette[index%palette.length]]));
+  const keyByModel = new Map(models.map((m,index)=>[m,index]));
+  const years = [...new Set(models.map(m=>m.date.slice(0,4)))].reverse();
+  main.innerHTML = `<header class="hero timeline-hero"><div><h1>${track} Model Timeline</h1><p>${esc(tracks[track].name)} by release date and total parameter count.</p></div>
+    <nav class="timeline-tabs tabs" aria-label="Model timelines">${timelineTracks.map(id=>`<a class="tab ${id===track?'on':''}" href="#/charts/${id}" ${id===track?'aria-current="page"':''}>${id}</a>`).join('')}</nav></header>
+    <figure class="chartbox timeline" id="chart-${track}" aria-label="${track} model timeline">
+      <div class="timeline-toolbar">
+        <label>Developer<select id="timeline-lab" aria-label="Developer"><option value="">All developers</option>${labs.map(lab=>`<option>${esc(lab)}</option>`).join('')}</select></label>
+        <label>Year<select id="timeline-year" aria-label="Year"><option value="">All years</option>${years.map(year=>`<option>${year}</option>`).join('')}</select></label>
+        <label class="timeline-search">Model<input type="search" id="timeline-query" placeholder="Search models"></label>
+        <button class="source-btn" type="button" data-export="${track}">Download SVG</button>
+      </div>
+      <div class="timeline-key"><p role="status"></p><div class="timeline-legend" aria-label="Developers in view"></div></div>
+      <p class="timeline-scroll-hint">Scroll the plot to see more dates.</p>
+      <div class="chart-scroll" tabindex="0" aria-label="Scrollable timeline plot"></div>
+      <section class="timeline-inspector" aria-label="Selected models" hidden></section>
+      <details class="data-table timeline-data"><summary></summary><div class="timeline-table"></div></details>
+    </figure>`;
+  const lab = main.querySelector('#timeline-lab');
+  const year = main.querySelector('#timeline-year');
+  const search = main.querySelector('#timeline-query');
+  const chart = main.querySelector('.chart-scroll');
+  const inspector = main.querySelector('.timeline-inspector');
+  const count = main.querySelector('.timeline-key p');
+  const legend = main.querySelector('.timeline-legend');
+  const table = main.querySelector('.timeline-table');
+  const data = main.querySelector('.timeline-data');
+  const exportButton = main.querySelector('[data-export]');
+  let selected = null;
+  let current = [];
+
+  function inspect(items, anchor) {
+    selected?.classList.remove('selected');
+    selected = anchor;
+    selected?.classList.add('selected');
+    inspector.hidden = false;
+    inspector.innerHTML = `<div class="inspected-models">${items.map(m=>`<article>
+      <h2>${esc(m.name)}</h2><p>${esc(m.organization)} · ${formatDate(m.date)} · <strong>${size(m.parametersB)}</strong>${m.activeB?` · ${size(m.activeB)} active`:''}</p>
+      ${m.note?`<p>${esc(m.note)}</p>`:''}<div><a class="textlink" href="${modelRoute(track,m)}">Model details</a>${sourceLinks(m)}</div>
+    </article>`).join('')}</div><button class="source-btn" type="button">Close details</button>`;
+    inspector.querySelector('button').onclick = () => {
+      inspector.hidden = true;
+      selected?.classList.remove('selected');
+      selected?.focus({preventScroll:true});
+      selected = null;
+    };
+    inspector.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+
+  function renderTable() {
+    if (!data.open) return;
+    const rows = current.map(m=>`<tr><td>${formatDate(m.date)}</td><td>${esc(m.organization)}</td>
+      <td><a href="${modelRoute(track,m)}">${esc(m.name)}</a></td>
+      <td>${size(m.parametersB)}${m.activeB?`<br><small>${size(m.activeB)} active</small>`:''}</td>
+      <td>${m.note?esc(m.note):''}<div>${sourceLinks(m)}</div></td></tr>`).join('');
+    table.innerHTML = `<table><thead><tr><th>Date</th><th>Developer</th><th>Model</th><th>Total</th><th>Sources</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function update() {
+    selected = null;
+    inspector.hidden = true;
+    const query=normalize(search.value);
+    current=models.filter(m=>(!lab.value || m.organization===lab.value) &&
+      (!year.value || m.date.startsWith(year.value)) && (!query || normalize(m.name+' '+m.family+' '+m.organization).includes(query)));
+    const shownLabs=labs.filter(name=>current.some(m=>m.organization===name));
+    count.textContent=`${current.length} models · ${shownLabs.length} developers`;
+    legend.innerHTML=shownLabs.map(name=>`<span><i style="background:${paletteByLab.get(name)}"></i>${esc(name)}</span>`).join('');
+    chart.innerHTML=current.length?plot(track,current,shownLabs,paletteByLab,keyByModel):'<p class="empty">No models match these filters.</p>';
+    exportButton.disabled=!current.length;
+    data.querySelector('summary').textContent=`Data and sources for ${current.length} models`;
+    renderTable();
+  }
+  data.ontoggle=renderTable;
+  chart.onclick=event=>{
+    const button=event.target.closest('[data-models]');
+    if (!button) return;
+    event.preventDefault();
+    inspect(button.dataset.models.split(',').map(key=>models[Number(key)]),button);
+  };
+  lab.onchange=year.onchange=search.oninput=update;
+  exportButton.onclick=()=>exportPlot(chart.querySelector('svg'),track);
+  update();
+}
+
+export function timelineModelPage(main, track, model, entry) {
+  main.innerHTML = `<div class="breadcrumb"><a href="#/charts/${track}">${track} Model Timeline</a><span>/</span><span>${esc(model.name)}</span></div>
+    <div class="detail-layout"><article>
+      <header class="article-head"><p class="subtitle">${esc(model.organization)} · ${esc(model.family)}</p><h1>${esc(model.name)}</h1></header>
+      <section class="body-section"><h2>Model record</h2>
+        <p><strong>${size(model.parametersB)}</strong> total parameters${model.activeB?` · ${size(model.activeB)} active per token`:''}</p>
+        <p>${formatDate(model.date)} · ${esc(model.dateBasis)}</p>
+        ${model.note?`<p>${esc(model.note)}</p>`:''}
+      </section>
+      ${model.report?`<section class="bibliography"><h2>Technical report</h2>
+        <div class="paper-item">${external(model.report,model.reportTitle || 'Open technical report','paper-title')}
+        ${model.pdf?external(model.pdf,'Read PDF'):''}</div></section>`:''}
+      <section class="bibliography"><h2>Model sources</h2><div class="paper-item">${sourceLinks(model)}</div></section>
+    </article>
+    ${entry?`<aside class="aside"><section class="side-card"><h2>Knowledge entry</h2><p>${esc(entry.summary)}</p>
+      <a class="textlink" href="${topic(entry.id)}">${esc(entry.title)}</a></section></aside>`:''}</div>`;
 }

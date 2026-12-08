@@ -1,0 +1,63 @@
+[
+  {
+    "organization": "Allen Institute for AI",
+    "family": "OLMo",
+    "date": "2024-02",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2402.00838",
+    "models": [
+      {
+        "name": "OLMo-1B",
+        "parametersB": 1.0,
+        "report": "https://arxiv.org/abs/2402.00838",
+        "pdf": "https://arxiv.org/pdf/2402.00838"
+      },
+      {
+        "name": "OLMo-7B",
+        "parametersB": 7.0,
+        "entry": "olmo",
+        "report": "https://arxiv.org/abs/2402.00838",
+        "pdf": "https://arxiv.org/pdf/2402.00838",
+        "reportTitle": "OLMo: Accelerating the Science of Language Models"
+      }
+    ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "OLMo 2",
+    "date": "2024-11",
+    "dateBasis": "Release month",
+    "url": "https://allenai.org/blog/olmo2",
+    "models": [
+      {
+        "name": "OLMo 2 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2501.00656",
+        "pdf": "https://arxiv.org/pdf/2501.00656"
+      },
+      {
+        "name": "OLMo 2 13B",
+        "parametersB": 13.0,
+        "entry": "olmo2-mid-training",
+        "report": "https://arxiv.org/abs/2501.00656",
+        "pdf": "https://arxiv.org/pdf/2501.00656",
+        "reportTitle": "2 OLMo 2 Furious"
+      }
+    ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "OLMo 2",
+    "date": "2025-03",
+    "dateBasis": "Release month",
+    "url": "https://allenai.org/blog/olmo2-32B",
+    "models": [
+      {
+        "name": "OLMo 2 32B",
+        "parametersB": 32.0,
+        "report": "https://arxiv.org/abs/2501.00656",
+        "pdf": "https://arxiv.org/pdf/2501.00656"
+      }
+    ]
+  }
+]

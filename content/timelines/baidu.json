@@ -1,0 +1,69 @@
+[
+  {
+    "organization": "Baidu",
+    "family": "ERNIE 4.5",
+    "date": "2025-06-30",
+    "dateBasis": "Release date",
+    "url": "https://ernie.baidu.com/en/research/posts/ernie4.5/",
+    "models": [
+      {
+        "name": "ERNIE 4.5 0.3B",
+        "parametersB": 0.3,
+        "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+      },
+      {
+        "name": "ERNIE 4.5 21B-A3B",
+        "parametersB": 21.0,
+        "activeB": 3.0,
+        "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+      },
+      {
+        "name": "ERNIE 4.5 300B-A47B",
+        "parametersB": 300.0,
+        "activeB": 47.0,
+        "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+      },
+      {
+        "name": "ERNIE 4.5 VL 28B-A3B",
+        "parametersB": 28.0,
+        "activeB": 3.0,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+      },
+      {
+        "name": "ERNIE 4.5 VL 424B-A47B",
+        "parametersB": 424.0,
+        "activeB": 47.0,
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf",
+        "pdf": "https://ernie.baidu.com/blog/publication/ERNIE_Technical_Report.pdf"
+      }
+    ]
+  },
+  {
+    "organization": "Baidu",
+    "family": "ERNIE 5.5",
+    "date": "2026-11-23",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+    "models": [
+      {
+        "name": "ERNIE-5.5-Flash-Preview",
+        "parametersB": 299.6,
+        "sizeUrl": "https://huggingface.co/api/models/baidu/ERNIE-5.5-Flash-Preview?expand=safetensors",
+        "note": "The provider checkpoint contains 299,559,241,286 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  }
+]

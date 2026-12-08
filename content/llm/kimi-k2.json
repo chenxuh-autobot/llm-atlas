@@ -1,0 +1,30 @@
+{
+  "id": "kimi-k2",
+  "title": "Kimi K2",
+  "subtitle": "Large sparse language modeling for tool use",
+  "track": "LLM",
+  "date": "2025-07",
+  "summary": "Kimi K2 is a trillion-parameter sparse model trained for reasoning and tool-using tasks.",
+  "sections": [
+    {
+      "heading": "Sparse parameter scale",
+      "body": "The authors report a total of 1 trillion parameters and approximately 32 billion active for one token. The architecture and optimizer choices are documented separately from the model’s tool-use training."
+    },
+    {
+      "heading": "Evaluation follows interactions",
+      "body": "A tool-using episode includes model actions and external observations. An assistant that knows a fact and one that retrieves it may give the same answer through different trajectories. Tool benchmarks can test the complete episode."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kimi K2: Open Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2507.20534",
+      "locator": "Model architecture or specifications and the parameter-count discussion.",
+      "pdf": "https://arxiv.org/pdf/2507.20534"
+    }
+  ],
+  "prereqs": [
+    "moe",
+    "react"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "llama4",
+  "title": "Llama 4",
+  "subtitle": "Sparse natively multimodal Llama variants",
+  "track": "LLM",
+  "date": "2025-04",
+  "summary": "Llama 4 Scout and Maverick use sparse experts and process text and images.",
+  "sections": [
+    {
+      "heading": "Two parameter budgets",
+      "body": "Scout has 109 billion total parameters and Maverick has 400 billion, with about 17 billion active per token for each. Their different numbers of experts produce a large difference in stored weights."
+    },
+    {
+      "heading": "Two types of input",
+      "body": "The released variants use an early-fusion multimodal architecture. Images and text can enter the same model, which extends the Llama language-model lineage into image understanding."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Llama 4 herd",
+      "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "locator": "Model architecture or specifications and the parameter-count discussion."
+    }
+  ],
+  "prereqs": [
+    "llama3",
+    "moe"
+  ]
+}

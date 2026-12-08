@@ -1,0 +1,29 @@
+{
+  "id": "seed-oss",
+  "title": "Seed-OSS",
+  "subtitle": "Long-context reasoning and adjustable thinking budgets",
+  "track": "LLM",
+  "date": "2025-08",
+  "summary": "ByteDance’s Seed-OSS releases 36B checkpoints with long-context training and configurable thinking budgets.",
+  "sections": [
+    {
+      "heading": "A bound on generated reasoning",
+      "body": "The release supports controlling the amount of thinking before a final response. When measuring accuracy or latency, record the configured generation budget alongside the model name."
+    },
+    {
+      "heading": "Compare training variants",
+      "body": "ByteDance released distinct base checkpoints trained with and without synthetic instruction data, plus an instruct checkpoint. They share the same scale and are useful for isolating changes in training data or post-training."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Seed-OSS Model Release",
+      "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release",
+      "locator": "Model architecture or specifications and the parameter-count discussion."
+    }
+  ],
+  "prereqs": [
+    "test-time-compute",
+    "sft"
+  ]
+}

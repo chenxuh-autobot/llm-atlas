@@ -2,7 +2,7 @@
 
 An open-source study guide to language models, vision-language models, vision-language-action models, and agents. Follow prerequisites through the knowledge map or read milestones in release order. Each entry explains the concept and points to relevant sections of original papers or official specifications.
 
-[Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [Model Timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
+[Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [LLM Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [VLM Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLM) · [VLA Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLA) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
 
 ![Model Atlas knowledge map and entry index](docs/atlas-preview.png)
 
@@ -141,9 +141,11 @@ New entries automatically appear in their track map, milestones, and search. For
 
 ## Read the model timelines
 
-The horizontal axis records when each paper first appeared. The vertical axis shows the total parameter count of a named model variant on a logarithmic scale. Each chart uses its own axis range. The data table identifies whether a count comes from a paper or from published checkpoint metadata. Select a point to open its entry. Each chart is downloadable as SVG.
+Each track has a separate chart. Filter by developer, year, or model name. Select a point for the variant and open **Model details** to see its sources and available technical report. The chart and expandable data table use the same filters, and the current plot is downloadable as SVG.
 
-Parameter count describes model size. To compare capabilities, consult the tasks, data, and evaluation settings. For mixture-of-experts models, read both the total count and the number of parameters active per token. Multimodal totals can include frozen vision and language components. The LLM timeline also labels the early Transformer translation model as an architectural precursor.
+The horizontal axis uses the publicly documented release, paper, or checkpoint date identified on each record. Month-level dates are positioned at the start of the month. The vertical axis uses disclosed total parameter counts on a logarithmic scale. The detail page identifies the source and includes active parameters for sparse models when available. The catalog requires a sourced total for every plotted model. General-purpose multimodal models can appear in both the LLM and VLM charts. The LLM chart includes the original Transformer as an architectural precursor.
+
+The [timeline catalog](content/timelines) groups variant records by developer and model family. Each release has an `organization`, `family`, `date`, `dateBasis`, source `url`, and a list of `models`. Each variant has a `name` and `parametersB` in billions. Add `activeB`, `sizeUrl`, `report`, `pdf`, or a knowledge `entry` ID when available. A variant can specify `tracks` when it fits more than one chart.
 
 ## License
 

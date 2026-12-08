@@ -1,0 +1,376 @@
+[
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek Coder",
+    "date": "2023-11",
+    "dateBasis": "Release month",
+    "url": "https://github.com/deepseek-ai/DeepSeek-Coder",
+    "models": [
+      {
+        "name": "DeepSeek-Coder 1.3B",
+        "parametersB": 1.3,
+        "report": "https://arxiv.org/abs/2401.14196",
+        "pdf": "https://arxiv.org/pdf/2401.14196"
+      },
+      {
+        "name": "DeepSeek-Coder 5.7B",
+        "parametersB": 5.7,
+        "report": "https://arxiv.org/abs/2401.14196",
+        "pdf": "https://arxiv.org/pdf/2401.14196"
+      },
+      {
+        "name": "DeepSeek-Coder 6.7B",
+        "parametersB": 6.7,
+        "report": "https://arxiv.org/abs/2401.14196",
+        "pdf": "https://arxiv.org/pdf/2401.14196"
+      },
+      {
+        "name": "DeepSeek-Coder 33B",
+        "parametersB": 33.0,
+        "report": "https://arxiv.org/abs/2401.14196",
+        "pdf": "https://arxiv.org/pdf/2401.14196"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek LLM",
+    "date": "2023-11",
+    "dateBasis": "Release month",
+    "url": "https://github.com/deepseek-ai/DeepSeek-LLM",
+    "models": [
+      {
+        "name": "DeepSeek LLM 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2401.02954",
+        "pdf": "https://arxiv.org/pdf/2401.02954"
+      },
+      {
+        "name": "DeepSeek LLM 67B",
+        "parametersB": 67.0,
+        "report": "https://arxiv.org/abs/2401.02954",
+        "pdf": "https://arxiv.org/pdf/2401.02954"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeekMoE",
+    "date": "2024-01",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2401.06066",
+    "models": [
+      {
+        "name": "DeepSeekMoE-16B",
+        "parametersB": 16.4,
+        "activeB": 2.8,
+        "report": "https://arxiv.org/abs/2401.06066",
+        "pdf": "https://arxiv.org/pdf/2401.06066"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeekMath",
+    "date": "2024-02",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2402.03300",
+    "models": [
+      {
+        "name": "DeepSeekMath-7B",
+        "parametersB": 7.0,
+        "entry": "deepseekmath",
+        "report": "https://arxiv.org/abs/2402.03300",
+        "pdf": "https://arxiv.org/pdf/2402.03300",
+        "reportTitle": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V2",
+    "date": "2024-05",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2405.04434",
+    "models": [
+      {
+        "name": "DeepSeek-V2",
+        "parametersB": 236.0,
+        "activeB": 21.0,
+        "entry": "mla",
+        "report": "https://arxiv.org/abs/2405.04434",
+        "pdf": "https://arxiv.org/pdf/2405.04434",
+        "reportTitle": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+      },
+      {
+        "name": "DeepSeek-V2-Lite",
+        "parametersB": 16.0,
+        "activeB": 2.4,
+        "report": "https://arxiv.org/abs/2405.04434",
+        "pdf": "https://arxiv.org/pdf/2405.04434"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek Coder V2",
+    "date": "2024-06",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2406.11931",
+    "models": [
+      {
+        "name": "DeepSeek-Coder-V2 Lite",
+        "parametersB": 16.0,
+        "activeB": 2.4,
+        "report": "https://arxiv.org/abs/2406.11931",
+        "pdf": "https://arxiv.org/pdf/2406.11931"
+      },
+      {
+        "name": "DeepSeek-Coder-V2",
+        "parametersB": 236.0,
+        "activeB": 21.0,
+        "report": "https://arxiv.org/abs/2406.11931",
+        "pdf": "https://arxiv.org/pdf/2406.11931"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V2",
+    "date": "2024-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2.5",
+    "models": [
+      {
+        "name": "DeepSeek-V2.5",
+        "parametersB": 236.0,
+        "activeB": 21.0
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2024-12-26",
+    "dateBasis": "Release date",
+    "url": "https://api-docs.deepseek.com/news/news1226/",
+    "models": [
+      {
+        "name": "DeepSeek-V3",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "entry": "deepseek-v3",
+        "featured": true,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2412.19437",
+        "pdf": "https://arxiv.org/pdf/2412.19437",
+        "reportTitle": "DeepSeek-V3 Technical Report"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek R1",
+    "date": "2025-01-20",
+    "dateBasis": "Release date",
+    "url": "https://api-docs.deepseek.com/news/news250120/",
+    "models": [
+      {
+        "name": "DeepSeek-R1-Zero",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "entry": "deepseek-r1",
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2501.12948v2",
+        "pdf": "https://arxiv.org/pdf/2501.12948v2#page=41",
+        "reportTitle": "DeepSeek-R1 · Expanded Technical Report"
+      },
+      {
+        "name": "DeepSeek-R1",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "entry": "deepseek-r1",
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2501.12948v2",
+        "pdf": "https://arxiv.org/pdf/2501.12948v2#page=41",
+        "reportTitle": "DeepSeek-R1 · Expanded Technical Report"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+        "parametersB": 1.5,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Llama-8B",
+        "parametersB": 8.0,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-14B",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-32B",
+        "parametersB": 32.0,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Llama-70B",
+        "parametersB": 70.0,
+        "report": "https://arxiv.org/abs/2501.12948",
+        "pdf": "https://arxiv.org/pdf/2501.12948"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2025-03-24",
+    "dateBasis": "Release date",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+    "models": [
+      {
+        "name": "DeepSeek-V3-0324",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2412.19437",
+        "pdf": "https://arxiv.org/pdf/2412.19437"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek R1",
+    "date": "2025-05-28",
+    "dateBasis": "Release date",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+    "models": [
+      {
+        "name": "DeepSeek-R1-0528",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable."
+      },
+      {
+        "name": "DeepSeek-R1-0528-Qwen3-8B",
+        "parametersB": 8.0
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2025-08",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
+    "models": [
+      {
+        "name": "DeepSeek-V3.1",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2412.19437",
+        "pdf": "https://arxiv.org/pdf/2412.19437"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2025-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus",
+    "models": [
+      {
+        "name": "DeepSeek-V3.1-Terminus",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2412.19437",
+        "pdf": "https://arxiv.org/pdf/2412.19437"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2025-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
+    "models": [
+      {
+        "name": "DeepSeek-V3.2-Exp",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2412.19437",
+        "pdf": "https://arxiv.org/pdf/2412.19437"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V3",
+    "date": "2025-12-01",
+    "dateBasis": "Release date",
+    "url": "https://api-docs.deepseek.com/news/news251201/",
+    "models": [
+      {
+        "name": "DeepSeek-V3.2",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2512.02556",
+        "pdf": "https://arxiv.org/pdf/2512.02556"
+      },
+      {
+        "name": "DeepSeek-V3.2-Speciale",
+        "parametersB": 671.0,
+        "activeB": 37.0,
+        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "report": "https://arxiv.org/abs/2512.02556",
+        "pdf": "https://arxiv.org/pdf/2512.02556"
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V4",
+    "date": "2026-04-24",
+    "dateBasis": "Release date",
+    "url": "https://api-docs.deepseek.com/news/news260424/",
+    "models": [
+      {
+        "name": "DeepSeek-V4-Flash",
+        "parametersB": 284.0,
+        "activeB": 13.0,
+        "entry": "deepseek-v4",
+        "report": "https://arxiv.org/abs/2606.19348",
+        "pdf": "https://arxiv.org/pdf/2606.19348",
+        "reportTitle": "DeepSeek-V4 Technical Report"
+      },
+      {
+        "name": "DeepSeek-V4-Pro",
+        "parametersB": 1600.0,
+        "activeB": 49.0,
+        "entry": "deepseek-v4",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2606.19348",
+        "pdf": "https://arxiv.org/pdf/2606.19348",
+        "reportTitle": "DeepSeek-V4 Technical Report"
+      }
+    ]
+  }
+]

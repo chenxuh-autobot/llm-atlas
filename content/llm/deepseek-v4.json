@@ -1,0 +1,30 @@
+{
+  "id": "deepseek-v4",
+  "title": "DeepSeek-V4",
+  "subtitle": "Sparse long-context modeling at two scales",
+  "track": "LLM",
+  "date": "2026-04",
+  "summary": "DeepSeek-V4 combines sparse expert routing with attention designed for long contexts.",
+  "sections": [
+    {
+      "heading": "Two released variants",
+      "body": "The launch reports 1.6 trillion total and 49 billion active parameters for Pro. Flash is reported at 284 billion total and 13 billion active. Each label identifies a different configuration of the same family."
+    },
+    {
+      "heading": "Separate storage and context costs",
+      "body": "The stored weights, token-wise active weights, and memory used to process a long prompt describe different parts of inference. The report describes compressed attention mechanisms used to manage the last of these costs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek-V4 Technical Report",
+      "url": "https://arxiv.org/abs/2606.19348",
+      "locator": "Model architecture or specifications and the parameter-count discussion.",
+      "pdf": "https://arxiv.org/pdf/2606.19348"
+    }
+  ],
+  "prereqs": [
+    "deepseek-v3",
+    "mla"
+  ]
+}

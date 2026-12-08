@@ -1,0 +1,29 @@
+{
+  "id": "hunyuan-large",
+  "title": "Hunyuan-Large",
+  "subtitle": "Large-scale sparse modeling with grouped expert routing",
+  "track": "LLM",
+  "date": "2024-11",
+  "summary": "Tencent’s Hunyuan-Large reports 389B total parameters and around 52B active per token.",
+  "sections": [
+    {
+      "heading": "Routing and experts",
+      "body": "A mixture-of-experts layer assigns each token to selected expert networks. Hunyuan-Large uses shared and routed experts. Its technical report gives both the total parameter bank and the active portion."
+    },
+    {
+      "heading": "Deployment comparison",
+      "body": "A count of the active weights describes the part used for a token. The 389B total gives the scale of the stored model. Context length and parallelism introduce separate costs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hunyuan-Large Technical Report",
+      "url": "https://arxiv.org/abs/2411.02265",
+      "locator": "Model architecture or specifications and the parameter-count discussion.",
+      "pdf": "https://arxiv.org/pdf/2411.02265"
+    }
+  ],
+  "prereqs": [
+    "moe"
+  ]
+}

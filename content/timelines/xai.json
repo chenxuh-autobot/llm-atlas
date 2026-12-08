@@ -1,0 +1,18 @@
+[
+  {
+    "organization": "xAI",
+    "family": "Grok",
+    "date": "2024-03-17",
+    "dateBasis": "Release date",
+    "url": "https://x.ai/news/grok-os",
+    "models": [
+      {
+        "name": "Grok-1 (open weights)",
+        "parametersB": 314.0,
+        "entry": "grok1",
+        "featured": true,
+        "note": "The developer reports that approximately one quarter of the parameters are active per token."
+      }
+    ]
+  }
+]

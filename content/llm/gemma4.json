@@ -1,0 +1,29 @@
+{
+  "id": "gemma4",
+  "title": "Gemma 4",
+  "subtitle": "Dense and sparse models in one family",
+  "track": "LLM",
+  "date": "2026-04",
+  "summary": "Gemma 4 offers dense and sparse variants across mobile and larger multimodal workloads.",
+  "sections": [
+    {
+      "heading": "Read the variant table",
+      "body": "The technical report distinguishes dense models from the 26B mixture-of-experts variant, which activates 3.8B parameters per token. The same family also includes a dense 31B model."
+    },
+    {
+      "heading": "Effective sizes on edge devices",
+      "body": "The edge models reuse input-dependent embeddings in their layers. Check the denominator and included components before comparing the edge model names, the decoder parameter counts in the report, and stored tensors in a checkpoint."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemma 4 Technical Report",
+      "url": "https://arxiv.org/abs/2607.02770",
+      "locator": "Model architecture or specifications and the parameter-count discussion.",
+      "pdf": "https://arxiv.org/pdf/2607.02770"
+    }
+  ],
+  "prereqs": [
+    "moe"
+  ]
+}

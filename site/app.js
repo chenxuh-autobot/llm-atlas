@@ -1,6 +1,6 @@
 import {tracks, esc, marker, topic, external} from './shared.js';
 import {renderGraph} from './graph.js';
-import {chartsPage} from './charts.js';
+import {chartsPage, timelineModelPage, timelineTracks} from './charts.js';
 
 const main = document.querySelector('main');
 document.querySelector('.skip').onclick = event => {
@@ -19,12 +19,14 @@ const llmTopics = {
   architecture: {label:'Model Architecture', entries:[
     'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
     'rmsnorm', 'mqa', 'swiglu', 'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral',
-    'transformer-normalization', 'mamba', 'deepseek-v3'
+    'transformer-normalization', 'mamba', 'deepseek-v3', 'llama4', 'gemma4',
+    'qwen3-5', 'deepseek-v4'
   ]},
   pretraining: {label:'Pretraining', entries:[
     'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm', 'llama', 'olmo',
     'dclm', 'gpt4', 'llama3', 'megatron-lm', 'zero', 'gshard', 'adamw', 'mixed-precision',
-    'pipeline-parallelism', 'deduplication', 'learning-rate-schedules', 'muon'
+    'pipeline-parallelism', 'deduplication', 'learning-rate-schedules', 'muon',
+    'grok1', 'hunyuan-large', 'seed-oss', 'minimax-m4'
   ]},
   'mid-training': {label:'Mid-Training', entries:[
     'adaptive-pretraining', 'mid-training', 'olmo2-mid-training',
@@ -33,7 +35,7 @@ const llmTopics = {
   'post-training': {label:'Post-Training', entries:[
     'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath',
     'sft', 'on-policy-distillation', 'galore', 'deepseek-r1', 'qwen3', 'rlvr', 'ppo', 'star',
-    'process-supervision'
+    'process-supervision', 'gpt-oss', 'kimi-k2'
   ]},
   inference: {label:'Model Inference', entries:[
     'prefill-decode', 'flashattention', 'speculative-decoding', 'eagle',
@@ -90,7 +92,7 @@ const agentTopics = {
 };
 const topicsByTrack = {LLM: llmTopics, VLM: vlmTopics, Agent: agentTopics};
 const trackTopicUrl = (track, id) => trackUrl(track) + '/' + id;
-let entries, byId, repo, branch, papers, stopGraph;
+let entries, timelines, byId, repo, branch, papers, stopGraph;
 
 function indexPapers() {
   const index = new Map();
@@ -212,7 +214,14 @@ function route() {
   if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all',topicId);
   else if(page==='entry' && byId.has(arg)){label=byId.get(arg).title;showEntry(byId.get(arg));}
   else if(page==='history'){tab='history';label='Milestones';showHistory();}
-  else if(page==='charts'){tab='charts';label='Model Timelines';chartsPage(main,entries);}
+  else if(page==='charts'){
+    const track = timelineTracks.find(id=>id === arg?.toUpperCase()) || 'LLM';
+    tab='charts'; label=track+' Model Timeline'; chartsPage(main,timelines,track);
+  }
+  else if(page==='models' && timelineTracks.includes(arg) && timelines[arg].some(record=>record.id===topicId)){
+    const model = timelines[arg].find(record=>record.id===topicId);
+    tab='charts'; label=model.name; timelineModelPage(main,arg,model,byId.get(model.entry));
+  }
   else if(page==='papers'){tab='papers';label='Paper Index';showPapers();}
   else {main.innerHTML='<div class="hero"><div><h1>Entry Not Found</h1><p><a class="textlink" href="#/">Back to Knowledge Map</a></p></div></div>';}
   document.title=label+' · Model Atlas';
@@ -225,7 +234,7 @@ try {
   const response=await fetch('./atlas.json');
   if(!response.ok) throw new Error('atlas.json '+response.status);
   const data=await response.json();
-  entries=data.entries;byId=new Map(entries.map(n=>[n.id,n]));
+  entries=data.entries;timelines=data.timelines;byId=new Map(entries.map(n=>[n.id,n]));
   repo='https://github.com/'+data.repository;branch=encodeURIComponent(data.branch);
   papers=indexPapers();document.getElementById('repository').href=repo;
   route();

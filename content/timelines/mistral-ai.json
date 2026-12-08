@@ -1,0 +1,201 @@
+[
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral 7B",
+    "date": "2023-09-27",
+    "dateBasis": "Release date",
+    "url": "https://mistral.ai/news/announcing-mistral-7b/",
+    "models": [
+      {
+        "name": "Mistral 7B",
+        "parametersB": 7.3,
+        "report": "https://arxiv.org/abs/2310.06825",
+        "pdf": "https://arxiv.org/pdf/2310.06825"
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mixtral",
+    "date": "2023-12",
+    "dateBasis": "Release month",
+    "url": "https://mistral.ai/news/mixtral-of-experts",
+    "models": [
+      {
+        "name": "Mixtral 8×7B",
+        "parametersB": 46.7,
+        "activeB": 12.9,
+        "entry": "mixtral",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2401.04088",
+        "pdf": "https://arxiv.org/pdf/2401.04088",
+        "reportTitle": "Mixtral of Experts"
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mixtral",
+    "date": "2024-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/mistralai/Mixtral-8x22B-v0.1",
+    "models": [
+      {
+        "name": "Mixtral 8×22B",
+        "parametersB": 141.0,
+        "activeB": 39.0,
+        "report": "https://arxiv.org/abs/2401.04088",
+        "pdf": "https://arxiv.org/pdf/2401.04088"
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral NeMo",
+    "date": "2024-07-18",
+    "dateBasis": "Release date",
+    "url": "https://mistral.ai/news/mistral-nemo",
+    "models": [
+      {
+        "name": "Mistral NeMo",
+        "parametersB": 12.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Large",
+    "date": "2024-07-24",
+    "dateBasis": "Release date",
+    "url": "https://mistral.ai/news/mistral-large-2407",
+    "models": [
+      {
+        "name": "Mistral Large 2",
+        "parametersB": 123.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Ministral",
+    "date": "2024-10-16",
+    "dateBasis": "Release date",
+    "url": "https://mistral.ai/news/ministraux",
+    "models": [
+      {
+        "name": "Ministral 3B",
+        "parametersB": 3.0
+      },
+      {
+        "name": "Ministral 8B",
+        "parametersB": 8.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Small",
+    "date": "2025-01",
+    "dateBasis": "Release month",
+    "url": "https://mistral.ai/news/mistral-small-3",
+    "models": [
+      {
+        "name": "Mistral Small 3",
+        "parametersB": 24.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Small",
+    "date": "2025-03",
+    "dateBasis": "Release month",
+    "url": "https://mistral.ai/news/mistral-small-3-1",
+    "models": [
+      {
+        "name": "Mistral Small 3.1",
+        "parametersB": 24.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Magistral",
+    "date": "2025-06",
+    "dateBasis": "Release month",
+    "url": "https://mistral.ai/news/magistral",
+    "models": [
+      {
+        "name": "Magistral Small",
+        "parametersB": 24.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral 3",
+    "date": "2025-12",
+    "dateBasis": "Release month",
+    "url": "https://mistral.ai/news/mistral-3",
+    "models": [
+      {
+        "name": "Ministral 3 3B",
+        "parametersB": 3.0
+      },
+      {
+        "name": "Ministral 3 8B",
+        "parametersB": 8.0
+      },
+      {
+        "name": "Ministral 3 14B",
+        "parametersB": 14.0
+      },
+      {
+        "name": "Mistral Large 3",
+        "parametersB": 675.0,
+        "activeB": 41.0,
+        "featured": true
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Small",
+    "date": "2026-03",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+    "models": [
+      {
+        "name": "Mistral Small 4",
+        "parametersB": 119.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Medium",
+    "date": "2026-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+    "models": [
+      {
+        "name": "Mistral Medium 3.5",
+        "parametersB": 128.0
+      }
+    ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Mistral Large",
+    "date": "2026-10",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+    "models": [
+      {
+        "name": "Mistral Large 4",
+        "parametersB": 1000.0,
+        "activeB": 52.0
+      }
+    ]
+  }
+]

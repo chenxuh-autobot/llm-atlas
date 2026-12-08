@@ -1,0 +1,296 @@
+[
+  {
+    "organization": "Meta",
+    "family": "OPT",
+    "date": "2022-05-02",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2205.01068",
+    "models": [
+      {
+        "name": "OPT-125M",
+        "parametersB": 0.125,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-350M",
+        "parametersB": 0.35,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-1.3B",
+        "parametersB": 1.3,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-2.7B",
+        "parametersB": 2.7,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-6.7B",
+        "parametersB": 6.7,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-13B",
+        "parametersB": 13.0,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-30B",
+        "parametersB": 30.0,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-66B",
+        "parametersB": 66.0,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      },
+      {
+        "name": "OPT-175B",
+        "parametersB": 175.0,
+        "featured": true,
+        "report": "https://arxiv.org/abs/2205.01068",
+        "pdf": "https://arxiv.org/pdf/2205.01068"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama",
+    "date": "2023-02-24",
+    "dateBasis": "Release date",
+    "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/",
+    "models": [
+      {
+        "name": "LLaMA 7B",
+        "parametersB": 6.7,
+        "entry": "llama",
+        "report": "https://arxiv.org/abs/2302.13971",
+        "pdf": "https://arxiv.org/pdf/2302.13971",
+        "reportTitle": "LLaMA: Open and Efficient Foundation Language Models"
+      },
+      {
+        "name": "LLaMA 13B",
+        "parametersB": 13.0,
+        "report": "https://arxiv.org/abs/2302.13971",
+        "pdf": "https://arxiv.org/pdf/2302.13971"
+      },
+      {
+        "name": "LLaMA 33B",
+        "parametersB": 32.5,
+        "report": "https://arxiv.org/abs/2302.13971",
+        "pdf": "https://arxiv.org/pdf/2302.13971"
+      },
+      {
+        "name": "LLaMA 65B",
+        "parametersB": 65.2,
+        "featured": true,
+        "report": "https://arxiv.org/abs/2302.13971",
+        "pdf": "https://arxiv.org/pdf/2302.13971"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 2",
+    "date": "2023-07-18",
+    "dateBasis": "Release date",
+    "url": "https://arxiv.org/abs/2307.09288",
+    "models": [
+      {
+        "name": "Llama 2 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2307.09288",
+        "pdf": "https://arxiv.org/pdf/2307.09288"
+      },
+      {
+        "name": "Llama 2 13B",
+        "parametersB": 13.0,
+        "report": "https://arxiv.org/abs/2307.09288",
+        "pdf": "https://arxiv.org/pdf/2307.09288"
+      },
+      {
+        "name": "Llama 2 70B",
+        "parametersB": 70.0,
+        "report": "https://arxiv.org/abs/2307.09288",
+        "pdf": "https://arxiv.org/pdf/2307.09288"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Code Llama",
+    "date": "2023-08-24",
+    "dateBasis": "Release date",
+    "url": "https://arxiv.org/abs/2308.12950",
+    "models": [
+      {
+        "name": "Code Llama 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2308.12950",
+        "pdf": "https://arxiv.org/pdf/2308.12950"
+      },
+      {
+        "name": "Code Llama 13B",
+        "parametersB": 13.0,
+        "report": "https://arxiv.org/abs/2308.12950",
+        "pdf": "https://arxiv.org/pdf/2308.12950"
+      },
+      {
+        "name": "Code Llama 34B",
+        "parametersB": 34.0,
+        "report": "https://arxiv.org/abs/2308.12950",
+        "pdf": "https://arxiv.org/pdf/2308.12950"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Code Llama",
+    "date": "2024-01",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/codellama/CodeLlama-70b-hf",
+    "models": [
+      {
+        "name": "Code Llama 70B",
+        "parametersB": 70.0,
+        "report": "https://arxiv.org/abs/2308.12950",
+        "pdf": "https://arxiv.org/pdf/2308.12950"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 3",
+    "date": "2024-04-18",
+    "dateBasis": "Release date",
+    "url": "https://ai.meta.com/blog/meta-llama-3/",
+    "models": [
+      {
+        "name": "Llama 3 8B",
+        "parametersB": 8.0
+      },
+      {
+        "name": "Llama 3 70B",
+        "parametersB": 70.0
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 3.1",
+    "date": "2024-07-23",
+    "dateBasis": "Release date",
+    "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+    "models": [
+      {
+        "name": "Llama 3.1 8B",
+        "parametersB": 8.0,
+        "report": "https://arxiv.org/abs/2407.21783",
+        "pdf": "https://arxiv.org/pdf/2407.21783"
+      },
+      {
+        "name": "Llama 3.1 70B",
+        "parametersB": 70.0,
+        "report": "https://arxiv.org/abs/2407.21783",
+        "pdf": "https://arxiv.org/pdf/2407.21783"
+      },
+      {
+        "name": "Llama 3.1 405B",
+        "parametersB": 405.0,
+        "entry": "llama3",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2407.21783",
+        "pdf": "https://arxiv.org/pdf/2407.21783",
+        "reportTitle": "The Llama 3 Herd of Models"
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 3.2",
+    "date": "2024-09-25",
+    "dateBasis": "Release date",
+    "url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+    "models": [
+      {
+        "name": "Llama 3.2 1B",
+        "parametersB": 1.0
+      },
+      {
+        "name": "Llama 3.2 3B",
+        "parametersB": 3.0
+      },
+      {
+        "name": "Llama 3.2 11B Vision",
+        "parametersB": 11.0,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      },
+      {
+        "name": "Llama 3.2 90B Vision",
+        "parametersB": 90.0,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 3.3",
+    "date": "2024-12-06",
+    "dateBasis": "Release date",
+    "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+    "models": [
+      {
+        "name": "Llama 3.3 70B",
+        "parametersB": 70.0
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Llama 4",
+    "date": "2025-04-05",
+    "dateBasis": "Release date",
+    "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+    "models": [
+      {
+        "name": "Llama 4 Scout",
+        "parametersB": 109.0,
+        "activeB": 17.0,
+        "entry": "llama4",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "sizeUrl": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+      },
+      {
+        "name": "Llama 4 Maverick",
+        "parametersB": 400.0,
+        "activeB": 17.0,
+        "entry": "llama4",
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "sizeUrl": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "id": "minimax-m4",
+  "title": "MiniMax-M4",
+  "subtitle": "A multimodal mixture-of-experts release",
+  "track": "LLM",
+  "date": "2026-12",
+  "summary": "MiniMax reports 2.74T total parameters and 66B active per token for its multimodal M4 model.",
+  "sections": [
+    {
+      "heading": "Read the release specification",
+      "body": "The launch describes a model that accepts multimodal input and supports a one-million-token context. Its advertised model sizes separate stored parameters and active parameters."
+    },
+    {
+      "heading": "Separate disclosure from access",
+      "body": "A provider specification can establish a model size even when weights are available only through a hosted API. The entry links the provider’s original specifications so both details can be checked independently."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MiniMax M4 Model Specifications",
+      "url": "https://code.minimax.io/tools/minimax-m4",
+      "locator": "Model architecture or specifications and the parameter-count discussion."
+    }
+  ],
+  "prereqs": [
+    "moe"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "gpt-oss",
+  "title": "gpt-oss",
+  "subtitle": "Sparse open-weight reasoning models",
+  "track": "LLM",
+  "date": "2025-08",
+  "summary": "gpt-oss offers two open-weight sparse models with published total and per-token active parameter counts.",
+  "sections": [
+    {
+      "heading": "Sparse expert routing",
+      "body": "Both model sizes use sparse mixture-of-experts layers. The larger checkpoint has 116.8 billion total parameters and activates about 5.1 billion per token. The smaller has 20.9 billion total and 3.6 billion active, including shared computation."
+    },
+    {
+      "heading": "Read the parameter table",
+      "body": "Totals describe the weights a deployment may need to store. Active weights estimate how much of the parameter bank contributes to one token. The report gives both figures and documents how the expert weights are stored."
+    }
+  ],
+  "sources": [
+    {
+      "title": "gpt-oss Model Card",
+      "url": "https://deploymentsafety.openai.com/gpt-oss/architecture",
+      "locator": "Model architecture or specifications and the parameter-count discussion.",
+      "pdf": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf"
+    }
+  ],
+  "prereqs": [
+    "moe",
+    "deepseek-r1"
+  ]
+}

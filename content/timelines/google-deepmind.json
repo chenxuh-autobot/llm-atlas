@@ -1,0 +1,251 @@
+[
+  {
+    "organization": "Google DeepMind",
+    "family": "Gopher",
+    "date": "2021-12-08",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2112.11446",
+    "models": [
+      {
+        "name": "Gopher 280B",
+        "parametersB": 280.0,
+        "report": "https://arxiv.org/abs/2112.11446",
+        "pdf": "https://arxiv.org/pdf/2112.11446"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Chinchilla",
+    "date": "2022-03-29",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2203.15556",
+    "models": [
+      {
+        "name": "Chinchilla 70B",
+        "parametersB": 70.0,
+        "entry": "chinchilla",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2203.15556",
+        "pdf": "https://arxiv.org/pdf/2203.15556",
+        "reportTitle": "Training Compute-Optimal Large Language Models"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemini",
+    "date": "2023-12-06",
+    "dateBasis": "Announcement date",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/",
+    "models": [
+      {
+        "name": "Gemini 1.0 Nano-1",
+        "parametersB": 1.8,
+        "report": "https://arxiv.org/abs/2312.11805",
+        "pdf": "https://arxiv.org/pdf/2312.11805",
+        "note": "Nano model sizes are reported in the Gemini 1.0 technical report."
+      },
+      {
+        "name": "Gemini 1.0 Nano-2",
+        "parametersB": 3.25,
+        "report": "https://arxiv.org/abs/2312.11805",
+        "pdf": "https://arxiv.org/pdf/2312.11805",
+        "note": "Nano model sizes are reported in the Gemini 1.0 technical report."
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma",
+    "date": "2024-02-21",
+    "dateBasis": "Release date",
+    "url": "https://blog.google/technology/developers/gemma-open-models/",
+    "models": [
+      {
+        "name": "Gemma 2B",
+        "parametersB": 2.0,
+        "report": "https://arxiv.org/abs/2403.08295",
+        "pdf": "https://arxiv.org/pdf/2403.08295"
+      },
+      {
+        "name": "Gemma 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2403.08295",
+        "pdf": "https://arxiv.org/pdf/2403.08295"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 2",
+    "date": "2024-06-27",
+    "dateBasis": "Release date",
+    "url": "https://blog.google/technology/developers/google-gemma-2/",
+    "models": [
+      {
+        "name": "Gemma 2 9B",
+        "parametersB": 9.0,
+        "report": "https://arxiv.org/abs/2408.00118",
+        "pdf": "https://arxiv.org/pdf/2408.00118"
+      },
+      {
+        "name": "Gemma 2 27B",
+        "parametersB": 27.0,
+        "report": "https://arxiv.org/abs/2408.00118",
+        "pdf": "https://arxiv.org/pdf/2408.00118"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 2",
+    "date": "2024-07-31",
+    "dateBasis": "Release date",
+    "url": "https://developers.googleblog.com/en/smaller-safer-more-transparent-advancing-responsible-ai-with-gemma/",
+    "models": [
+      {
+        "name": "Gemma 2 2B",
+        "parametersB": 2.0,
+        "report": "https://arxiv.org/abs/2408.00118",
+        "pdf": "https://arxiv.org/pdf/2408.00118"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 3",
+    "date": "2025-03-12",
+    "dateBasis": "Release date",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+    "models": [
+      {
+        "name": "Gemma 3 1B",
+        "parametersB": 1.0,
+        "report": "https://arxiv.org/abs/2503.19786",
+        "pdf": "https://arxiv.org/pdf/2503.19786"
+      },
+      {
+        "name": "Gemma 3 4B",
+        "parametersB": 4.0,
+        "report": "https://arxiv.org/abs/2503.19786",
+        "pdf": "https://arxiv.org/pdf/2503.19786"
+      },
+      {
+        "name": "Gemma 3 12B",
+        "parametersB": 12.0,
+        "report": "https://arxiv.org/abs/2503.19786",
+        "pdf": "https://arxiv.org/pdf/2503.19786"
+      },
+      {
+        "name": "Gemma 3 27B",
+        "parametersB": 27.0,
+        "report": "https://arxiv.org/abs/2503.19786",
+        "pdf": "https://arxiv.org/pdf/2503.19786"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 3",
+    "date": "2025-08-14",
+    "dateBasis": "Release date",
+    "url": "https://developers.googleblog.com/en/introducing-gemma-3-270m/",
+    "models": [
+      {
+        "name": "Gemma 3 270M",
+        "parametersB": 0.27,
+        "report": "https://arxiv.org/abs/2503.19786",
+        "pdf": "https://arxiv.org/pdf/2503.19786"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 4",
+    "date": "2026-04-02",
+    "dateBasis": "Release date",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+    "models": [
+      {
+        "name": "Gemma 4 26B-A4B",
+        "parametersB": 26.0,
+        "activeB": 3.8,
+        "entry": "gemma4",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://arxiv.org/abs/2607.02770",
+        "pdf": "https://arxiv.org/pdf/2607.02770",
+        "reportTitle": "Gemma 4 Technical Report",
+        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+      },
+      {
+        "name": "Gemma 4 31B",
+        "parametersB": 31.0,
+        "entry": "gemma4",
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://arxiv.org/abs/2607.02770",
+        "pdf": "https://arxiv.org/pdf/2607.02770",
+        "reportTitle": "Gemma 4 Technical Report",
+        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 4",
+    "date": "2026-04-02",
+    "dateBasis": "Release date",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+    "models": [
+      {
+        "name": "Gemma 4 E2B",
+        "parametersB": 2.3,
+        "entry": "gemma4",
+        "note": "The chart uses the architecture size in the technical report. The E label denotes effective size, and checkpoint tensor counts can include additional components.",
+        "report": "https://arxiv.org/abs/2607.02770",
+        "pdf": "https://arxiv.org/pdf/2607.02770",
+        "reportTitle": "Gemma 4 Technical Report",
+        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+      },
+      {
+        "name": "Gemma 4 E4B",
+        "parametersB": 4.5,
+        "entry": "gemma4",
+        "note": "The chart uses the architecture size in the technical report. The E label denotes effective size, and checkpoint tensor counts can include additional components.",
+        "report": "https://arxiv.org/abs/2607.02770",
+        "pdf": "https://arxiv.org/pdf/2607.02770",
+        "reportTitle": "Gemma 4 Technical Report",
+        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Gemma 4",
+    "date": "2026-06",
+    "dateBasis": "Release month",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/",
+    "models": [
+      {
+        "name": "Gemma 4 12B Unified",
+        "parametersB": 12.0,
+        "entry": "gemma4",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://arxiv.org/abs/2607.02770",
+        "pdf": "https://arxiv.org/pdf/2607.02770",
+        "reportTitle": "Gemma 4 Technical Report",
+        "sizeUrl": "https://arxiv.org/abs/2607.02770"
+      }
+    ]
+  }
+]

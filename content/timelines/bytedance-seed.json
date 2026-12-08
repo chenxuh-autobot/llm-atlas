@@ -1,0 +1,27 @@
+[
+  {
+    "organization": "ByteDance Seed",
+    "family": "Seed-OSS",
+    "date": "2025-08-21",
+    "dateBasis": "Release date",
+    "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release",
+    "models": [
+      {
+        "name": "Seed-OSS-36B Base (with synthetic data)",
+        "parametersB": 36.0,
+        "entry": "seed-oss"
+      },
+      {
+        "name": "Seed-OSS-36B Base (without synthetic data)",
+        "parametersB": 36,
+        "entry": "seed-oss"
+      },
+      {
+        "name": "Seed-OSS-36B Instruct",
+        "parametersB": 36.0,
+        "entry": "seed-oss",
+        "featured": true
+      }
+    ]
+  }
+]

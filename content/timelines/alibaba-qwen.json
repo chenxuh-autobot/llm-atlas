@@ -1,0 +1,617 @@
+[
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen",
+    "date": "2023-08-03",
+    "dateBasis": "Release date",
+    "url": "https://github.com/QwenLM/Qwen",
+    "models": [
+      {
+        "name": "Qwen-7B",
+        "parametersB": 7.7,
+        "report": "https://arxiv.org/abs/2309.16609",
+        "pdf": "https://arxiv.org/pdf/2309.16609"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen",
+    "date": "2023-09-25",
+    "dateBasis": "Release date",
+    "url": "https://github.com/QwenLM/Qwen",
+    "models": [
+      {
+        "name": "Qwen-14B",
+        "parametersB": 14.2,
+        "report": "https://arxiv.org/abs/2309.16609",
+        "pdf": "https://arxiv.org/pdf/2309.16609"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen",
+    "date": "2023-11-30",
+    "dateBasis": "Release date",
+    "url": "https://github.com/QwenLM/Qwen",
+    "models": [
+      {
+        "name": "Qwen-1.8B",
+        "parametersB": 1.8,
+        "report": "https://arxiv.org/abs/2309.16609",
+        "pdf": "https://arxiv.org/pdf/2309.16609"
+      },
+      {
+        "name": "Qwen-72B",
+        "parametersB": 72.0,
+        "report": "https://arxiv.org/abs/2309.16609",
+        "pdf": "https://arxiv.org/pdf/2309.16609"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen1.5",
+    "date": "2024-02",
+    "dateBasis": "Release month",
+    "url": "https://qwenlm.github.io/blog/qwen1.5/",
+    "models": [
+      {
+        "name": "Qwen1.5-0.5B",
+        "parametersB": 0.5
+      },
+      {
+        "name": "Qwen1.5-1.8B",
+        "parametersB": 1.8
+      },
+      {
+        "name": "Qwen1.5-4B",
+        "parametersB": 4.0
+      },
+      {
+        "name": "Qwen1.5-7B",
+        "parametersB": 7.0
+      },
+      {
+        "name": "Qwen1.5-14B",
+        "parametersB": 14.0
+      },
+      {
+        "name": "Qwen1.5-72B",
+        "parametersB": 72.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen1.5",
+    "date": "2024-03-28",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen-moe/",
+    "models": [
+      {
+        "name": "Qwen1.5-MoE-A2.7B",
+        "parametersB": 14.3,
+        "activeB": 2.7
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen1.5",
+    "date": "2024-04",
+    "dateBasis": "Release month",
+    "url": "https://qwenlm.github.io/blog/qwen1.5-32b/",
+    "models": [
+      {
+        "name": "Qwen1.5-32B",
+        "parametersB": 32.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen1.5",
+    "date": "2024-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/Qwen/Qwen1.5-110B",
+    "models": [
+      {
+        "name": "Qwen1.5-110B",
+        "parametersB": 110.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2",
+    "date": "2024-06-07",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2/",
+    "models": [
+      {
+        "name": "Qwen2-0.5B",
+        "parametersB": 0.5,
+        "report": "https://arxiv.org/abs/2407.10671",
+        "pdf": "https://arxiv.org/pdf/2407.10671"
+      },
+      {
+        "name": "Qwen2-1.5B",
+        "parametersB": 1.5,
+        "report": "https://arxiv.org/abs/2407.10671",
+        "pdf": "https://arxiv.org/pdf/2407.10671"
+      },
+      {
+        "name": "Qwen2-7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2407.10671",
+        "pdf": "https://arxiv.org/pdf/2407.10671"
+      },
+      {
+        "name": "Qwen2-57B-A14B",
+        "parametersB": 57.0,
+        "activeB": 14.0,
+        "report": "https://arxiv.org/abs/2407.10671",
+        "pdf": "https://arxiv.org/pdf/2407.10671"
+      },
+      {
+        "name": "Qwen2-72B",
+        "parametersB": 72.0,
+        "report": "https://arxiv.org/abs/2407.10671",
+        "pdf": "https://arxiv.org/pdf/2407.10671"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5",
+    "date": "2024-09-19",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2.5/",
+    "models": [
+      {
+        "name": "Qwen2.5-0.5B",
+        "parametersB": 0.5,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-1.5B",
+        "parametersB": 1.5,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-3B",
+        "parametersB": 3.0,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-14B",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-32B",
+        "parametersB": 32.0,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      },
+      {
+        "name": "Qwen2.5-72B",
+        "parametersB": 72.0,
+        "report": "https://arxiv.org/abs/2412.15115",
+        "pdf": "https://arxiv.org/pdf/2412.15115"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5-Math",
+    "date": "2024-09-19",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2.5/",
+    "models": [
+      {
+        "name": "Qwen2.5-Math-1.5B",
+        "parametersB": 1.5,
+        "report": "https://arxiv.org/abs/2409.12122",
+        "pdf": "https://arxiv.org/pdf/2409.12122"
+      },
+      {
+        "name": "Qwen2.5-Math-7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2409.12122",
+        "pdf": "https://arxiv.org/pdf/2409.12122"
+      },
+      {
+        "name": "Qwen2.5-Math-72B",
+        "parametersB": 72.0,
+        "report": "https://arxiv.org/abs/2409.12122",
+        "pdf": "https://arxiv.org/pdf/2409.12122"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5-Coder",
+    "date": "2024-09-19",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2.5/",
+    "models": [
+      {
+        "name": "Qwen2.5-Coder-1.5B",
+        "parametersB": 1.5,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      },
+      {
+        "name": "Qwen2.5-Coder-7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "QwQ",
+    "date": "2024-11",
+    "dateBasis": "Release month",
+    "url": "https://qwenlm.github.io/blog/qwq-32b-preview/",
+    "models": [
+      {
+        "name": "QwQ-32B-Preview",
+        "parametersB": 32.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5-Coder",
+    "date": "2024-11-12",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
+    "models": [
+      {
+        "name": "Qwen2.5-Coder-0.5B",
+        "parametersB": 0.5,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      },
+      {
+        "name": "Qwen2.5-Coder-3B",
+        "parametersB": 3.0,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      },
+      {
+        "name": "Qwen2.5-Coder-14B",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      },
+      {
+        "name": "Qwen2.5-Coder-32B",
+        "parametersB": 32.0,
+        "report": "https://arxiv.org/abs/2409.12186",
+        "pdf": "https://arxiv.org/pdf/2409.12186"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5-1M",
+    "date": "2025-01-27",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen2.5-1m/",
+    "models": [
+      {
+        "name": "Qwen2.5-7B-Instruct-1M",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2501.15383",
+        "pdf": "https://arxiv.org/pdf/2501.15383"
+      },
+      {
+        "name": "Qwen2.5-14B-Instruct-1M",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2501.15383",
+        "pdf": "https://arxiv.org/pdf/2501.15383"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "QwQ",
+    "date": "2025-03-06",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwq-32b/",
+    "models": [
+      {
+        "name": "QwQ-32B",
+        "parametersB": 32.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3",
+    "date": "2025-04-29",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen3/",
+    "models": [
+      {
+        "name": "Qwen3-0.6B",
+        "parametersB": 0.6,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-1.7B",
+        "parametersB": 1.7,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-4B",
+        "parametersB": 4.0,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-8B",
+        "parametersB": 8.0,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-14B",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-32B",
+        "parametersB": 32.0,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-30B-A3B",
+        "parametersB": 30.0,
+        "activeB": 3.0,
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388"
+      },
+      {
+        "name": "Qwen3-235B-A22B",
+        "parametersB": 235.0,
+        "activeB": 22.0,
+        "entry": "qwen3",
+        "report": "https://arxiv.org/abs/2505.09388",
+        "pdf": "https://arxiv.org/pdf/2505.09388",
+        "reportTitle": "Qwen3 Technical Report"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3-Coder",
+    "date": "2025-07-23",
+    "dateBasis": "Release date",
+    "url": "https://qwenlm.github.io/blog/qwen3-coder/",
+    "models": [
+      {
+        "name": "Qwen3-Coder-480B-A35B",
+        "parametersB": 480.0,
+        "activeB": 35.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3-Coder",
+    "date": "2025-08",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "models": [
+      {
+        "name": "Qwen3-Coder-30B-A3B",
+        "parametersB": 30.0,
+        "activeB": 3.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3-Next",
+    "date": "2025-09-11",
+    "dateBasis": "Release date",
+    "url": "https://qwen.ai/blog?id=qwen3-next",
+    "models": [
+      {
+        "name": "Qwen3-Next-80B-A3B",
+        "parametersB": 80.0,
+        "activeB": 3.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3-Coder",
+    "date": "2026-02",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+    "models": [
+      {
+        "name": "Qwen3-Coder-Next",
+        "parametersB": 80.0,
+        "activeB": 3.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.5",
+    "date": "2026-02",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/collections/Qwen/qwen35",
+    "models": [
+      {
+        "name": "Qwen3.5-122B-A10B",
+        "parametersB": 122.0,
+        "activeB": 10.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+      },
+      {
+        "name": "Qwen3.5-35B-A3B",
+        "parametersB": 35.0,
+        "activeB": 3.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+      },
+      {
+        "name": "Qwen3.5-27B",
+        "parametersB": 27.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-27B"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.5",
+    "date": "2026-02-16",
+    "dateBasis": "Release date",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+    "models": [
+      {
+        "name": "Qwen3.5-397B-A17B",
+        "parametersB": 397.0,
+        "activeB": 17.0,
+        "entry": "qwen3-5",
+        "featured": true
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.5",
+    "date": "2026-03",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/collections/Qwen/qwen35",
+    "models": [
+      {
+        "name": "Qwen3.5-0.8B",
+        "parametersB": 0.8,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+      },
+      {
+        "name": "Qwen3.5-2B",
+        "parametersB": 2.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-2B"
+      },
+      {
+        "name": "Qwen3.5-4B",
+        "parametersB": 4.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-4B"
+      },
+      {
+        "name": "Qwen3.5-9B",
+        "parametersB": 9.0,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.5-9B"
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.6",
+    "date": "2026-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "models": [
+      {
+        "name": "Qwen3.6-35B-A3B",
+        "parametersB": 35.0,
+        "activeB": 3.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.6",
+    "date": "2026-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "models": [
+      {
+        "name": "Qwen3.6-27B",
+        "parametersB": 27.0
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.8",
+    "date": "2026-08",
+    "dateBasis": "Release month",
+    "url": "https://qwen.ai/blog?id=qwen3.8",
+    "models": [
+      {
+        "name": "Qwen3.8-Max",
+        "parametersB": 2400.0,
+        "activeB": 95.0,
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.8",
+    "date": "2026-08-05",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "models": [
+      {
+        "name": "Qwen3.8-27B",
+        "parametersB": 27.8,
+        "sizeUrl": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B?expand=safetensors",
+        "note": "The provider checkpoint contains 27,781,427,952 stored parameter elements. The date is the repository creation date in the registry.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen3.8",
+    "date": "2026-08-24",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "models": [
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "parametersB": 180.0,
+        "sizeUrl": "https://huggingface.co/api/models/Qwen/Qwen3.8-Flash-Next?expand=safetensors",
+        "note": "The provider checkpoint contains 179,999,981,459 stored parameter elements. The date is the repository creation date in the registry.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  }
+]

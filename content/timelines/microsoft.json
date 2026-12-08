@@ -1,0 +1,216 @@
+[
+  {
+    "organization": "Microsoft",
+    "family": "Phi",
+    "date": "2023-06",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2306.11644",
+    "models": [
+      {
+        "name": "Phi-1",
+        "parametersB": 1.3,
+        "report": "https://arxiv.org/abs/2306.11644",
+        "pdf": "https://arxiv.org/pdf/2306.11644"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi",
+    "date": "2023-09",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2309.05463",
+    "models": [
+      {
+        "name": "Phi-1.5",
+        "parametersB": 1.3,
+        "report": "https://arxiv.org/abs/2309.05463",
+        "pdf": "https://arxiv.org/pdf/2309.05463"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi",
+    "date": "2023-12-12",
+    "dateBasis": "Release date",
+    "url": "https://huggingface.co/microsoft/phi-2",
+    "models": [
+      {
+        "name": "Phi-2",
+        "parametersB": 2.7
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-3",
+    "date": "2024-04",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2404.14219",
+    "models": [
+      {
+        "name": "Phi-3 Mini",
+        "parametersB": 3.8,
+        "report": "https://arxiv.org/abs/2404.14219",
+        "pdf": "https://arxiv.org/pdf/2404.14219"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-3",
+    "date": "2024-05-21",
+    "dateBasis": "Release date",
+    "url": "https://azure.microsoft.com/en-us/blog/new-models-added-to-the-phi-3-family-available-on-microsoft-azure/",
+    "models": [
+      {
+        "name": "Phi-3 Small",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2404.14219",
+        "pdf": "https://arxiv.org/pdf/2404.14219"
+      },
+      {
+        "name": "Phi-3 Medium",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2404.14219",
+        "pdf": "https://arxiv.org/pdf/2404.14219"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-3.5",
+    "date": "2024-08-16",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+    "models": [
+      {
+        "name": "Phi-3.5-mini-instruct",
+        "parametersB": 3.82,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-3.5-mini-instruct?expand=safetensors",
+        "note": "The provider checkpoint contains 3,821,079,552 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-3.5",
+    "date": "2024-08-16",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct",
+    "models": [
+      {
+        "name": "Phi-3.5-vision-instruct",
+        "parametersB": 4.15,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct?expand=safetensors",
+        "note": "The provider checkpoint contains 4,146,621,440 stored parameter elements. The date is the repository creation date in the registry.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-3.5",
+    "date": "2024-08-17",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct",
+    "models": [
+      {
+        "name": "Phi-3.5-MoE-instruct",
+        "parametersB": 41.9,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-3.5-MoE-instruct?expand=safetensors",
+        "note": "The provider checkpoint contains 41,873,153,344 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-4",
+    "date": "2024-12",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2412.08905",
+    "models": [
+      {
+        "name": "Phi-4",
+        "parametersB": 14.0,
+        "report": "https://arxiv.org/abs/2412.08905",
+        "pdf": "https://arxiv.org/pdf/2412.08905"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-4",
+    "date": "2025-02",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+    "models": [
+      {
+        "name": "Phi-4 Mini",
+        "parametersB": 3.8,
+        "report": "https://arxiv.org/abs/2503.01743",
+        "pdf": "https://arxiv.org/pdf/2503.01743"
+      },
+      {
+        "name": "Phi-4 Multimodal",
+        "parametersB": 5.6,
+        "report": "https://arxiv.org/abs/2503.01743",
+        "pdf": "https://arxiv.org/pdf/2503.01743",
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-4 reasoning",
+    "date": "2025-04-17",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-4-reasoning-plus",
+    "models": [
+      {
+        "name": "Phi-4-reasoning-plus",
+        "parametersB": 14.7,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning-plus?expand=safetensors",
+        "note": "The provider checkpoint contains 14,659,507,200 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-4 reasoning",
+    "date": "2025-04-29",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-4-mini-reasoning",
+    "models": [
+      {
+        "name": "Phi-4-mini-reasoning",
+        "parametersB": 3.84,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-4-mini-reasoning?expand=safetensors",
+        "note": "The provider checkpoint contains 3,836,021,760 stored parameter elements. The date is the repository creation date in the registry."
+      }
+    ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Phi-4 reasoning",
+    "date": "2026-01-23",
+    "dateBasis": "Checkpoint repository date",
+    "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
+    "models": [
+      {
+        "name": "Phi-4-reasoning-vision-15B",
+        "parametersB": 15.1,
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning-vision-15B?expand=safetensors",
+        "note": "The provider checkpoint contains 15,119,518,144 stored parameter elements. The date is the repository creation date in the registry.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  }
+]

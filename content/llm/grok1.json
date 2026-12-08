@@ -1,0 +1,28 @@
+{
+  "id": "grok1",
+  "title": "Grok-1",
+  "subtitle": "A 314B sparse language model",
+  "track": "LLM",
+  "date": "2024-03",
+  "summary": "xAI published a 314B open-weight mixture-of-experts base model with sparse activation.",
+  "sections": [
+    {
+      "heading": "Read the open release",
+      "body": "The released Grok-1 checkpoint is the raw base model. xAI reports 314 billion total parameters and says approximately one quarter of its weights are active on one token."
+    },
+    {
+      "heading": "Match the exact artifact",
+      "body": "The chart uses the date xAI released the checkpoint and architecture. A deployed assistant and its raw pretrained checkpoint can have different behavior after instruction tuning."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open Release of Grok-1",
+      "url": "https://x.ai/news/grok-os",
+      "locator": "Model architecture or specifications and the parameter-count discussion."
+    }
+  ],
+  "prereqs": [
+    "moe"
+  ]
+}

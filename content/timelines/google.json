@@ -1,0 +1,129 @@
+[
+  {
+    "organization": "Google",
+    "family": "BERT",
+    "date": "2018-10-11",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "models": [
+      {
+        "name": "BERT-Base",
+        "parametersB": 0.11,
+        "report": "https://arxiv.org/abs/1810.04805",
+        "pdf": "https://arxiv.org/pdf/1810.04805"
+      },
+      {
+        "name": "BERT-Large",
+        "parametersB": 0.34,
+        "entry": "bert",
+        "featured": true,
+        "report": "https://arxiv.org/abs/1810.04805",
+        "pdf": "https://arxiv.org/pdf/1810.04805",
+        "reportTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      }
+    ]
+  },
+  {
+    "organization": "Google",
+    "family": "T5",
+    "date": "2019-10-23",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/1910.10683",
+    "models": [
+      {
+        "name": "T5-Small",
+        "parametersB": 0.06,
+        "report": "https://arxiv.org/abs/1910.10683",
+        "pdf": "https://arxiv.org/pdf/1910.10683"
+      },
+      {
+        "name": "T5-Base",
+        "parametersB": 0.22,
+        "report": "https://arxiv.org/abs/1910.10683",
+        "pdf": "https://arxiv.org/pdf/1910.10683"
+      },
+      {
+        "name": "T5-Large",
+        "parametersB": 0.77,
+        "report": "https://arxiv.org/abs/1910.10683",
+        "pdf": "https://arxiv.org/pdf/1910.10683"
+      },
+      {
+        "name": "T5-3B",
+        "parametersB": 3.0,
+        "report": "https://arxiv.org/abs/1910.10683",
+        "pdf": "https://arxiv.org/pdf/1910.10683"
+      },
+      {
+        "name": "T5-11B",
+        "parametersB": 11.0,
+        "entry": "t5",
+        "report": "https://arxiv.org/abs/1910.10683",
+        "pdf": "https://arxiv.org/pdf/1910.10683",
+        "reportTitle": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+      }
+    ]
+  },
+  {
+    "organization": "Google",
+    "family": "Switch Transformer",
+    "date": "2021-01-11",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2101.03961",
+    "models": [
+      {
+        "name": "Switch-C",
+        "parametersB": 1600.0,
+        "entry": "switch",
+        "report": "https://arxiv.org/abs/2101.03961",
+        "pdf": "https://arxiv.org/pdf/2101.03961",
+        "reportTitle": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+      }
+    ]
+  },
+  {
+    "organization": "Google",
+    "family": "LaMDA",
+    "date": "2022-01-20",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2201.08239",
+    "models": [
+      {
+        "name": "LaMDA 137B",
+        "parametersB": 137.0,
+        "report": "https://arxiv.org/abs/2201.08239",
+        "pdf": "https://arxiv.org/pdf/2201.08239"
+      }
+    ]
+  },
+  {
+    "organization": "Google",
+    "family": "PaLM",
+    "date": "2022-04-05",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2204.02311",
+    "models": [
+      {
+        "name": "PaLM 8B",
+        "parametersB": 8.0,
+        "report": "https://arxiv.org/abs/2204.02311",
+        "pdf": "https://arxiv.org/pdf/2204.02311"
+      },
+      {
+        "name": "PaLM 62B",
+        "parametersB": 62.0,
+        "report": "https://arxiv.org/abs/2204.02311",
+        "pdf": "https://arxiv.org/pdf/2204.02311"
+      },
+      {
+        "name": "PaLM 540B",
+        "parametersB": 540.0,
+        "entry": "palm",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2204.02311",
+        "pdf": "https://arxiv.org/pdf/2204.02311",
+        "reportTitle": "PaLM: Scaling Language Modeling with Pathways"
+      }
+    ]
+  }
+]

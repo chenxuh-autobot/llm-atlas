@@ -1,0 +1,18 @@
+[
+  {
+    "organization": "BigScience",
+    "family": "BLOOM",
+    "date": "2022-07",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/bigscience/bloom",
+    "models": [
+      {
+        "name": "BLOOM 176B",
+        "parametersB": 176.0,
+        "featured": true,
+        "report": "https://arxiv.org/abs/2211.05100",
+        "pdf": "https://arxiv.org/pdf/2211.05100"
+      }
+    ]
+  }
+]

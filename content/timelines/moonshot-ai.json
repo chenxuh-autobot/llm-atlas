@@ -1,0 +1,202 @@
+[
+  {
+    "organization": "Moonshot AI",
+    "family": "Moonlight",
+    "date": "2025-02",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2502.16982",
+    "models": [
+      {
+        "name": "Moonlight-16B-A3B",
+        "parametersB": 16.0,
+        "activeB": 3.0,
+        "report": "https://arxiv.org/abs/2502.16982",
+        "pdf": "https://arxiv.org/pdf/2502.16982"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi Dev",
+    "date": "2025-06",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-Dev-72B",
+    "models": [
+      {
+        "name": "Kimi-Dev-72B",
+        "parametersB": 72.0
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2025-07-11",
+    "dateBasis": "Release date",
+    "url": "https://moonshotai.github.io/Kimi-K2/",
+    "models": [
+      {
+        "name": "Kimi K2 Base",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "entry": "kimi-k2",
+        "report": "https://arxiv.org/abs/2507.20534",
+        "pdf": "https://arxiv.org/pdf/2507.20534",
+        "reportTitle": "Kimi K2: Open Agentic Intelligence"
+      },
+      {
+        "name": "Kimi K2 Instruct",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "entry": "kimi-k2",
+        "report": "https://arxiv.org/abs/2507.20534",
+        "pdf": "https://arxiv.org/pdf/2507.20534",
+        "reportTitle": "Kimi K2: Open Agentic Intelligence"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2025-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905",
+    "models": [
+      {
+        "name": "Kimi K2 Instruct 0905",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "report": "https://arxiv.org/abs/2507.20534",
+        "pdf": "https://arxiv.org/pdf/2507.20534"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi Linear",
+    "date": "2025-10",
+    "dateBasis": "Paper month",
+    "url": "https://arxiv.org/abs/2510.26692",
+    "models": [
+      {
+        "name": "Kimi Linear 48B-A3B",
+        "parametersB": 48.0,
+        "activeB": 3.0,
+        "report": "https://arxiv.org/abs/2510.26692",
+        "pdf": "https://arxiv.org/pdf/2510.26692"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2025-11",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+    "models": [
+      {
+        "name": "Kimi K2 Thinking",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "report": "https://arxiv.org/abs/2507.20534",
+        "pdf": "https://arxiv.org/pdf/2507.20534"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2026-01",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2.5",
+    "models": [
+      {
+        "name": "Kimi K2.5",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://arxiv.org/abs/2602.02276",
+        "pdf": "https://arxiv.org/pdf/2602.02276"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2026-04",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+    "models": [
+      {
+        "name": "Kimi K2.6",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K2",
+    "date": "2026-06",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+    "models": [
+      {
+        "name": "Kimi K2.7 Code",
+        "parametersB": 1000.0,
+        "activeB": 32.0,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ]
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K3",
+    "date": "2026-07-16",
+    "dateBasis": "Release date",
+    "url": "https://www.kimi.com/en/blog/kimi-k3",
+    "models": [
+      {
+        "name": "Kimi K3",
+        "parametersB": 2800.0,
+        "featured": true,
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "report": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+        "pdf": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf"
+      }
+    ]
+  },
+  {
+    "organization": "Moonshot AI",
+    "family": "Kimi K3",
+    "date": "2026-11-02",
+    "dateBasis": "Release date",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+    "models": [
+      {
+        "name": "Kimi K3.1 Pro",
+        "parametersB": 2780.0,
+        "note": "The published checkpoint contains approximately 2.78 trillion parameter elements.",
+        "tracks": [
+          "LLM",
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro?expand=safetensors"
+      }
+    ]
+  }
+]

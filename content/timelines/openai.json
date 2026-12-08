@@ -1,0 +1,187 @@
+[
+  {
+    "organization": "OpenAI",
+    "family": "GPT",
+    "date": "2018-06",
+    "dateBasis": "Release month",
+    "url": "https://openai.com/index/language-unsupervised/",
+    "models": [
+      {
+        "name": "GPT-1",
+        "parametersB": 0.117,
+        "entry": "gpt1",
+        "featured": true,
+        "report": "https://openai.com/index/language-unsupervised/",
+        "pdf": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+        "reportTitle": "Improving Language Understanding by Generative Pre-Training"
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "GPT-2",
+    "date": "2019-02-14",
+    "dateBasis": "Release date",
+    "url": "https://openai.com/index/better-language-models/",
+    "models": [
+      {
+        "name": "GPT-2 Small",
+        "parametersB": 0.124,
+        "entry": "gpt2",
+        "report": "https://openai.com/index/better-language-models/",
+        "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "reportTitle": "Language Models are Unsupervised Multitask Learners",
+        "sizeUrl": "https://github.com/openai/gpt-2",
+        "note": "The parameter count follows the official GPT-2 checkpoint size labels."
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "GPT-2",
+    "date": "2019-05",
+    "dateBasis": "Release month",
+    "url": "https://openai.com/index/gpt-2-6-month-follow-up/",
+    "models": [
+      {
+        "name": "GPT-2 Medium",
+        "parametersB": 0.355,
+        "entry": "gpt2",
+        "report": "https://openai.com/index/better-language-models/",
+        "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "reportTitle": "Language Models are Unsupervised Multitask Learners",
+        "sizeUrl": "https://github.com/openai/gpt-2",
+        "note": "The parameter count follows the official GPT-2 checkpoint size labels."
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "GPT-2",
+    "date": "2019-08",
+    "dateBasis": "Release month",
+    "url": "https://openai.com/index/gpt-2-6-month-follow-up/",
+    "models": [
+      {
+        "name": "GPT-2 Large",
+        "parametersB": 0.774,
+        "entry": "gpt2",
+        "report": "https://openai.com/index/better-language-models/",
+        "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "reportTitle": "Language Models are Unsupervised Multitask Learners",
+        "sizeUrl": "https://github.com/openai/gpt-2",
+        "note": "The parameter count follows the official GPT-2 checkpoint size labels."
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "GPT-2",
+    "date": "2019-11-05",
+    "dateBasis": "Release date",
+    "url": "https://openai.com/index/gpt-2-1-5b-release/",
+    "models": [
+      {
+        "name": "GPT-2 XL",
+        "parametersB": 1.542,
+        "entry": "gpt2",
+        "featured": true,
+        "report": "https://openai.com/index/better-language-models/",
+        "pdf": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "reportTitle": "Language Models are Unsupervised Multitask Learners",
+        "sizeUrl": "https://github.com/openai/gpt-2",
+        "note": "The parameter count follows the official GPT-2 checkpoint size labels."
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "GPT-3",
+    "date": "2020-05-28",
+    "dateBasis": "Release date",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "models": [
+      {
+        "name": "GPT-3 125M",
+        "parametersB": 0.125,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 350M",
+        "parametersB": 0.35,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 760M",
+        "parametersB": 0.76,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 1.3B",
+        "parametersB": 1.3,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 2.7B",
+        "parametersB": 2.7,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 6.7B",
+        "parametersB": 6.7,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 13B",
+        "parametersB": 13.0,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165"
+      },
+      {
+        "name": "GPT-3 175B",
+        "parametersB": 175.0,
+        "entry": "gpt3",
+        "featured": true,
+        "report": "https://arxiv.org/abs/2005.14165",
+        "pdf": "https://arxiv.org/pdf/2005.14165",
+        "reportTitle": "Language Models are Few-Shot Learners"
+      }
+    ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "gpt-oss",
+    "date": "2025-08-05",
+    "dateBasis": "Release date",
+    "url": "https://openai.com/index/introducing-gpt-oss/",
+    "models": [
+      {
+        "name": "gpt-oss-20b",
+        "parametersB": 20.9,
+        "activeB": 3.6,
+        "entry": "gpt-oss",
+        "report": "https://deploymentsafety.openai.com/gpt-oss/architecture",
+        "pdf": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+        "reportTitle": "gpt-oss Model Card",
+        "sizeUrl": "https://deploymentsafety.openai.com/gpt-oss/architecture"
+      },
+      {
+        "name": "gpt-oss-120b",
+        "parametersB": 116.8,
+        "activeB": 5.1,
+        "entry": "gpt-oss",
+        "featured": true,
+        "report": "https://deploymentsafety.openai.com/gpt-oss/architecture",
+        "pdf": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+        "reportTitle": "gpt-oss Model Card",
+        "sizeUrl": "https://deploymentsafety.openai.com/gpt-oss/architecture"
+      }
+    ]
+  }
+]

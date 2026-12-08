@@ -1,0 +1,38 @@
+[
+  {
+    "organization": "Technology Innovation Institute",
+    "family": "Falcon",
+    "date": "2023-05",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/tiiuae/falcon-7b",
+    "models": [
+      {
+        "name": "Falcon 7B",
+        "parametersB": 7.0,
+        "report": "https://arxiv.org/abs/2311.16867",
+        "pdf": "https://arxiv.org/pdf/2311.16867"
+      },
+      {
+        "name": "Falcon 40B",
+        "parametersB": 40.0,
+        "report": "https://arxiv.org/abs/2311.16867",
+        "pdf": "https://arxiv.org/pdf/2311.16867"
+      }
+    ]
+  },
+  {
+    "organization": "Technology Innovation Institute",
+    "family": "Falcon",
+    "date": "2023-09",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/tiiuae/falcon-180B",
+    "models": [
+      {
+        "name": "Falcon 180B",
+        "parametersB": 180.0,
+        "report": "https://arxiv.org/abs/2311.16867",
+        "pdf": "https://arxiv.org/pdf/2311.16867"
+      }
+    ]
+  }
+]
