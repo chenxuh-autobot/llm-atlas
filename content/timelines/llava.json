@@ -1,0 +1,44 @@
+[
+  {
+    "organization": "LLaVA Team",
+    "family": "LLaVA",
+    "date": "2023-10-05",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2310.03744",
+    "models": [
+      {
+        "name": "LLaVA-1.5-13B",
+        "parametersB": 13.35,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/llava-hf/llava-1.5-13b-hf",
+        "report": "https://arxiv.org/abs/2310.03744",
+        "pdf": "https://arxiv.org/pdf/2310.03744",
+        "entry": "llava-1-5",
+        "note": "The full checkpoint combines a CLIP image encoder, an MLP connector, and Vicuna. This iteration expanded visual instruction tuning with academic VQA data."
+      }
+    ]
+  },
+  {
+    "organization": "LLaVA Team",
+    "family": "LLaVA",
+    "date": "2024-08-06",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2408.03326",
+    "models": [
+      {
+        "name": "LLaVA-OneVision-72B",
+        "parametersB": 73.18,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/llava-hf/llava-onevision-qwen2-72b-ov-hf",
+        "report": "https://arxiv.org/abs/2408.03326",
+        "pdf": "https://arxiv.org/pdf/2408.03326",
+        "entry": "llava-onevision",
+        "note": "The OneVision checkpoint combines a Qwen2-72B language model with a visual encoder and projector. Its training recipe transfers across single images, multiple images, and video."
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "organization": "Salesforce",
+    "family": "InstructBLIP",
+    "date": "2023-05-11",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2305.06500",
+    "models": [
+      {
+        "name": "InstructBLIP FlanT5-XXL",
+        "parametersB": 12.31,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xxl",
+        "report": "https://arxiv.org/abs/2305.06500",
+        "pdf": "https://arxiv.org/pdf/2305.06500",
+        "note": "An instruction-aware Q-Former selects visual features for a frozen Flan-T5 language model. The count includes the full multimodal checkpoint."
+      }
+    ]
+  }
+]

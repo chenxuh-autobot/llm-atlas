@@ -377,5 +377,46 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek-VL",
+    "date": "2024-03-08",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2403.05525",
+    "models": [
+      {
+        "name": "DeepSeek-VL-7B Chat",
+        "parametersB": 7.34,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat",
+        "report": "https://arxiv.org/abs/2403.05525",
+        "pdf": "https://arxiv.org/pdf/2403.05525",
+        "note": "The checkpoint count includes the language model and its hybrid vision encoder. The visual design handles natural images, documents, and screenshots."
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek-OCR",
+    "date": "2026-01-28",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2601.20552",
+    "models": [
+      {
+        "name": "DeepSeek-OCR-2",
+        "parametersB": 3.39,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-OCR-2",
+        "report": "https://arxiv.org/abs/2601.20552",
+        "pdf": "https://arxiv.org/pdf/2601.20552",
+        "entry": "deepseek-ocr2",
+        "note": "This document-focused VLM uses a visual encoder that reorders image tokens by context before decoding. The count covers the full published checkpoint."
+      }
+    ]
   }
 ]

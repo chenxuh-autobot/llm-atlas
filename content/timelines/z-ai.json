@@ -174,5 +174,25 @@
         ]
       }
     ]
+  },
+  {
+    "organization": "Z.ai",
+    "family": "GLM-V",
+    "date": "2025-12-08",
+    "dateBasis": "Public announcement",
+    "url": "https://z.ai/blog/glm-4.6v",
+    "models": [
+      {
+        "name": "GLM-4.6V",
+        "parametersB": 106,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/zai-org/GLM-4.6V",
+        "report": "https://z.ai/blog/glm-4.6v",
+        "reportTitle": "GLM-4.6V research announcement",
+        "note": "Z.ai describes GLM-4.6V as a 106B-class vision-language model with native tool use and document understanding."
+      }
+    ]
   }
 ]

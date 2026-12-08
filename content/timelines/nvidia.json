@@ -83,5 +83,25 @@
         "note": "NVIDIA lists this checkpoint at 3B. The April release follows the March 2026 early-access announcement. The family paper covers the original design and the model card details the N1.7 checkpoint."
       }
     ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Nemotron Omni",
+    "date": "2026-04-27",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2604.24954",
+    "models": [
+      {
+        "name": "Nemotron 3 Nano Omni",
+        "parametersB": 33.02,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+        "report": "https://arxiv.org/abs/2604.24954",
+        "pdf": "https://arxiv.org/pdf/2604.24954",
+        "note": "The reasoning checkpoint includes the 30B-class language backbone, the vision and audio encoders, and their projectors. It accepts images, video, audio, and text."
+      }
+    ]
   }
 ]

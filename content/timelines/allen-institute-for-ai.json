@@ -101,5 +101,45 @@
         "note": "The publisher lists the pretraining checkpoint at 5B. This iteration adds a continuous action expert and uses an action-centric design for faster robot control."
       }
     ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "Molmo",
+    "date": "2024-09-25",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2409.17146",
+    "models": [
+      {
+        "name": "Molmo-72B-0924",
+        "parametersB": 73.31,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/allenai/Molmo-72B-0924",
+        "report": "https://arxiv.org/abs/2409.17146",
+        "pdf": "https://arxiv.org/pdf/2409.17146",
+        "note": "The published checkpoint includes the Qwen2-72B backbone and vision components. PixMo supervision teaches the model to describe images and point to objects in pixel coordinates."
+      }
+    ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "Molmo",
+    "date": "2025-12-11",
+    "dateBasis": "Public announcement",
+    "url": "https://github.com/allenai/molmo2",
+    "models": [
+      {
+        "name": "Molmo2-8B",
+        "parametersB": 8.66,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/allenai/Molmo2-8B",
+        "report": "https://arxiv.org/abs/2601.10611",
+        "pdf": "https://arxiv.org/pdf/2601.10611",
+        "note": "Molmo2 brings point-based grounding to video, including object tracking and counting. The total covers the full 8B-class checkpoint."
+      }
+    ]
   }
 ]

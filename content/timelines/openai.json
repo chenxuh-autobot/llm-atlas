@@ -187,5 +187,26 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "OpenAI",
+    "family": "CLIP",
+    "date": "2021-02-26",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "models": [
+      {
+        "name": "CLIP ViT-L/14",
+        "parametersB": 0.428,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/openai/clip-vit-large-patch14",
+        "report": "https://arxiv.org/abs/2103.00020",
+        "pdf": "https://arxiv.org/pdf/2103.00020",
+        "entry": "clip",
+        "note": "The count covers both encoders in the published ViT-L/14 checkpoint. This contrastive precursor aligns image and text embeddings for retrieval and zero-shot classification."
+      }
+    ]
   }
 ]

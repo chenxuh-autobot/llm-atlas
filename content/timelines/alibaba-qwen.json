@@ -618,5 +618,25 @@
         ]
       }
     ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen2.5-VL",
+    "date": "2025-01-26",
+    "dateBasis": "Public announcement",
+    "url": "https://qwenlm.github.io/blog/qwen2.5-vl/",
+    "models": [
+      {
+        "name": "Qwen2.5-VL-72B-Instruct",
+        "parametersB": 73.41,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/Qwen/Qwen2.5-VL-72B-Instruct",
+        "report": "https://arxiv.org/abs/2502.13923",
+        "pdf": "https://arxiv.org/pdf/2502.13923",
+        "note": "The total includes the vision encoder. Qwen2.5-VL improves document understanding, visual grounding, and temporal localization with time-aware position encoding."
+      }
+    ]
   }
 ]

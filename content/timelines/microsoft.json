@@ -235,5 +235,25 @@
         "note": "The paper reports 2.4B total parameters for the combined vision-language model and action transformer. Its ImageAct method uses scene geometry to turn still images into motion supervision."
       }
     ]
+  },
+  {
+    "organization": "Microsoft",
+    "family": "Florence",
+    "date": "2023-11-10",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2311.06242",
+    "models": [
+      {
+        "name": "Florence-2-Large",
+        "parametersB": 0.77,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/microsoft/Florence-2-large",
+        "report": "https://arxiv.org/abs/2311.06242",
+        "pdf": "https://arxiv.org/pdf/2311.06242",
+        "note": "The paper presents the 0.77B large model. Task prompts let one encoder-decoder handle captioning, detection, grounding, and OCR."
+      }
+    ]
   }
 ]

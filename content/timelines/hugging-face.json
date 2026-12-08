@@ -1,0 +1,23 @@
+[
+  {
+    "organization": "Hugging Face",
+    "family": "SmolVLM",
+    "date": "2025-02-20",
+    "dateBasis": "Public announcement",
+    "url": "https://huggingface.co/blog/smolvlm2",
+    "models": [
+      {
+        "name": "SmolVLM2-2.2B-Instruct",
+        "parametersB": 2.25,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+        "report": "https://arxiv.org/abs/2504.05299",
+        "pdf": "https://arxiv.org/pdf/2504.05299",
+        "reportTitle": "SmolVLM family paper",
+        "note": "This compact instruction model handles images and video. The count reflects the full 2.2B-class checkpoint."
+      }
+    ]
+  }
+]

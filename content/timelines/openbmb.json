@@ -1,0 +1,41 @@
+[
+  {
+    "organization": "OpenBMB",
+    "family": "MiniCPM-V",
+    "date": "2024-08-06",
+    "dateBasis": "Public checkpoint release",
+    "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/changelog_en.md",
+    "models": [
+      {
+        "name": "MiniCPM-V 2.6",
+        "parametersB": 8.1,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6",
+        "report": "https://arxiv.org/abs/2408.01800",
+        "pdf": "https://arxiv.org/pdf/2408.01800",
+        "reportTitle": "MiniCPM-V family paper",
+        "note": "The 2.6 release brings image, multi-image, and video understanding to an approximately 8B checkpoint. The linked paper describes the MiniCPM-V family."
+      }
+    ]
+  },
+  {
+    "organization": "OpenBMB",
+    "family": "MiniCPM-V",
+    "date": "2026-10-12",
+    "dateBasis": "Public checkpoint release",
+    "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/changelog_en.md",
+    "models": [
+      {
+        "name": "MiniCPM-V 4.7-1B",
+        "parametersB": 1.55,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/openbmb/MiniCPM-V-4.7-1B",
+        "note": "The total comes from the publisher’s compact sparse checkpoint, which is designed for on-device image and video understanding."
+      }
+    ]
+  }
+]

@@ -13,12 +13,15 @@ const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g,'');
 const marks = new Map(Object.entries({
   '01.AI':'zeroone-color.svg', 'Alibaba Qwen':'qwen-color.svg', 'Allen Institute for AI':'ai2-color.svg',
   'Baidu':'baidu-color.svg', 'BigScience':'bigscience.png', 'ByteDance Seed':'bytedance-color.svg',
+  'Cohere Labs':'cohere-color.svg',
   'DeepSeek':'deepseek-color.svg', 'EleutherAI':'eleutherai.png', 'Google':'google-color.svg',
   'Google DeepMind':'deepmind-color.svg', 'Hugging Face':'huggingface-color.svg',
-  'IPEC at Shanghai AI Laboratory':'ipec.png', 'Meta':'meta-color.svg',
+  'IPEC at Shanghai AI Laboratory':'ipec.png', 'LLaVA Team':'llava-color.svg', 'Liquid AI':'liquid.svg',
+  'Meta':'meta-color.svg',
   'Microsoft':'microsoft-color.svg', 'MiniMax':'minimax-color.svg', 'Mistral AI':'mistral-color.svg',
   'Moonshot AI':'moonshot.svg', 'NVIDIA':'nvidia-color.svg', 'OpenAI':'openai.svg',
-  'Physical Intelligence':'physical-intelligence.png', 'Robbyant':'robbyant.png', 'Salesforce':'salesforce.svg',
+  'OpenBMB':'openbmb.png', 'OpenGVLab':'opengvlab.png', 'Physical Intelligence':'physical-intelligence.png',
+  'Robbyant':'robbyant.png', 'Salesforce':'salesforce.svg', 'StepFun':'stepfun-color.svg',
   'Technology Innovation Institute':'tii-color.svg', 'Tencent Hunyuan':'hunyuan-color.svg',
   'X Square Robot':'x-square-robot.png', 'Xiaomi Robotics':'xiaomi-robotics.png', 'Z.ai':'zai.svg', 'xAI':'xai.svg'
 }));

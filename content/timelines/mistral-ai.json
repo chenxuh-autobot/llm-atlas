@@ -201,5 +201,25 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "Mistral AI",
+    "family": "Pixtral",
+    "date": "2024-10-09",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2410.07073",
+    "models": [
+      {
+        "name": "Pixtral 12B",
+        "parametersB": 12.4,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://arxiv.org/html/2410.07073",
+        "report": "https://arxiv.org/abs/2410.07073",
+        "pdf": "https://arxiv.org/pdf/2410.07073",
+        "note": "Approximately 12.4B across the 12B decoder and the 400M vision encoder reported in the paper. The vision encoder accepts images at native aspect ratios."
+      }
+    ]
   }
 ]

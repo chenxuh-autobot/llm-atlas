@@ -1,0 +1,40 @@
+[
+  {
+    "organization": "StepFun",
+    "family": "Step VL",
+    "date": "2026-01-14",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2601.09668",
+    "models": [
+      {
+        "name": "Step3-VL-10B",
+        "parametersB": 10.17,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/stepfun-ai/Step3-VL-10B",
+        "report": "https://arxiv.org/abs/2601.09668",
+        "pdf": "https://arxiv.org/pdf/2601.09668",
+        "note": "The complete model pairs a visual perception encoder with a Qwen3-8B decoder. It is a compact model designed for visual reasoning."
+      }
+    ]
+  },
+  {
+    "organization": "StepFun",
+    "family": "Step VL",
+    "date": "2026-05-29",
+    "dateBasis": "Public announcement",
+    "url": "https://static.stepfun.com/blog/step-3.7-flash/",
+    "models": [
+      {
+        "name": "Step-3.7-Flash",
+        "parametersB": 198,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://github.com/stepfun-ai/Step-3.7-Flash",
+        "note": "StepFun reports approximately 198B total parameters, including a 196B sparse language backbone and a 1.8B vision encoder."
+      }
+    ]
+  }
+]

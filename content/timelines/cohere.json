@@ -1,0 +1,22 @@
+[
+  {
+    "organization": "Cohere Labs",
+    "family": "Aya Vision",
+    "date": "2025-03-04",
+    "dateBasis": "Public announcement",
+    "url": "https://docs.cohere.com/changelog/aya-vision-announcement",
+    "models": [
+      {
+        "name": "Aya Vision 32B",
+        "parametersB": 33.14,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/CohereLabs/aya-vision-32b",
+        "report": "https://arxiv.org/abs/2505.08751",
+        "pdf": "https://arxiv.org/pdf/2505.08751",
+        "note": "The full checkpoint adds a visual encoder and projector to the 32B-class language model. Aya Vision focuses on multilingual visual understanding."
+      }
+    ]
+  }
+]

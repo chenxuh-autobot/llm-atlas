@@ -149,6 +149,8 @@ The [timeline catalog](content/timelines) groups variant records by developer an
 
 VLA records show the reported model or checkpoint size. Set `parameterScope` when the source reports policy parameters and the model uses separately pretrained encoders, as in Octo and RDT.
 
+The VLM timeline starts with CLIP as a contrastive precursor. When a model name refers to its language backbone, the record identifies the full vision-language checkpoint and its parameter source.
+
 The LLM timeline also links to separate [OpenAI](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM/openai) and [Anthropic](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM/anthropic) pretraining loss charts. Their data and dates come from [OpenAI's published chart](https://openai.com/index/perplexity-and-intelligence/) and [Anthropic's Figure 1](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier). Each lab measures loss on its own codebase, with a separate scale. Released and unreleased checkpoints are marked separately.
 
 ## License

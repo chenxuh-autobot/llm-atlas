@@ -1,0 +1,64 @@
+[
+  {
+    "organization": "OpenGVLab",
+    "family": "InternVL",
+    "date": "2024-04-25",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2404.16821",
+    "models": [
+      {
+        "name": "InternVL-Chat-V1.5",
+        "parametersB": 25.51,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/OpenGVLab/InternVL-Chat-V1-5",
+        "report": "https://arxiv.org/abs/2404.16821",
+        "pdf": "https://arxiv.org/pdf/2404.16821",
+        "entry": "internvl-1-5",
+        "note": "Dynamic image tiling retains detail while using a fixed-size encoder. The released checkpoint includes the InternViT vision encoder and the InternLM language model."
+      }
+    ]
+  },
+  {
+    "organization": "OpenGVLab",
+    "family": "InternVL",
+    "date": "2024-12-05",
+    "dateBasis": "Public checkpoint release",
+    "url": "https://github.com/OpenGVLab/InternVL",
+    "models": [
+      {
+        "name": "InternVL2.5-78B",
+        "parametersB": 78.41,
+        "tracks": [
+          "VLM"
+        ],
+        "sizeUrl": "https://huggingface.co/api/models/OpenGVLab/InternVL2_5-78B",
+        "report": "https://arxiv.org/abs/2412.05271",
+        "pdf": "https://arxiv.org/pdf/2412.05271",
+        "note": "This flagship checkpoint scales the vision encoder and language backbone together. The report studies model, data, and test-time scaling across the family."
+      }
+    ]
+  },
+  {
+    "organization": "OpenGVLab",
+    "family": "InternVL",
+    "date": "2025-08-25",
+    "dateBasis": "Paper date",
+    "url": "https://arxiv.org/abs/2508.18265",
+    "models": [
+      {
+        "name": "InternVL3.5-241B-A28B",
+        "parametersB": 241,
+        "tracks": [
+          "VLM"
+        ],
+        "activeB": 28,
+        "sizeUrl": "https://huggingface.co/OpenGVLab/InternVL3_5-241B-A28B",
+        "report": "https://arxiv.org/abs/2508.18265",
+        "pdf": "https://arxiv.org/pdf/2508.18265",
+        "note": "The flagship sparse model has approximately 241B total and 28B active parameters. The report covers multimodal reasoning and inference efficiency."
+      }
+    ]
+  }
+]
