@@ -1,0 +1,31 @@
+{
+  "id": "r1-vl",
+  "title": "R1-VL",
+  "subtitle": "Reinforcing useful intermediate visual reasoning steps",
+  "track": "VLM",
+  "date": "2025-03",
+  "summary": "R1-VL adds step-level reasoning rewards to group-relative reinforcement learning for multimodal problem solving.",
+  "sections": [
+    {
+      "heading": "Warm up, then compare sampled solutions",
+      "body": "After supervised warm-up on reasoning examples, StepGRPO samples several solutions. It adds rule-based scores for matching key intermediate steps and for reasoning validity. Relative rewards compare candidate reasoning paths during policy optimization."
+    },
+    {
+      "heading": "A chart arithmetic example",
+      "body": "A solution can read two bar values correctly and still subtract them incorrectly. A final-answer reward marks the outcome wrong. An intermediate-step score can give credit for identifying the values, depending on how the steps are specified and matched."
+    }
+  ],
+  "sources": [
+    {
+      "title": "R1-VL: Learning to Reason with Multimodal Large Language Models via Step-wise Group Relative Policy Optimization",
+      "url": "https://arxiv.org/abs/2503.12937",
+      "pdf": "https://arxiv.org/pdf/2503.12937",
+      "locator": "Section 3.2 for supervised warm-up, step-wise rewards, and online policy optimization."
+    }
+  ],
+  "prereqs": [
+    "visual-cot",
+    "deepseek-r1",
+    "process-supervision"
+  ]
+}

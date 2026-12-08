@@ -1,0 +1,30 @@
+{
+  "id": "align",
+  "title": "ALIGN",
+  "subtitle": "Learning from large-scale noisy alt text",
+  "track": "VLM",
+  "date": "2021-02",
+  "summary": "ALIGN trains separate image and text encoders with large quantities of noisy web image–alt text pairs.",
+  "sections": [
+    {
+      "heading": "Two encoders for retrieval",
+      "body": "The training objective brings matched image and text vectors together and separates other pairs. At retrieval time the system can precompute image vectors and rank them against a new text query."
+    },
+    {
+      "heading": "Scale and quality",
+      "body": "A large dataset can expose more object names and styles. Alt text can also contain page context or omit the depicted object. Evaluate the representation on held-out retrieval and zero-shot classification tasks."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision",
+      "url": "https://arxiv.org/abs/2102.05918",
+      "pdf": "https://arxiv.org/pdf/2102.05918",
+      "locator": "The image–text dataset, dual-encoder architecture, and transfer experiments."
+    }
+  ],
+  "prereqs": [
+    "show-and-tell",
+    "bert"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "docvqa",
+  "title": "DocVQA",
+  "subtitle": "Answering questions about document images",
+  "track": "VLM",
+  "date": "2020-07",
+  "summary": "DocVQA measures question answering on document images, where text recognition and page layout both affect the answer.",
+  "sections": [
+    {
+      "heading": "Use layout to find the answer",
+      "body": "An invoice may show a date near a header and the due date near payment terms. Recognizing both strings is only part of the task. The model must associate the right value with the requested field."
+    },
+    {
+      "heading": "Score approximate string agreement",
+      "body": "Average Normalized Levenshtein Similarity uses character edit distance and gives no credit to sufficiently distant answers. Compare near-miss transcription errors with confusion between fields, since the same score can reflect different problems."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DocVQA: A Dataset for VQA on Document Images",
+      "url": "https://arxiv.org/abs/2007.00398",
+      "pdf": "https://arxiv.org/pdf/2007.00398",
+      "locator": "The dataset construction, evaluation metric, and document-image examples."
+    }
+  ],
+  "prereqs": [
+    "textvqa"
+  ]
+}

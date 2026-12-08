@@ -1,0 +1,30 @@
+{
+  "id": "llava-rlhf",
+  "title": "LLaVA-RLHF",
+  "subtitle": "Grounding a preference reward in references",
+  "track": "VLM",
+  "date": "2023-09",
+  "summary": "LLaVA-RLHF gives its reward model additional image facts to judge whether a preferred answer is grounded.",
+  "sections": [
+    {
+      "heading": "A reward model with more evidence",
+      "body": "The policy proposes image-conditioned answers. The reward model uses human preferences and can see auxiliary evidence such as reference captions or annotated rationales. The system also uses task-specific correctness penalties when a reference answer exists."
+    },
+    {
+      "heading": "When fluency overstates the image",
+      "body": "An elaborate description might add a street sign absent from the photo. Reference evidence can make that embellishment easier for a reward model to identify. Incomplete annotations can still leave genuine details unverified."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Aligning Large Multimodal Models with Factually Augmented RLHF",
+      "url": "https://arxiv.org/abs/2309.14525",
+      "pdf": "https://arxiv.org/pdf/2309.14525",
+      "locator": "The Factually Augmented RLHF section for the reward-model inputs and symbolic rewards."
+    }
+  ],
+  "prereqs": [
+    "llava",
+    "instructgpt"
+  ]
+}

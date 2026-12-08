@@ -1,0 +1,29 @@
+{
+  "id": "blip",
+  "title": "BLIP",
+  "subtitle": "Bootstrapping training captions with CapFilt",
+  "track": "VLM",
+  "date": "2022-01",
+  "summary": "BLIP trains for matching and generation and improves web supervision with a captioner and filter.",
+  "sections": [
+    {
+      "heading": "Bootstrapping image–text data",
+      "body": "A captioner generates descriptions for web images. A filter checks both the original text and candidate captions for image–text compatibility. The resulting pairs provide training data for the multimodal model."
+    },
+    {
+      "heading": "A more informative pairing",
+      "body": "A page may supply an alt text such as “Image 3.” A generated caption can identify a bicycle and its position near a tree. Filtering helps select usable pairs, and the synthetic caption can still contain errors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation",
+      "url": "https://arxiv.org/abs/2201.12086",
+      "pdf": "https://arxiv.org/pdf/2201.12086",
+      "locator": "Section 3 and Figure 3 for the model objectives and Captioning and Filtering procedure."
+    }
+  ],
+  "prereqs": [
+    "albef"
+  ]
+}

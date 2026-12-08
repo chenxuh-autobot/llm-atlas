@@ -1,0 +1,42 @@
+{
+  "id": "qwen2-vl",
+  "title": "Qwen2-VL",
+  "subtitle": "Mapping image and video size to token count",
+  "track": "VLM",
+  "date": "2024-09",
+  "summary": "Qwen2-VL uses variable visual sequence lengths and separate rotary positions for time, height, and width.",
+  "sections": [
+    {
+      "heading": "Flexible input and structured positions",
+      "body": "Dynamic resolution lets the vision encoder process images at different sizes. A merger compresses neighboring features before they reach the decoder. Multimodal rotary position embeddings encode temporal and spatial coordinates for images and video."
+    },
+    {
+      "heading": "Read a table at two resolutions",
+      "body": "The larger version can supply a finer grid of image features and more decoder tokens. To measure whether it helps, check task accuracy and cost at fixed input budgets, including the smallest text that remains readable."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+      "url": "https://arxiv.org/abs/2409.12191",
+      "pdf": "https://arxiv.org/pdf/2409.12191",
+      "locator": "Section 2.1 and Figure 1 for dynamic resolution, the merger, and M-RoPE."
+    },
+    {
+      "title": "Qwen/Qwen2-VL-72B-Instruct checkpoint metadata",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2-VL-72B-Instruct?expand=safetensors",
+      "locator": "The safetensors.total field reports 73,405,560,320 stored parameter elements."
+    }
+  ],
+  "prereqs": [
+    "qwen-vl",
+    "llava-onevision",
+    "rope"
+  ],
+  "model": {
+    "name": "Qwen2-VL-72B-Instruct",
+    "parametersB": 73.4,
+    "note": "Count from the published checkpoint’s Safetensors metadata, rounded to the nearest 0.1 billion. The checkpoint includes the vision and language components.",
+    "source": 1
+  }
+}

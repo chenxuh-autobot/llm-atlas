@@ -1,0 +1,31 @@
+{
+  "id": "visual-cot",
+  "title": "Visual Chain-of-Thought",
+  "subtitle": "Localizing visual evidence before answering",
+  "track": "VLM",
+  "date": "2024-03",
+  "summary": "Visual CoT trains a model to identify a relevant image region and use it to answer a question.",
+  "sections": [
+    {
+      "heading": "A region as an intermediate step",
+      "body": "The dataset gives each question a bounding box around relevant evidence. The paper’s model first predicts a region, then uses both the original image and a detailed view of the selected area to answer."
+    },
+    {
+      "heading": "Check localization and reasoning separately",
+      "body": "To read a chart’s axis unit, the model can select the axis rather than describe the whole chart. If it selects the wrong axis, the final explanation can sound coherent and still use the wrong evidence."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Visual CoT: Advancing Multi-Modal Language Models with a Comprehensive Dataset and Benchmark for Chain-of-Thought Reasoning",
+      "url": "https://arxiv.org/abs/2403.16999",
+      "pdf": "https://arxiv.org/pdf/2403.16999",
+      "locator": "The Visual CoT dataset and pipeline, including the bounding-box examples in Figure 1."
+    }
+  ],
+  "prereqs": [
+    "visual-grounding",
+    "llava",
+    "cot"
+  ]
+}

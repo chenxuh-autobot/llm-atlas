@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-ocr2",
+  "title": "DeepSeek-OCR 2",
+  "subtitle": "Encoding document layout with causal queries",
+  "track": "VLM",
+  "date": "2026-01",
+  "summary": "DeepSeek-OCR 2 uses causal queries over bidirectional visual features to represent documents for a language decoder.",
+  "sections": [
+    {
+      "heading": "Two attention patterns",
+      "body": "Visual features attend to each other bidirectionally. Each learned query can attend to the visual features and the queries before it. Only the resulting query representations go to the decoder. The query stream replaces visual tokens at equal length within each view."
+    },
+    {
+      "heading": "Check reading order as well as text",
+      "body": "A two-column page can be transcribed with all the right words in the wrong order. Evaluate how the model groups columns, headings, and captions as well as whether it recovers individual characters."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek-OCR 2: Visual Causal Flow",
+      "url": "https://arxiv.org/abs/2601.20552",
+      "pdf": "https://arxiv.org/pdf/2601.20552",
+      "locator": "Sections 3.2.3–3.2.4 and Figure 5 for the causal queries and attention mask."
+    }
+  ],
+  "prereqs": [
+    "qwen3-vl",
+    "docvqa",
+    "attention-masks"
+  ]
+}

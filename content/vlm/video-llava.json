@@ -1,0 +1,30 @@
+{
+  "id": "video-llava",
+  "title": "Video-LLaVA",
+  "subtitle": "Projecting aligned image and video features",
+  "track": "VLM",
+  "date": "2023-11",
+  "summary": "Video-LLaVA aligns image and video encoders in a shared representation before projecting their features into the language model.",
+  "sections": [
+    {
+      "heading": "Align before sharing a projection",
+      "body": "Image and video encoders can map their inputs toward a common representation. A shared projection then adapts both to the decoder’s embedding dimension. The training recipe includes both still images and video clips."
+    },
+    {
+      "heading": "Time adds another source of evidence",
+      "body": "A frame can show that a book is on a desk. Ordered frames can show whether a person placed it there or picked it up. Sparse sampling can miss the transition even when the individual frame features are good."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Video-LLaVA: Learning United Visual Representation by Alignment Before Projection",
+      "url": "https://arxiv.org/abs/2311.10122",
+      "pdf": "https://arxiv.org/pdf/2311.10122",
+      "locator": "Sections 3.1–3.2 and Figure 2 for the shared feature space and joint training."
+    }
+  ],
+  "prereqs": [
+    "llava",
+    "flamingo"
+  ]
+}

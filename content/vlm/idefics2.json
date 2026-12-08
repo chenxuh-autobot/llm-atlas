@@ -1,0 +1,42 @@
+{
+  "id": "idefics2",
+  "title": "Idefics2",
+  "subtitle": "Compressing image features for an autoregressive decoder",
+  "track": "VLM",
+  "date": "2024-05",
+  "summary": "Idefics2 uses a Perceiver resampler to pass a compact set of image embeddings to an autoregressive language model.",
+  "sections": [
+    {
+      "heading": "Where the visual information enters",
+      "body": "The vision encoder provides patch features. A resampler uses learned queries to convert them into a fixed-size set of representations per encoded image view. The language model reads these representations in its sequence. In Flamingo, dedicated cross-attention layers connect vision features to the decoder."
+    },
+    {
+      "heading": "Compare interfaces under the same training conditions",
+      "body": "The paper compares cross-attention and autoregressive fusion under different backbone training settings. The preferred architecture can change when the backbones are adapted. The number of image tokens also changes the cost as more images enter a prompt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "What matters when building vision-language models?",
+      "url": "https://arxiv.org/abs/2405.02246",
+      "pdf": "https://arxiv.org/pdf/2405.02246",
+      "locator": "Sections 3.2–3.3 for fusion ablations, backbone adaptation, and visual-token efficiency."
+    },
+    {
+      "title": "HuggingFaceM4/idefics2-8b checkpoint metadata",
+      "url": "https://huggingface.co/api/models/HuggingFaceM4/idefics2-8b?expand=safetensors",
+      "locator": "The safetensors.total field reports 8,402,768,112 stored parameter elements."
+    }
+  ],
+  "prereqs": [
+    "flamingo",
+    "llava-1-5",
+    "siglip"
+  ],
+  "model": {
+    "name": "Idefics2-8B",
+    "parametersB": 8.4,
+    "note": "Count from the published checkpoint’s Safetensors metadata, rounded to the nearest 0.1 billion. The checkpoint packages the vision encoder, resampler, and language model.",
+    "source": 1
+  }
+}

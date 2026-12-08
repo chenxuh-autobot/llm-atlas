@@ -4,7 +4,7 @@
   "subtitle": "Contrastive image–text learning",
   "track": "VLM",
   "date": "2021-02",
-  "summary": "A photo and its description can supply a supervision signal. CLIP learns to score image–text compatibility, allowing descriptions of classes to serve as a classifier.",
+  "summary": "CLIP learns image–text similarity from paired examples and uses label descriptions for zero-shot classification.",
   "sections": [
     {
       "heading": "How a batch provides supervision",
@@ -24,6 +24,6 @@
     }
   ],
   "prereqs": [
-    "transformer"
+    "vit"
   ]
 }

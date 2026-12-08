@@ -1,0 +1,30 @@
+{
+  "id": "datacomp",
+  "title": "DataComp",
+  "subtitle": "Measuring the effect of training data selection",
+  "track": "VLM",
+  "date": "2023-04",
+  "summary": "DataComp fixes the training and evaluation recipe so different image–text dataset choices can be compared.",
+  "sections": [
+    {
+      "heading": "Change the data while holding the recipe fixed",
+      "body": "Participants select data within specified compute scales and train using a common CLIP-style recipe. The evaluation compares dataset choices on a collection of held-out tasks."
+    },
+    {
+      "heading": "Why filtering trades coverage for precision",
+      "body": "A strict filter can remove mismatched pairs and also discard rare but useful visual concepts. Compare pretraining datasets under the same compute budget and inspect more than one downstream metric."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DataComp: In search of the next generation of multimodal datasets",
+      "url": "https://arxiv.org/abs/2304.14108",
+      "pdf": "https://arxiv.org/pdf/2304.14108",
+      "locator": "The benchmark setup, tracks, compute scales, and filtering baselines."
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "align"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "siglip2",
+  "title": "SigLIP 2",
+  "subtitle": "Training features for retrieval and spatial tasks",
+  "track": "VLM",
+  "date": "2025-02",
+  "summary": "SigLIP 2 adds captioning, self-supervised objectives, and multilingual data to improve representations across visual tasks.",
+  "sections": [
+    {
+      "heading": "Global and local supervision",
+      "body": "The recipe builds on the sigmoid image–text loss and adds captioning, self-distillation, and masked prediction. The extra objectives can improve the spatial features that a downstream model receives from the encoder."
+    },
+    {
+      "heading": "Evaluate the encoder for its intended use",
+      "body": "Zero-shot classification tests a global representation. Localization and dense prediction depend on spatial features. Compare both, and record whether the variant preserves native aspect ratio or uses a fixed image shape."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features",
+      "url": "https://arxiv.org/abs/2502.14786",
+      "pdf": "https://arxiv.org/pdf/2502.14786",
+      "locator": "The training recipe, dense-feature evaluation, and variable-resolution variants."
+    }
+  ],
+  "prereqs": [
+    "siglip",
+    "blip"
+  ]
+}

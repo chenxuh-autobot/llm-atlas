@@ -4,7 +4,7 @@
   "subtitle": "A transferable vision-language prefix model",
   "track": "VLM",
   "date": "2024-07",
-  "summary": "PaliGemma uses a linear projection to connect SigLIP and Gemma. The same image-and-text input format can support question answering, captioning, detection, and segmentation.",
+  "summary": "PaliGemma pairs SigLIP and Gemma in a prefix model for transferable visual tasks.",
   "sections": [
     {
       "heading": "Two attention patterns in one sequence",
@@ -25,7 +25,8 @@
   ],
   "prereqs": [
     "pali",
-    "clip"
+    "siglip",
+    "attention-masks"
   ],
   "model": {
     "name": "PaliGemma",

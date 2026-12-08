@@ -1,0 +1,31 @@
+{
+  "id": "llava-onevision",
+  "title": "LLaVA-OneVision",
+  "subtitle": "Budgeting tokens across images and video",
+  "track": "VLM",
+  "date": "2024-08",
+  "summary": "LLaVA-OneVision changes visual token allocation across single-image, multi-image, and video inputs to support task transfer.",
+  "sections": [
+    {
+      "heading": "Allocate detail by input type",
+      "body": "The model can use high-resolution image crops for one image and pool features when many crops or frames compete for context. Its training mixes tasks across visual scenarios to test whether skills transfer."
+    },
+    {
+      "heading": "Spend tokens where the task needs them",
+      "body": "One detailed page may need enough spatial tokens to read a legend. A longer clip may need more temporal coverage and fewer tokens per frame. Record both the image resolution or frame count and the resulting decoder input."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaVA-OneVision: Easy Visual Task Transfer",
+      "url": "https://arxiv.org/abs/2408.03326",
+      "pdf": "https://arxiv.org/pdf/2408.03326",
+      "locator": "Figures 2–3 and the visual representation section for AnyRes and scenario-dependent token budgets."
+    }
+  ],
+  "prereqs": [
+    "internvl-1-5",
+    "video-llava",
+    "siglip"
+  ]
+}

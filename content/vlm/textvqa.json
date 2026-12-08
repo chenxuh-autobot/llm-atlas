@@ -1,0 +1,30 @@
+{
+  "id": "textvqa",
+  "title": "TextVQA",
+  "subtitle": "Reading scene text to answer a question",
+  "track": "VLM",
+  "date": "2019-04",
+  "summary": "TextVQA measures whether a model can read text in an ordinary photograph and use it in an answer.",
+  "sections": [
+    {
+      "heading": "Recognize and select",
+      "body": "For “What street is this?”, the model needs to detect the relevant sign, recognize the printed characters, and select the street name. The paper’s baseline can copy recognized OCR words into its answer."
+    },
+    {
+      "heading": "Trace the error",
+      "body": "A model might read both signs correctly and choose the wrong one. Compare the observed text, its location, and the required answer to distinguish recognition errors from evidence-selection errors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Towards VQA Models That Can Read",
+      "url": "https://arxiv.org/abs/1904.08920",
+      "pdf": "https://arxiv.org/pdf/1904.08920",
+      "locator": "The TextVQA dataset and the Look, Read, Reason, and Answer model."
+    }
+  ],
+  "prereqs": [
+    "vqa-v2",
+    "visual-grounding"
+  ]
+}

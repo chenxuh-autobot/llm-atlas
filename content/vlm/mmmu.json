@@ -1,0 +1,31 @@
+{
+  "id": "mmmu",
+  "title": "MMMU",
+  "subtitle": "Testing multidisciplinary visual understanding",
+  "track": "VLM",
+  "date": "2023-11",
+  "summary": "MMMU evaluates college-level questions that combine subject knowledge with evidence from images such as charts and diagrams.",
+  "sections": [
+    {
+      "heading": "Visual understanding meets domain knowledge",
+      "body": "A question may require interpreting an unfamiliar diagram and applying a principle from its discipline. The benchmark samples multiple subjects and image types, including charts, maps, and artistic works."
+    },
+    {
+      "heading": "Explain a score by task",
+      "body": "A model can read a graph accurately and still apply the wrong domain rule. Compare results by subject or image type, and distinguish answer formatting issues from perception and reasoning errors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI",
+      "url": "https://arxiv.org/abs/2311.16502",
+      "pdf": "https://arxiv.org/pdf/2311.16502",
+      "locator": "The dataset construction, subject and image categories, and evaluation protocol."
+    }
+  ],
+  "prereqs": [
+    "mmbench",
+    "vqa",
+    "mmlu"
+  ]
+}

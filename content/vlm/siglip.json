@@ -1,0 +1,29 @@
+{
+  "id": "siglip",
+  "title": "SigLIP",
+  "subtitle": "Pairwise sigmoid loss for image–text alignment",
+  "track": "VLM",
+  "date": "2023-03",
+  "summary": "SigLIP scores each candidate image–text pair with a sigmoid objective and removes batch-wide softmax normalization.",
+  "sections": [
+    {
+      "heading": "From a ranking objective to pair labels",
+      "body": "For each training pair considered, the label indicates whether the image and text match. The loss rewards positive pair scores and penalizes negative ones independently of a row-wise or column-wise softmax."
+    },
+    {
+      "heading": "What still matters in training",
+      "body": "A batch with two images and two captions gives two positive pairings and two negative pairings. The model still needs useful negatives. The pairwise form changes how training workers can accumulate the loss at scale."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sigmoid Loss for Language Image Pre-Training",
+      "url": "https://arxiv.org/abs/2303.15343",
+      "pdf": "https://arxiv.org/pdf/2303.15343",
+      "locator": "Section 3 for the objective, its contrast with softmax, and distributed training."
+    }
+  ],
+  "prereqs": [
+    "clip"
+  ]
+}

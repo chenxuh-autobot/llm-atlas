@@ -1,0 +1,29 @@
+{
+  "id": "gemini-1-5",
+  "title": "Gemini 1.5",
+  "subtitle": "Evaluating long multimodal context",
+  "track": "VLM",
+  "date": "2024-03",
+  "summary": "Gemini 1.5 studies retrieval and reasoning across long interleaved contexts containing text, images, audio, and video.",
+  "sections": [
+    {
+      "heading": "Test evidence at different positions",
+      "body": "A video retrieval test can embed a visual clue in a longer clip and ask the model to find it. Varying both context length and the clue’s position tests how reliably the model uses evidence across the input."
+    },
+    {
+      "heading": "Retrieval and integration measure different skills",
+      "body": "Finding a title slide in a lecture tests recall. Comparing two definitions presented twenty minutes apart also requires combining evidence. Report the modality, sampled frame rate, input length, and task together."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+      "url": "https://arxiv.org/abs/2403.05530",
+      "pdf": "https://arxiv.org/pdf/2403.05530",
+      "locator": "Section 5.2.1 and Figure 9 for long-context recall and the video haystack experiment."
+    }
+  ],
+  "prereqs": [
+    "video-llava"
+  ]
+}

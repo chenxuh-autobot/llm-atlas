@@ -1,0 +1,29 @@
+{
+  "id": "ocrbench",
+  "title": "OCRBench",
+  "subtitle": "Separating reading, document, and extraction skills",
+  "track": "VLM",
+  "date": "2023-05",
+  "summary": "OCRBench groups visual text tasks so failures in recognition, question answering, and extraction can be inspected separately.",
+  "sections": [
+    {
+      "heading": "A multi-task reading benchmark",
+      "body": "The benchmark covers text recognition, scene-text questions, document questions, key information extraction, and handwritten formulas. These settings vary in what must be read and how the answer is represented."
+    },
+    {
+      "heading": "Look beyond a combined score",
+      "body": "A model that reads a street name can still fail to match the right key and value in a form. Report the benchmark version and category scores so improvements can be attributed to the relevant task."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models",
+      "url": "https://arxiv.org/abs/2305.07895",
+      "pdf": "https://arxiv.org/pdf/2305.07895",
+      "locator": "The OCRBench task categories and the per-category evaluation results."
+    }
+  ],
+  "prereqs": [
+    "docvqa"
+  ]
+}

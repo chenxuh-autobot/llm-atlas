@@ -1,0 +1,29 @@
+{
+  "id": "vqa",
+  "title": "Visual Question Answering (VQA)",
+  "subtitle": "Answering a question about a given image",
+  "track": "VLM",
+  "date": "2015-05",
+  "summary": "Visual question answering asks for an image-conditioned answer and scores agreement with human answers.",
+  "sections": [
+    {
+      "heading": "The question determines the evidence",
+      "body": "The same photograph can support questions about color, quantity, or location. A model combines the question and image to predict an answer. The original VQA dataset includes open-ended and multiple-choice setups."
+    },
+    {
+      "heading": "Measure agreement across answers",
+      "body": "People can describe the same object in different ways. The benchmark normalizes answers and uses agreement across multiple human responses. A question-only baseline can reveal how often the answer is predictable from the wording."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VQA: Visual Question Answering",
+      "url": "https://arxiv.org/abs/1505.00468",
+      "pdf": "https://arxiv.org/pdf/1505.00468",
+      "locator": "The task definition, answer collection, and evaluation protocol."
+    }
+  ],
+  "prereqs": [
+    "show-and-tell"
+  ]
+}

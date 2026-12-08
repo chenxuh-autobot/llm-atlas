@@ -4,7 +4,7 @@
   "subtitle": "Interleaved images and text for few-shot learning",
   "track": "VLM",
   "date": "2022-04",
-  "summary": "Flamingo arranges images, example questions and answers, and a new question in one prompt. A pretrained language model then generates the continuation.",
+  "summary": "Flamingo uses cross-attention to condition a frozen language model on interleaved images, text, and demonstrations.",
   "sections": [
     {
       "heading": "How images reach the frozen language model",

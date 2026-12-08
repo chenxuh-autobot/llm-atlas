@@ -1,0 +1,30 @@
+{
+  "id": "albef",
+  "title": "ALBEF",
+  "subtitle": "Aligning image and text features before fusion",
+  "track": "VLM",
+  "date": "2021-07",
+  "summary": "ALBEF aligns image and text embeddings, fuses them with cross-attention, and learns from a momentum teacher.",
+  "sections": [
+    {
+      "heading": "Two levels of interaction",
+      "body": "An image encoder and a text encoder produce features for a contrastive objective. A multimodal encoder then uses cross-attention for finer interaction and learns image–text matching and masked language modeling."
+    },
+    {
+      "heading": "Handle plausible alternate matches",
+      "body": "Two photos may both match a caption about a dog in a park. A momentum teacher supplies soft targets that can give credit to plausible alternatives in noisy data. The fusion stage can then test details that a global similarity score misses."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Align before Fuse: Vision and Language Representation Learning with Momentum Distillation",
+      "url": "https://arxiv.org/abs/2107.07651",
+      "pdf": "https://arxiv.org/pdf/2107.07651",
+      "locator": "Section 3 and Figure 1 for contrastive alignment, cross-modal fusion, and momentum distillation."
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "uniter"
+  ]
+}

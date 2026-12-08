@@ -1,0 +1,29 @@
+{
+  "id": "llava-1-5",
+  "title": "LLaVA-1.5",
+  "subtitle": "Improving a simple visual instruction-tuning baseline",
+  "track": "VLM",
+  "date": "2023-10",
+  "summary": "LLaVA-1.5 combines an MLP connector, higher-resolution image features, and task-oriented instruction data.",
+  "sections": [
+    {
+      "heading": "Update the connector and data mix",
+      "body": "The model replaces the earlier linear projection with an MLP and uses a CLIP encoder at 336-pixel resolution. It adds academic visual question-answering examples with prompts that specify the desired answer format."
+    },
+    {
+      "heading": "Separate brevity from knowledge",
+      "body": "A benchmark may expect “green,” while a chat user may prefer a sentence explaining where the green object appears. Response-format examples teach that difference. Controlled ablations help identify the effects of the connector and data choices."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Improved Baselines with Visual Instruction Tuning",
+      "url": "https://arxiv.org/abs/2310.03744",
+      "pdf": "https://arxiv.org/pdf/2310.03744",
+      "locator": "Sections 3.2–3.3 for response formatting, connector changes, and task-oriented data."
+    }
+  ],
+  "prereqs": [
+    "llava"
+  ]
+}

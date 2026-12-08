@@ -1,0 +1,29 @@
+{
+  "id": "vqa-v2",
+  "title": "VQA v2",
+  "subtitle": "Testing reliance on the image with complementary pairs",
+  "track": "VLM",
+  "date": "2016-12",
+  "summary": "VQA v2 pairs similar images with the same question and different answers to reduce language-only shortcuts.",
+  "sections": [
+    {
+      "heading": "Keep the question fixed",
+      "body": "A common dataset bias is that certain questions imply common answers. VQA v2 collects complementary images for questions where a different scene should change the correct answer."
+    },
+    {
+      "heading": "Use paired errors to diagnose a shortcut",
+      "body": "“Is the fridge open?” can be asked about one image with an open door and another with a closed door. A model that always says yes can succeed on one image. Looking at the pair reveals whether its answer actually changed with the image."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+      "url": "https://arxiv.org/abs/1612.00837",
+      "pdf": "https://arxiv.org/pdf/1612.00837",
+      "locator": "The complementary-image collection procedure and the experiments on question-only baselines."
+    }
+  ],
+  "prereqs": [
+    "vqa"
+  ]
+}

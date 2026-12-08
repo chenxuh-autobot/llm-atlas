@@ -1,0 +1,30 @@
+{
+  "id": "uniter",
+  "title": "UNITER",
+  "subtitle": "Learning alignment at image and region scales",
+  "track": "VLM",
+  "date": "2019-09",
+  "summary": "UNITER combines masked modeling, image–text matching, and explicit alignment between words and regions.",
+  "sections": [
+    {
+      "heading": "Whole pairs and local correspondences",
+      "body": "Conditional masking hides parts of one modality while keeping the other visible. Image–text matching learns compatibility for the full pair. Word–region alignment uses optimal transport to encourage correspondences at a finer scale."
+    },
+    {
+      "heading": "An example sentence",
+      "body": "In “A child holds a yellow umbrella,” the whole caption may match the photo. A local alignment gives the word “umbrella” a relationship to the umbrella region, which can help tasks that need to localize a phrase."
+    }
+  ],
+  "sources": [
+    {
+      "title": "UNITER: UNiversal Image-TExt Representation Learning",
+      "url": "https://arxiv.org/abs/1909.11740",
+      "pdf": "https://arxiv.org/pdf/1909.11740",
+      "locator": "The pretraining objectives, conditional masking, and optimal-transport word–region alignment."
+    }
+  ],
+  "prereqs": [
+    "visualbert",
+    "visual-grounding"
+  ]
+}

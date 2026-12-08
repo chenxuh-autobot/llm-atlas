@@ -1,0 +1,30 @@
+{
+  "id": "visualbert",
+  "title": "VisualBERT",
+  "subtitle": "Encoding region and word tokens jointly",
+  "track": "VLM",
+  "date": "2019-08",
+  "summary": "VisualBERT feeds words and image regions into one Transformer to learn joint representations.",
+  "sections": [
+    {
+      "heading": "One stream of visual and text features",
+      "body": "Region embeddings from a detector enter the encoder alongside token embeddings from the sentence. Self-attention lets each word access image regions and other words across the sequence."
+    },
+    {
+      "heading": "Two sources of supervision",
+      "body": "The model learns to recover masked words with the image available and to judge whether a sentence is associated with an image. The resulting features can be fine-tuned for classification or visual reasoning tasks."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VisualBERT: A Simple and Performant Baseline for Vision and Language",
+      "url": "https://arxiv.org/abs/1908.03557",
+      "pdf": "https://arxiv.org/pdf/1908.03557",
+      "locator": "The architecture and visually grounded language-modeling and sentence–image prediction tasks."
+    }
+  ],
+  "prereqs": [
+    "bottom-up-attention",
+    "bert"
+  ]
+}

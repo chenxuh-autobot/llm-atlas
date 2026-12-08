@@ -1,0 +1,30 @@
+{
+  "id": "fastv",
+  "title": "FastV",
+  "subtitle": "Pruning visual tokens in later decoder layers",
+  "track": "VLM",
+  "date": "2024-03",
+  "summary": "FastV uses early-layer attention to rank visual tokens and drops lower-ranked tokens in later layers.",
+  "sections": [
+    {
+      "heading": "Prune after initial interaction",
+      "body": "In the original method, early layers process the full sequence. The model ranks visual tokens using attention, then removes a chosen fraction at a configured layer. Later layers process a shorter sequence."
+    },
+    {
+      "heading": "Profile cost and detail separately",
+      "body": "An image can contain a small timestamp needed for one question. A token-pruning method may retain most general scene information while losing the timestamp. Compare accuracy on detail-sensitive tasks and measure latency on the same input budget."
+    }
+  ],
+  "sources": [
+    {
+      "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
+      "url": "https://arxiv.org/abs/2403.06764",
+      "pdf": "https://arxiv.org/pdf/2403.06764",
+      "locator": "Sections 3–4 for attention patterns and the pruning procedure, and Section 5.4 for trade-offs."
+    }
+  ],
+  "prereqs": [
+    "llava-1-5",
+    "prefill-decode"
+  ]
+}

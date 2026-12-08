@@ -43,6 +43,26 @@ const llmTopics = {
     'constrained-decoding'
   ]}
 };
+const vlmTopics = {
+  basics: {label:'Visual Foundations', entries:[
+    'show-and-tell', 'vqa', 'bottom-up-attention', 'visual-grounding', 'vit'
+  ]},
+  alignment: {label:'Image–Text Alignment and Pretraining', entries:[
+    'visualbert', 'uniter', 'clip', 'align', 'albef', 'blip', 'siglip', 'datacomp', 'siglip2'
+  ]},
+  architecture: {label:'Model Architecture and Fusion', entries:[
+    'flamingo', 'pali', 'blip2', 'qwen-vl', 'chameleon', 'idefics2', 'paligemma', 'deepseek-vl2', 'qwen3-vl'
+  ]},
+  'post-training': {label:'Instruction Tuning and Reasoning', entries:[
+    'llava', 'llava-rlhf', 'llava-1-5', 'sharegpt4v', 'visual-cot', 'r1-vl'
+  ]},
+  inference: {label:'Visual Inference', entries:[
+    'video-llava', 'gemini-1-5', 'fastv', 'internvl-1-5', 'llava-onevision', 'qwen2-vl', 'deepseek-ocr2'
+  ]},
+  evaluation: {label:'Evaluation and Reliability', entries:[
+    'vqa-v2', 'textvqa', 'docvqa', 'chartqa', 'pope', 'mmbench', 'ocrbench', 'mathvista', 'mmmu'
+  ]}
+};
 const agentTopics = {
   fundamentals: {label:'Agent Fundamentals', entries:[
     'mrkl', 'agent-loop', 'pal', 'agent-workflows'
@@ -68,7 +88,7 @@ const agentTopics = {
     'webarena', 'agentbench', 'swe-bench', 'gaia', 'osworld', 'swe-agent', 'tau-bench', 'browsecomp'
   ]}
 };
-const topicsByTrack = {LLM: llmTopics, Agent: agentTopics};
+const topicsByTrack = {LLM: llmTopics, VLM: vlmTopics, Agent: agentTopics};
 const trackTopicUrl = (track, id) => trackUrl(track) + '/' + id;
 let entries, byId, repo, branch, papers, stopGraph;
 

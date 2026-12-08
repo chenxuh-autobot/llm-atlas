@@ -1,0 +1,30 @@
+{
+  "id": "vit",
+  "title": "Vision Transformer and Image Patches",
+  "subtitle": "Turning a patch grid into tokens",
+  "track": "VLM",
+  "date": "2020-10",
+  "summary": "A Vision Transformer embeds image patches as tokens and uses self-attention to combine information across the grid.",
+  "sections": [
+    {
+      "heading": "Count the input patches",
+      "body": "A 224 × 224 image split into 16 × 16 patches yields a 14 × 14 grid, or 196 patch embeddings before adding any special token. The original classifier adds a class token and position embeddings."
+    },
+    {
+      "heading": "What patch features carry",
+      "body": "Early VQA systems often start with detector regions. A patch encoder can also represent background and small objects through features on a regular grid. Patches contribute to the visual token budget, which grows with image area for a fixed patch size."
+    }
+  ],
+  "sources": [
+    {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "pdf": "https://arxiv.org/pdf/2010.11929",
+      "locator": "Section 3.1 and Figure 1 for patch embedding, position embeddings, and the class token."
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "bottom-up-attention"
+  ]
+}

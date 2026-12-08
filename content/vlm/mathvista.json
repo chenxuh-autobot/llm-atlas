@@ -1,0 +1,30 @@
+{
+  "id": "mathvista",
+  "title": "MathVista",
+  "subtitle": "Evaluating mathematics in visual contexts",
+  "track": "VLM",
+  "date": "2023-10",
+  "summary": "MathVista tests how well models combine visual perception with mathematical reasoning across diagrams, plots, and other images.",
+  "sections": [
+    {
+      "heading": "Separate reading from computing",
+      "body": "A task can require reading an axis scale, identifying relevant values, and applying a formula. Extracting the correct quantities and performing the calculation are distinct steps that can fail independently."
+    },
+    {
+      "heading": "Log the visual evidence",
+      "body": "To compare two line values, record the series label, the units, and the read-off values before checking the difference. Report the split and answer extraction rule when comparing models."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts",
+      "url": "https://arxiv.org/abs/2310.02255",
+      "pdf": "https://arxiv.org/pdf/2310.02255",
+      "locator": "The task taxonomy, benchmark construction, and evaluation protocol."
+    }
+  ],
+  "prereqs": [
+    "chartqa",
+    "cot"
+  ]
+}

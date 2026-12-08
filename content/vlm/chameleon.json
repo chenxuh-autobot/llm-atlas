@@ -1,0 +1,41 @@
+{
+  "id": "chameleon",
+  "title": "Chameleon",
+  "subtitle": "Early fusion with discrete image tokens",
+  "track": "VLM",
+  "date": "2024-05",
+  "summary": "Chameleon represents images and text as discrete tokens and models both in one autoregressive sequence.",
+  "sections": [
+    {
+      "heading": "One sequence and one objective",
+      "body": "An image tokenizer maps a 512 × 512 image to 1,024 discrete codes. Those codes can be interleaved with text tokens. The Transformer learns to predict the next token and can emit image tokens that a decoder turns back into pixels."
+    },
+    {
+      "heading": "The image tokenizer sets a ceiling",
+      "body": "If the image tokenizer cannot reconstruct fine print, the downstream Transformer receives codes that already lost that detail. Separately test image-code reconstruction and the quality of the mixed-modality generation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chameleon: Mixed-Modal Early-Fusion Foundation Models",
+      "url": "https://arxiv.org/abs/2405.09818",
+      "pdf": "https://arxiv.org/pdf/2405.09818",
+      "locator": "Section 2, especially the image tokenizer, early-fusion input format, and model architecture."
+    },
+    {
+      "title": "facebook/chameleon-30b checkpoint metadata",
+      "url": "https://huggingface.co/api/models/facebook/chameleon-30b?expand=safetensors",
+      "locator": "The safetensors.total field reports 34,323,732,480 stored parameter elements."
+    }
+  ],
+  "prereqs": [
+    "pali",
+    "bpe"
+  ],
+  "model": {
+    "name": "Chameleon-34B",
+    "parametersB": 34.3,
+    "note": "Count from the published checkpoint’s Safetensors metadata, rounded to the nearest 0.1 billion. The paper calls the larger model Chameleon-34B.",
+    "source": 1
+  }
+}

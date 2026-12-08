@@ -6,7 +6,11 @@ const overview = [
   'moe', 'ffn', 'switch', 'mixtral', 'transformer', 'gpt3', 'rag', 'react',
   'clip', 'pali', 'paligemma', 'rt1', 'rt2', 'pi0'
 ];
-const shortNames = {moe:'Sparse MoE', ffn:'Feed-Forward Network', mixtral:'Mixtral'};
+const shortNames = {
+  moe:'Sparse MoE', ffn:'Feed-Forward Network', mixtral:'Mixtral',
+  vqa:'VQA', vit:'Vision Transformer (ViT)',
+  'bottom-up-attention':'Bottom-Up Attention', 'visual-cot':'Visual CoT'
+};
 const cardHeight = 54;
 
 function readingGraph(entries, track, allLinks) {

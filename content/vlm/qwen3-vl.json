@@ -1,0 +1,42 @@
+{
+  "id": "qwen3-vl",
+  "title": "Qwen3-VL",
+  "subtitle": "Injecting visual features at multiple decoder layers",
+  "track": "VLM",
+  "date": "2025-11",
+  "summary": "Qwen3-VL adds vision features at several language-model layers and uses timestamps to ground video events in time.",
+  "sections": [
+    {
+      "heading": "Multi-level visual input",
+      "body": "DeepStack selects features from several layers of the vision encoder and projects them into corresponding early decoder layers. Qwen3-VL also interleaves the rotary dimensions for time, height, and width to distribute their frequency bands."
+    },
+    {
+      "heading": "Connect an answer to a moment",
+      "body": "Video frames can carry textual timestamps. A question about when a slide first appears can be grounded in those markers. Compare timestamp accuracy separately from recognizing what appeared on the slide."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Qwen3-VL Technical Report",
+      "url": "https://arxiv.org/abs/2511.21631",
+      "pdf": "https://arxiv.org/pdf/2511.21631",
+      "locator": "Sections 2.1–2.3 and Figure 1 for interleaved MRoPE, DeepStack, and timestamp alignment."
+    },
+    {
+      "title": "Qwen/Qwen3-VL-235B-A22B-Instruct checkpoint metadata",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-VL-235B-A22B-Instruct?expand=safetensors",
+      "locator": "The safetensors.total field reports 235,670,022,896 stored parameter elements."
+    }
+  ],
+  "prereqs": [
+    "qwen-vl",
+    "qwen2-vl",
+    "siglip2"
+  ],
+  "model": {
+    "name": "Qwen3-VL-235B-A22B",
+    "parametersB": 235.7,
+    "note": "Count from the published checkpoint’s Safetensors metadata, rounded to the nearest 0.1 billion. The report labels the language backbone as 235B with 22B active per token.",
+    "source": 1
+  }
+}

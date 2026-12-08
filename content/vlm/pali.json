@@ -4,7 +4,7 @@
   "subtitle": "Unifying vision tasks through multilingual text generation",
   "track": "VLM",
   "date": "2022-09",
-  "summary": "A single image can be paired with questions in different languages. PaLI treats captioning, visual question answering, and other tasks as image-conditioned text generation.",
+  "summary": "PaLI casts multilingual captioning, visual question answering, and other tasks as image-conditioned text generation.",
   "sections": [
     {
       "heading": "A common input and output format",

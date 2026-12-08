@@ -4,7 +4,7 @@
   "subtitle": "Visual instruction tuning",
   "track": "VLM",
   "date": "2023-04",
-  "summary": "LLaVA connects an image encoder to a language model and trains for image-grounded conversation. Constructing multimodal instruction data is part of the method.",
+  "summary": "LLaVA connects a vision encoder to a language model and uses synthetic examples for visual instruction tuning.",
   "sections": [
     {
       "heading": "Generating instruction supervision",
@@ -24,7 +24,7 @@
     }
   ],
   "prereqs": [
-    "clip",
-    "blip2"
+    "blip2",
+    "sft"
   ]
 }

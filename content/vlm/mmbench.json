@@ -1,0 +1,29 @@
+{
+  "id": "mmbench",
+  "title": "MMBench",
+  "subtitle": "Checking multiple-choice consistency under option rotation",
+  "track": "VLM",
+  "date": "2023-07",
+  "summary": "MMBench evaluates diverse visual skills and rotates answer choices to check consistency across option orders.",
+  "sections": [
+    {
+      "heading": "Control for answer position",
+      "body": "CircularEval cyclically rotates the options and checks correctness across the resulting versions. If “triangle” moves from A to C, a model should change the selected letter while preserving the selected shape."
+    },
+    {
+      "heading": "Record the answer parser",
+      "body": "A model may return a choice letter or a sentence. The evaluation uses a matching procedure to map responses to choices. Compare the same split, answer-conversion method, and evaluation protocol across runs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MMBench: Is Your Multi-modal Model an All-around Player?",
+      "url": "https://arxiv.org/abs/2307.06281",
+      "pdf": "https://arxiv.org/pdf/2307.06281",
+      "locator": "The capability hierarchy, CircularEval, and choice extraction procedure."
+    }
+  ],
+  "prereqs": [
+    "vqa-v2"
+  ]
+}

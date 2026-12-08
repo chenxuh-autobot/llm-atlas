@@ -1,0 +1,30 @@
+{
+  "id": "internvl-1-5",
+  "title": "InternVL 1.5",
+  "subtitle": "Tiling high-resolution images with a thumbnail",
+  "track": "VLM",
+  "date": "2024-04",
+  "summary": "InternVL 1.5 uses image tiles to preserve local detail and a thumbnail to preserve the global layout.",
+  "sections": [
+    {
+      "heading": "Local tiles and global context",
+      "body": "The model selects a tile grid that approximates the input’s aspect ratio. It encodes 448 × 448 tiles and can add a thumbnail for overall context. A pixel rearrangement combines neighboring features and reduces the number of visual tokens entering the language model."
+    },
+    {
+      "heading": "Budget for a document",
+      "body": "At 256 tokens per encoded tile, four tiles plus a thumbnail contribute 1,280 visual tokens. High-resolution crops may reveal footnotes that vanish in the thumbnail. Extra tokens increase the decoder’s input cost."
+    }
+  ],
+  "sources": [
+    {
+      "title": "How Far Are We to GPT-4V? Closing the Gap to Commercial Multimodal Models with Open-Source Suites",
+      "url": "https://arxiv.org/abs/2404.16821",
+      "pdf": "https://arxiv.org/pdf/2404.16821",
+      "locator": "Sections 3.1 and 3.3, plus Figure 4, for tile selection, the thumbnail, and token counts."
+    }
+  ],
+  "prereqs": [
+    "llava-1-5",
+    "vit"
+  ]
+}

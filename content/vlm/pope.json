@@ -1,0 +1,30 @@
+{
+  "id": "pope",
+  "title": "POPE",
+  "subtitle": "Measuring hallucinated object presence",
+  "track": "VLM",
+  "date": "2023-05",
+  "summary": "POPE asks yes-or-no questions about object presence and measures how often a model claims absent objects are present.",
+  "sections": [
+    {
+      "heading": "Construct positive and negative questions",
+      "body": "The benchmark asks about annotated present objects and sampled absent ones. Its negative sampling can favor common objects or categories that often co-occur with the objects in the image."
+    },
+    {
+      "heading": "Inspect false positives",
+      "body": "A kitchen scene may make a toaster plausible even when none is visible. Saying yes supplies a false positive. Report the negative sampling setup and examine precision, recall, and the tendency to answer yes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evaluating Object Hallucination in Large Vision-Language Models",
+      "url": "https://arxiv.org/abs/2305.10355",
+      "pdf": "https://arxiv.org/pdf/2305.10355",
+      "locator": "The Polling-based Object Probing Evaluation procedure and negative sampling methods."
+    }
+  ],
+  "prereqs": [
+    "vqa-v2",
+    "llava"
+  ]
+}

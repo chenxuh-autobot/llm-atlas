@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-vl2",
+  "title": "DeepSeek-VL2",
+  "subtitle": "Dynamic image tiles with a sparse language backbone",
+  "track": "VLM",
+  "date": "2024-12",
+  "summary": "DeepSeek-VL2 combines dynamic image tiling with a mixture-of-experts language model and a compressed attention cache.",
+  "sections": [
+    {
+      "heading": "Three efficiency choices",
+      "body": "Tiling preserves detail on high-resolution images. Sparse routing activates only selected experts for a token. Multi-head Latent Attention compresses the representations stored for attention during decoding. These choices affect different costs."
+    },
+    {
+      "heading": "Read both size and visual load",
+      "body": "The paper reports 4.5 billion active parameters for the largest variant. A high-resolution page can still require more visual tokens than a thumbnail. Track total weights, active weights, and visual-token count separately when comparing systems."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding",
+      "url": "https://arxiv.org/abs/2412.10302",
+      "pdf": "https://arxiv.org/pdf/2412.10302",
+      "locator": "Sections 2 and 4.1 plus Tables 2–3 for tiling, the language backbone, and parameter accounting."
+    },
+    {
+      "title": "deepseek-ai/deepseek-vl2 checkpoint metadata",
+      "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2?expand=safetensors",
+      "locator": "The safetensors.total field reports 27,480,134,248 stored parameter elements."
+    }
+  ],
+  "prereqs": [
+    "siglip",
+    "internvl-1-5",
+    "mla",
+    "moe"
+  ],
+  "model": {
+    "name": "DeepSeek-VL2",
+    "parametersB": 27.5,
+    "note": "Count from the published checkpoint’s Safetensors metadata, rounded to the nearest 0.1 billion. The paper separately reports 4.5 billion active parameters.",
+    "source": 1
+  }
+}

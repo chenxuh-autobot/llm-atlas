@@ -1,0 +1,30 @@
+{
+  "id": "sharegpt4v",
+  "title": "ShareGPT4V",
+  "subtitle": "Scaling detailed captions for multimodal training",
+  "track": "VLM",
+  "date": "2023-11",
+  "summary": "ShareGPT4V uses detailed teacher-generated captions to train a captioner and expand multimodal supervision.",
+  "sections": [
+    {
+      "heading": "Bootstrap a larger caption set",
+      "body": "The authors sample images from multiple sources and generate detailed captions with GPT-4V. They train a caption model on those examples and use it to caption a much larger image collection. The paper studies how the captions help during training."
+    },
+    {
+      "heading": "Detail and accuracy both matter",
+      "body": "A caption can mention that a notebook is beneath a cup, which gives richer supervision than naming the objects alone. Assess whether the claimed relation is visible, since a detailed synthetic caption can repeat a teacher’s errors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ShareGPT4V: Improving Large Multi-Modal Models with Better Captions",
+      "url": "https://arxiv.org/abs/2311.12793",
+      "pdf": "https://arxiv.org/pdf/2311.12793",
+      "locator": "Sections 3.2–3.3 and Figure 3 for the teacher captions and scaling procedure."
+    }
+  ],
+  "prereqs": [
+    "blip",
+    "llava-1-5"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "show-and-tell",
+  "title": "Show and Tell",
+  "subtitle": "Generating captions from image features",
+  "track": "VLM",
+  "date": "2014-11",
+  "summary": "Show and Tell conditions an LSTM on an image to generate a caption one word at a time.",
+  "sections": [
+    {
+      "heading": "From image to sequence",
+      "body": "A convolutional network encodes the image. The model passes the image representation into the LSTM before the first word and trains the decoder to predict each caption word given the previous words."
+    },
+    {
+      "heading": "A caption selects details",
+      "body": "An image of two cyclists can be described as “Two people ride along a path.” Training captions teach which details to mention. A plausible caption can omit an object that matters to a later question."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Show and Tell: A Neural Image Caption Generator",
+      "url": "https://arxiv.org/abs/1411.4555",
+      "pdf": "https://arxiv.org/pdf/1411.4555",
+      "locator": "Sections 3–4 and Figure 1 for the image encoder, caption decoder, and training objective."
+    }
+  ],
+  "prereqs": []
+}

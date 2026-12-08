@@ -4,7 +4,7 @@
   "subtitle": "Learning queries that extract visual information for text generation",
   "track": "VLM",
   "date": "2023-01",
-  "summary": "BLIP-2 trains a Q-Former between a frozen image encoder and a frozen language model. A small set of learned queries extracts text-relevant information from the visual features.",
+  "summary": "BLIP-2 learns a query-based connector between a frozen vision encoder and a frozen language model.",
   "sections": [
     {
       "heading": "Why train in two stages?",
@@ -24,7 +24,7 @@
     }
   ],
   "prereqs": [
-    "clip",
+    "blip",
     "flamingo"
   ],
   "model": {

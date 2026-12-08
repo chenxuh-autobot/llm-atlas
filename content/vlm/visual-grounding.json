@@ -1,0 +1,29 @@
+{
+  "id": "visual-grounding",
+  "title": "Visual Grounding",
+  "subtitle": "Matching a referring phrase to an image region",
+  "track": "VLM",
+  "date": "2018-01",
+  "summary": "Visual grounding maps a phrase to a region, with MAttNet separating subject, location, and relationship cues.",
+  "sections": [
+    {
+      "heading": "Describe what must be localized",
+      "body": "Referring expression comprehension takes an image and a phrase such as “the mug to the left of the book.” Its output is a region. MAttNet scores proposed regions using subject, location, and relationship modules whose contributions depend on the phrase."
+    },
+    {
+      "heading": "Check a region prediction",
+      "body": "Two identical mugs both match the subject. A relation to the book can disambiguate them. A benchmark can compare the predicted box with an annotated box using intersection over union, the overlap area divided by the union area."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MAttNet: Modular Attention Network for Referring Expression Comprehension",
+      "url": "https://arxiv.org/abs/1801.08186",
+      "pdf": "https://arxiv.org/pdf/1801.08186",
+      "locator": "The modular attention architecture and referring-expression evaluation."
+    }
+  ],
+  "prereqs": [
+    "bottom-up-attention"
+  ]
+}

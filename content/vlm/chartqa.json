@@ -1,0 +1,29 @@
+{
+  "id": "chartqa",
+  "title": "ChartQA",
+  "subtitle": "Reading charts and reasoning over plotted values",
+  "track": "VLM",
+  "date": "2022-03",
+  "summary": "ChartQA tests whether a model can extract information from charts and apply logical or arithmetic reasoning.",
+  "sections": [
+    {
+      "heading": "Combine visual and numerical evidence",
+      "body": "A question may require matching a legend color to a series, finding two bar heights, and computing their difference. The benchmark includes human-written questions and questions generated from chart summaries."
+    },
+    {
+      "heading": "Control the available inputs",
+      "body": "A system given an associated data table has direct access to quantities that another system must recover from the image. Record whether chart pixels, extracted tables, or reference tables were available before comparing scores."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+      "url": "https://arxiv.org/abs/2203.10244",
+      "pdf": "https://arxiv.org/pdf/2203.10244",
+      "locator": "The Human and Augmented datasets, chart-to-table inputs, and relaxed accuracy."
+    }
+  ],
+  "prereqs": [
+    "docvqa"
+  ]
+}

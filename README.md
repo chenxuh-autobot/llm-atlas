@@ -11,7 +11,7 @@ An open-source study guide to language models, vision-language models, vision-la
 | Track | Guiding question | Reading path |
 | --- | --- | --- |
 | LLM | How does a token read its context? How can multiple experts take the place of one feed-forward network? | [Transformer](content/llm/transformer.json) → [Position-Wise Feed-Forward Network](content/llm/ffn.json) → [Switch Transformer](content/llm/switch.json) |
-| VLM | How can an image be represented so a model can match it with text or generate a description? | [CLIP](content/vlm/clip.json) → [Flamingo](content/vlm/flamingo.json) → [BLIP-2](content/vlm/blip2.json) |
+| VLM | How does information in an image become evidence for a language model? | [Vision Transformer](content/vlm/vit.json) → [CLIP](content/vlm/clip.json) → [BLIP-2](content/vlm/blip2.json) → [LLaVA](content/vlm/llava.json) |
 | VLA | How does a robot turn a camera observation and an instruction into an action? | [RT-1](content/vla/rt1.json) → [RT-2](content/vla/rt2.json) → [OpenVLA](content/vla/openvla.json) |
 | Agent | How does a language model use tools and observations to complete a task? | [The Agent Loop](content/agent/agent-loop.json) → [ReAct](content/agent/react.json) → [Reflexion](content/agent/reflexion.json) |
 
@@ -47,6 +47,27 @@ For memory and reuse, read [PagedAttention](content/llm/pagedattention.json), [p
 [Speculative decoding](content/llm/speculative-decoding.json) and [EAGLE](content/llm/eagle.json) accelerate token generation. [Self-consistency](content/llm/self-consistency.json) spends additional inference work to select an answer, while [constrained decoding](content/llm/constrained-decoding.json) applies an output grammar.
 
 For reasoning, compare [worked CoT examples](content/llm/cot.json) with [zero-shot CoT](content/llm/zero-shot-cot.json). [Plan-and-Solve](content/llm/plan-and-solve.json) prompts the model to outline a solution. [Tree of Thoughts](content/llm/tree-of-thoughts.json) searches several partial solutions, while [Self-Refine](content/llm/self-refine.json) revises a draft using the model’s own feedback. [DeepSeek-R1](content/llm/deepseek-r1.json) covers how post-training can improve reasoning performance.
+
+## VLM reading paths
+
+Use the **Topic** selector to filter the map and index together. Arrows show suggested prerequisites. The Milestones page gives publication order. [Open the VLM map](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM)
+
+| Topic | What to read |
+| --- | --- |
+| [Visual Foundations](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/basics) | Captioning, visual question answering, detector regions, patch features, and phrase grounding. |
+| [Image–Text Alignment and Pretraining](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/alignment) | Joint encoders, contrastive learning, sigmoid pair losses, caption filtering, and data selection. |
+| [Model Architecture and Fusion](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/architecture) | Cross-attention, query resampling, multimodal prefixes, discrete image codes, and multi-layer feature injection. |
+| [Instruction Tuning and Reasoning](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/post-training) | Image-grounded dialogue, instruction supervision, preference rewards, evidence localization, and stepwise rewards. |
+| [Visual Inference](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/inference) | Image tiling, visual-token pruning, variable resolution, long video context, and document decoding. |
+| [Evaluation and Reliability](https://chenxuh-autobot.github.io/llm-atlas/#/track/VLM/evaluation) | Dataset shortcuts, scene text, documents, charts, object hallucination, and multidisciplinary reasoning. |
+
+### Follow an image through a model
+
+Start with [Vision Transformer patches](content/vlm/vit.json), then compare [CLIP](content/vlm/clip.json) and [SigLIP](content/vlm/siglip.json) to see how image features align with text. [Flamingo](content/vlm/flamingo.json) reads vision features through cross-attention, [BLIP-2](content/vlm/blip2.json) learns queries to compress them, and [LLaVA](content/vlm/llava.json) projects them into the language model and trains for visual dialogue.
+
+Compare [InternVL 1.5](content/vlm/internvl-1-5.json) and [Qwen2-VL](content/vlm/qwen2-vl.json) for high-resolution input, then [LLaVA-OneVision](content/vlm/llava-onevision.json) for a token budget that includes video. [DocVQA](content/vlm/docvqa.json), [ChartQA](content/vlm/chartqa.json), and [POPE](content/vlm/pope.json) test different failures in reading, evidence selection, and grounding.
+
+[Visual CoT](content/vlm/visual-cot.json) extends the [LLM reasoning path](content/llm/cot.json) by selecting an image region before answering. [RT-2](content/vla/rt2.json) and [π0](content/vla/pi0.json) continue from visual understanding to robot actions.
 
 ## Agent reading paths
 
@@ -116,11 +137,11 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 | `sources` | The original paper or document `title`, its `url`, and a `locator` such as a section, figure, table, or page. Include a direct `pdf` link when available. |
 | `model` | Optional. The specific model variant `name`, total parameters in billions as `parametersB`, a counting `note`, and the zero-based index `source` in the sources array. |
 
-New entries automatically appear in their track map, milestones, and search. For the LLM or Agent topic filter, add the entry ID to its topic in [app.js](site/app.js). The overview uses the curated `overview` list in [graph.js](site/graph.js).
+New entries automatically appear in their track map, milestones, and search. For the LLM, VLM, or Agent topic filter, add the entry ID to its topic in [app.js](site/app.js). The overview uses the curated `overview` list in [graph.js](site/graph.js).
 
 ## Read the model timelines
 
-The horizontal axis records when each paper first appeared. The vertical axis shows the reported total parameter count of a named model variant on a logarithmic scale. Each chart uses its own axis range. To inspect a variant, select a point or expand the data table for counts and sources. Each chart is downloadable as SVG.
+The horizontal axis records when each paper first appeared. The vertical axis shows the total parameter count of a named model variant on a logarithmic scale. Each chart uses its own axis range. The data table identifies whether a count comes from a paper or from published checkpoint metadata. Select a point to open its entry. Each chart is downloadable as SVG.
 
 Parameter count describes model size. To compare capabilities, consult the tasks, data, and evaluation settings. For mixture-of-experts models, read both the total count and the number of parameters active per token. Multimodal totals can include frozen vision and language components. The LLM timeline also labels the early Transformer translation model as an architectural precursor.
 
