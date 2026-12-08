@@ -1,0 +1,29 @@
+{
+  "id": "awq",
+  "title": "Activation-Aware Weight Quantization",
+  "subtitle": "Using calibration activations to protect sensitive weight channels",
+  "track": "LLM",
+  "date": "2023-06",
+  "summary": "AWQ rescales weight channels before quantization using statistics from representative input activations.",
+  "sections": [
+    {
+      "heading": "Why activations matter",
+      "body": "A small weight change can matter more when the corresponding input channel is large. AWQ uses calibration activations to choose a scaling for each input channel. Scaling a weight column and inversely scaling the corresponding input preserves the original linear operation before rounding."
+    },
+    {
+      "heading": "How AWQ relates to GPTQ",
+      "body": "AWQ searches for channel scales that preserve layer outputs after quantization. GPTQ uses approximate second-order information and compensates for rounding by adjusting remaining weights. Both reduce stored weight precision. Speed depends on how well the runtime and hardware support the resulting format."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "url": "https://arxiv.org/abs/2306.00978",
+      "pdf": "https://arxiv.org/pdf/2306.00978",
+      "locator": "Sections 3.1–3.2 for activation statistics and equivalent scaling, and Section 4 for deployment."
+    }
+  ],
+  "prereqs": [
+    "gptq"
+  ]
+}

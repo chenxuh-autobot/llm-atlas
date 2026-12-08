@@ -25,17 +25,26 @@ Use the **Topic** selector on the LLM map to browse a smaller graph and index. E
 
 | Topic | What to read |
 | --- | --- |
-| [Basic Concepts](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/basics) | Tokenization, attention, sampling, and serving. Compare [continuous batching](content/llm/continuous-batching.json), [KV-cache allocation](content/llm/pagedattention.json), and [weight quantization](content/llm/gptq.json). |
+| [Basic Concepts](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/basics) | Tokenization, attention, next-token prediction, [sampling](content/llm/decoding.json), the [KV cache](content/llm/kv-cache.json), and evaluation. |
 | [Model Architecture](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/architecture) | Recurrent and encoder–decoder models, Transformers, and sparse experts. See [Mamba](content/llm/mamba.json) for selective state spaces and [DeepSeek-V3](content/llm/deepseek-v3.json) for multi-token prediction. |
 | [Pretraining](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/pretraining) | Data quality, [AdamW](content/llm/adamw.json), [learning-rate schedules](content/llm/learning-rate-schedules.json), [mixed precision](content/llm/mixed-precision.json), and [pipeline parallelism](content/llm/pipeline-parallelism.json). |
 | [Mid-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/mid-training) | [Targeted training curricula](content/llm/mid-training.json) and [context extension with YaRN](content/llm/yarn.json). See [OLMo 2](content/llm/olmo2-mid-training.json) and [GLM-5](content/llm/glm-5-mid-training.json) for concrete recipes. |
 | [Post-Training](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/post-training) | Instruction tuning, preference optimization, and distillation. Compare [PPO](content/llm/ppo.json), [STaR](content/llm/star.json), and [process supervision](content/llm/process-supervision.json). |
+| [Model Inference](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/inference) | [Prefill and decode](content/llm/prefill-decode.json), scheduling, cache reuse, quantization, speculative execution, and output constraints. |
 
 ### Follow a token through an LLM
 
 Start with the [embedding and LM head](content/llm/lm-head.json), then read [scaled attention](content/llm/attention.json), [causal masks](content/llm/attention-masks.json), and [residual stream and normalization](content/llm/transformer-normalization.json). The [autoregressive modeling entry](content/llm/causal-lm.json) works through target shifting and cross-entropy. [Sampling](content/llm/decoding.json) and the [KV cache](content/llm/kv-cache.json) cover inference.
 
 To see how the training signal changes after pretraining, compare [supervised fine-tuning](content/llm/sft.json), [DPO](content/llm/dpo.json), [RL with verifiable rewards](content/llm/rlvr.json), and [on-policy distillation](content/llm/on-policy-distillation.json). [Pass@k](content/llm/pass-at-k.json) explains how to interpret scores from multiple sampled attempts.
+
+### Follow a request through model inference
+
+Start with [prefill, decode, and serving latency](content/llm/prefill-decode.json). Compare [continuous batching](content/llm/continuous-batching.json), [chunked prefill](content/llm/chunked-prefill.json), and [disaggregation](content/llm/disaggregated-serving.json) to see how a server schedules a request alongside others.
+
+For memory and reuse, read [PagedAttention](content/llm/pagedattention.json), [prefix caching](content/llm/prefix-caching.json), and [KV-cache quantization](content/llm/kv-cache-quantization.json). [GPTQ](content/llm/gptq.json) and [AWQ](content/llm/awq.json) compress model weights.
+
+[Speculative decoding](content/llm/speculative-decoding.json) and [EAGLE](content/llm/eagle.json) accelerate token generation. [Self-consistency](content/llm/self-consistency.json) spends additional inference work to select an answer, while [constrained decoding](content/llm/constrained-decoding.json) applies an output grammar.
 
 ## Maintain your own copy
 

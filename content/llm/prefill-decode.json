@@ -1,0 +1,35 @@
+{
+  "id": "prefill-decode",
+  "title": "Prefill, Decode, and Serving Latency",
+  "subtitle": "Following one request from prompt to streamed output",
+  "track": "LLM",
+  "date": "2024-01",
+  "summary": "Prefill processes the prompt in parallel. Decode extends the response step by step, reading and updating the cache.",
+  "sections": [
+    {
+      "heading": "Two workloads on one model",
+      "body": "Prefill computes hidden states for the prompt and fills its KV cache. The last prompt position provides scores for the first output token. Standard decoding then processes one new token per active sequence at each iteration. With enough prompt tokens, prefill can make efficient use of matrix compute. At small decode batch sizes, repeatedly reading weights and cached state can dominate latency. Profile the actual hardware and workload to see which resource is limiting."
+    },
+    {
+      "heading": "Measure both ends of the request",
+      "body": "Time to first token (TTFT) includes waiting and prompt processing when measured from request arrival. Time per output token (TPOT) averages the gaps between successive output tokens for a request. Tail inter-token latency can show stalls that an average hides. Throughput aggregates work across requests, so a server can deliver more tokens per second overall while making an individual response slower."
+    },
+    {
+      "heading": "A worked latency estimate",
+      "body": "If 50 output tokens appear with TTFT of 200 ms and mean TPOT of 30 ms, the last token arrives after about 1.67 seconds. There are 49 inter-token gaps.",
+      "formula": "Time to last token ≈ 200 ms + 49 × 30 ms = 1,670 ms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "pdf": "https://arxiv.org/pdf/2401.09670",
+      "locator": "Sections 2–3 for the two phases, latency metrics, and interference."
+    }
+  ],
+  "prereqs": [
+    "kv-cache",
+    "decoding"
+  ]
+}

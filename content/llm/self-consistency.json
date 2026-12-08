@@ -1,0 +1,30 @@
+{
+  "id": "self-consistency",
+  "title": "Self-Consistency Decoding",
+  "subtitle": "Aggregating answers from multiple sampled reasoning paths",
+  "track": "LLM",
+  "date": "2022-03",
+  "summary": "Self-consistency samples several reasoning paths and returns the answer that occurs most often.",
+  "sections": [
+    {
+      "heading": "Vote by final answer",
+      "body": "Sample several continuations of the same chain-of-thought prompt and extract a final answer from each. Different paths that lead to the same answer contribute to one vote total. For extracted answers 12, 12, 14, and 12, the method selects 12."
+    },
+    {
+      "heading": "Why the selection rule matters",
+      "body": "Pass@k counts whether any sampled solution is correct. Self-consistency needs a practical decision rule and uses frequency as its signal. Repeated reasoning errors can produce an incorrect majority. An external verifier provides a different selection signal when available."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "pdf": "https://arxiv.org/pdf/2203.11171",
+      "locator": "Section 2 and Figure 1 for sampling, answer extraction, and voting."
+    }
+  ],
+  "prereqs": [
+    "cot",
+    "decoding"
+  ]
+}

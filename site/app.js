@@ -13,9 +13,7 @@ const trackUrl = t=>t==='all'?'#/':'#/track/'+t;
 const llmTopics = {
   basics: {label:'Basic Concepts', entries:[
     'kneser-ney', 'nplm', 'word2vec', 'bpe', 'sentencepiece', 'lm-head', 'attention',
-    'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'speculative-decoding',
-    'flashattention', 'pagedattention', 'cot', 'test-time-compute', 'mmlu', 'helm', 'gpqa', 'pass-at-k',
-    'continuous-batching', 'gptq'
+    'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'cot', 'mmlu', 'helm', 'gpqa', 'pass-at-k'
   ]},
   architecture: {label:'Model Architecture', entries:[
     'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
@@ -35,6 +33,12 @@ const llmTopics = {
     'lora', 'flan', 'rlhf-summarization', 'instructgpt', 'dpo', 'qlora', 'deepseekmath',
     'sft', 'on-policy-distillation', 'galore', 'deepseek-r1', 'qwen3', 'rlvr', 'ppo', 'star',
     'process-supervision'
+  ]},
+  inference: {label:'Model Inference', entries:[
+    'prefill-decode', 'flashattention', 'speculative-decoding', 'eagle',
+    'continuous-batching', 'pagedattention', 'prefix-caching', 'chunked-prefill',
+    'disaggregated-serving', 'inference-parallelism', 'gptq', 'awq', 'kv-cache-quantization',
+    'self-consistency', 'test-time-compute', 'constrained-decoding'
   ]}
 };
 const llmTopicUrl = id => trackUrl('LLM') + '/' + id;
@@ -65,6 +69,9 @@ function showMap(track, topicId) {
     const topicEntries = llmTopics[id]?.entries;
     return topicEntries ? trackEntries.filter(entry=>topicEntries.includes(entry.id)) : trackEntries;
   }
+  function mapTitle(id) {
+    return llmTopics[id]?.label ?? (track === 'all' ? 'Knowledge Map' : tracks[track].name);
+  }
   let subset = entriesForTopic(selected);
   const topicFilter = track === 'LLM' ? `<label class="topic-filter">Topic
     <select id="llm-topic"><option value="">All LLM topics</option>
@@ -74,7 +81,7 @@ function showMap(track, topicId) {
   main.innerHTML=`<header class="hero"><div><h1>Foundation Model Atlas</h1><p>Trace how language models evolved and how they came to work with images, actions, and tools.</p></div>
     <div class="stats"><div><strong>${entries.length}</strong><span>Entries</span></div><div><strong>${Object.keys(tracks).length}</strong><span>Tracks</span></div><div><strong>${papers.length}</strong><span>References</span></div></div></header>
     ${topicFilter}
-    <section class="workspace" aria-label="Knowledge map and entry index"><div class="map-panel"><div class="maphead"><h2>${track==='all'?'Knowledge Map':tracks[track].name}</h2>${tabs(track)}</div>
+    <section class="workspace" aria-label="Knowledge map and entry index"><div class="map-panel"><div class="maphead"><h2 id="map-heading">${esc(mapTitle(selected))}</h2>${tabs(track)}</div>
     <div class="graph-area"></div><div class="mapfoot"><div class="legend">${Object.keys(tracks).map(marker).join('')}</div><small>${track==='all'?'Drag to pan. Dashed links span other entries.':'Drag to pan. Arrows point to follow-on topics.'}</small></div></div>
     <aside class="index-panel"><div class="indexhead"><h2>Entry Index</h2><span class="count" id="matches" aria-live="polite"></span></div>
     ${searchField('Search entries or papers','entry-search')}<div class="index-list"></div></aside></section>
@@ -96,6 +103,7 @@ function showMap(track, topicId) {
   if (filter) {
     filter.onchange = () => {
       subset = entriesForTopic(filter.value);
+      document.getElementById('map-heading').textContent = mapTitle(filter.value);
       const url = filter.value ? llmTopicUrl(filter.value) : trackUrl(track);
       history.replaceState(history.state, '', url);
       stopGraph?.();

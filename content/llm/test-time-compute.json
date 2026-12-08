@@ -27,6 +27,7 @@
     "cot",
     "chinchilla",
     "pass-at-k",
-    "process-supervision"
+    "process-supervision",
+    "self-consistency"
   ]
 }

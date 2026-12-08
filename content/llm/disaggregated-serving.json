@@ -1,0 +1,29 @@
+{
+  "id": "disaggregated-serving",
+  "title": "Disaggregated Prefill and Decode",
+  "subtitle": "Separating the two serving phases across worker pools",
+  "track": "LLM",
+  "date": "2024-01",
+  "summary": "Disaggregated serving runs prefill and decode on separate workers and transfers the prompt’s KV cache between them.",
+  "sections": [
+    {
+      "heading": "Why separate the phases",
+      "body": "A long prompt can make an iteration take much longer than a decode-only iteration. Separate worker pools can reduce interference and let each phase use its own parallelism and replica count. DistServe optimizes goodput, which it measures using the highest supported request rate at a target fraction meeting latency objectives."
+    },
+    {
+      "heading": "The handoff has a cost",
+      "body": "Prefill workers build the prompt cache. Decode workers need that state to continue generation, so cache transfer can become a bottleneck on a slow or busy interconnect. Compare disaggregated and colocated systems under the same prompt lengths, output lengths, traffic, and latency targets."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "pdf": "https://arxiv.org/pdf/2401.09670",
+      "locator": "Sections 2–3 for the metric and system design, and Section 4 for placement and communication."
+    }
+  ],
+  "prereqs": [
+    "prefill-decode"
+  ]
+}

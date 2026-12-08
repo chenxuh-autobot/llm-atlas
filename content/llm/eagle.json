@@ -1,0 +1,30 @@
+{
+  "id": "eagle",
+  "title": "EAGLE Feature-Based Drafting",
+  "subtitle": "Predicting draft tokens from target-model features",
+  "track": "LLM",
+  "date": "2024-01",
+  "summary": "EAGLE proposes draft tokens using a lightweight predictor that reuses hidden features from the target model.",
+  "sections": [
+    {
+      "heading": "Why predict a feature",
+      "body": "Multiple next tokens can follow the same prefix, and the target hidden feature for the next position depends on which token was chosen. EAGLE combines preceding target features with token inputs shifted one step ahead. Its predictor proposes a feature, which the target head maps to token probabilities."
+    },
+    {
+      "heading": "Verification and acceptance",
+      "body": "The target model evaluates a tree of draft candidates. Speculative acceptance and correction use the target distribution to decide which draft tokens can be kept. Speed depends on draft overhead, the number of accepted tokens, and whether the workload leaves compute available for verifying them together."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "url": "https://arxiv.org/abs/2401.15077",
+      "pdf": "https://arxiv.org/pdf/2401.15077",
+      "locator": "Section 3 and Figures 3 and 6 for feature uncertainty, feature prediction, and tree-structured drafting."
+    }
+  ],
+  "prereqs": [
+    "speculative-decoding",
+    "lm-head"
+  ]
+}

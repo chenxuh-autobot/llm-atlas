@@ -1,0 +1,31 @@
+{
+  "id": "inference-parallelism",
+  "title": "Parallelism for Model Serving",
+  "subtitle": "Splitting model work or replicating it across devices",
+  "track": "LLM",
+  "date": "2022-06",
+  "summary": "Serving parallelism divides model weights or requests across devices, trading memory capacity for communication and coordination.",
+  "sections": [
+    {
+      "heading": "Replicate or split",
+      "body": "If the model fits on one device, replicating it lets independent requests run on different devices. For a model that needs more memory, tensor parallelism splits per-layer work and combines results with collectives. Pipeline parallelism puts successive layer groups on different devices and carries activations across boundaries."
+    },
+    {
+      "heading": "Sparse experts and the interconnect",
+      "body": "Expert parallelism places different experts on different devices. The runtime dispatches each token to its selected experts and aggregates their outputs. Link bandwidth, routing imbalance, and batch shape can dominate the cost even when relatively few expert weights are active per token."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale",
+      "url": "https://arxiv.org/abs/2207.00032",
+      "pdf": "https://arxiv.org/pdf/2207.00032",
+      "locator": "Sections IV–V for dense multi-GPU inference and sparse expert placement."
+    }
+  ],
+  "prereqs": [
+    "megatron-lm",
+    "pipeline-parallelism",
+    "moe"
+  ]
+}

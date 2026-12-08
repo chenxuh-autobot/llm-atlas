@@ -1,0 +1,29 @@
+{
+  "id": "constrained-decoding",
+  "title": "Grammar-Constrained Decoding",
+  "subtitle": "Enforcing an output grammar during generation",
+  "track": "LLM",
+  "date": "2023-07",
+  "summary": "Constrained decoding masks tokens that would make the partial output incompatible with a specified grammar.",
+  "sections": [
+    {
+      "heading": "Keep track of which continuations are legal",
+      "body": "A regular expression or grammar represents permitted output structures. At each step, combine the parser state with candidate token strings to determine which tokens keep the prefix valid. Mask the rest before sampling. A token may contain several characters, so the constraint checker must advance through the token’s whole text."
+    },
+    {
+      "heading": "Structure and correctness",
+      "body": "A grammar can ensure the output has the syntax needed for a field such as a date. Whether the date is correct still depends on the input, the model’s prediction, and any external validation. Constrained decoding changes the generated distribution by restricting its support."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Efficient Guided Generation for Large Language Models",
+      "url": "https://arxiv.org/abs/2307.09702",
+      "pdf": "https://arxiv.org/pdf/2307.09702",
+      "locator": "Sections 2–4 and Algorithm 2 for token masking, indexing valid continuations, and extending the method to grammars."
+    }
+  ],
+  "prereqs": [
+    "decoding"
+  ]
+}

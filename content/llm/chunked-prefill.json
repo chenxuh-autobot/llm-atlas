@@ -1,0 +1,30 @@
+{
+  "id": "chunked-prefill",
+  "title": "Chunked Prefill",
+  "subtitle": "Scheduling long prompts around active generations",
+  "track": "LLM",
+  "date": "2024-03",
+  "summary": "Chunked prefill processes a long prompt over several scheduling iterations so updates to ongoing responses can continue.",
+  "sections": [
+    {
+      "heading": "Why a long prompt can interrupt streaming",
+      "body": "Scheduling operates on iterations. Inserting a long prompt into one iteration can make every active decoder wait until that prompt is processed. Sarathi-Serve splits the prompt into chunks and budgets how many prefill tokens to combine with ongoing decode steps."
+    },
+    {
+      "heading": "Choosing the chunk budget",
+      "body": "With an illustrative limit of 1,024 prefill tokens per iteration, a 4,096-token prompt can be processed in four chunks. Later chunks still attend to the cached earlier chunks. Smaller chunks may smooth inter-token latency, but too much chunking can slow prompt processing through extra iterations and repeated cache reads."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+      "url": "https://arxiv.org/abs/2403.02310",
+      "pdf": "https://arxiv.org/pdf/2403.02310",
+      "locator": "Sections 4.1–4.3 and Figure 7 for chunking, hybrid batches, and token budgets."
+    }
+  ],
+  "prereqs": [
+    "prefill-decode",
+    "continuous-batching"
+  ]
+}
