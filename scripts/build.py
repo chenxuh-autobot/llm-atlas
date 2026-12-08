@@ -63,6 +63,26 @@ def read_entries():
                     if "announcement" in release:
                         link = urlsplit(release["announcement"])
                         require(link.scheme == "https" and link.netloc, f"{path}: invalid announcement")
+        if "arenaBenchmark" in item:
+            benchmark = item["arenaBenchmark"]
+            text_fields(benchmark, ("snapshot", "url", "method"), path)
+            date.fromisoformat(benchmark["snapshot"])
+            names = {release["name"] for group in item["releaseHistory"].values() for release in group}
+            require(benchmark["scores"] and benchmark["scores"].keys() <= names, f"{path}: unknown benchmark release")
+            benchmark_urls = [benchmark["url"], benchmark["method"]]
+            for score in benchmark["scores"].values():
+                text_fields(score, ("model",), path)
+                lower, rating, upper = (score[field] for field in ("lower", "rating", "upper"))
+                require(all(positive_number(value) for value in (lower, rating, upper)) and lower <= rating <= upper,
+                        f"{path}: invalid Arena rating or confidence bounds")
+                require(type(score["votes"]) is int and score["votes"] > 0, f"{path}: invalid Arena vote count")
+                if "date" in score:
+                    text_fields(score, ("date", "dateUrl"), path)
+                    date.fromisoformat(score["date"])
+                    benchmark_urls.append(score["dateUrl"])
+            for url in benchmark_urls:
+                link = urlsplit(url)
+                require(link.scheme == "https" and link.netloc, f"{path}: invalid benchmark source")
         require(isinstance(item.get("prereqs"), list), f"{path}: prereqs")
         if "model" in item:
             model = item["model"]

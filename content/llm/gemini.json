@@ -33,6 +33,28 @@
       {"name": "Gemini 4 Neon", "date": "2026-11-18", "source": 12}
     ]
   },
+  "arenaBenchmark": {
+    "snapshot": "2026-11-22",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/text_style_control/latest-00000-of-00001.parquet",
+    "method": "https://arena.ai/blog/style-control",
+    "scores": {
+      "Gemini 1.0 Pro": {"model": "Gemini Pro (Dev API)", "rating": 1236.9339, "lower": 1229.6303, "upper": 1244.2374, "votes": 18354, "date": "2023-12-13", "dateUrl": "https://blog.google/innovation-and-ai/products/google-gemini-pro-imagen-duet-ai-update/"},
+      "Gemini 1.5 Pro": {"model": "Gemini 1.5 Pro (001)", "rating": 1324.0901, "lower": 1320.1032, "upper": 1328.077, "votes": 79138, "date": "2024-05-24", "dateUrl": "https://docs.cloud.google.com/gemini/platform/models/model-versions"},
+      "Gemini 1.5 Flash": {"model": "Gemini 1.5 Flash (001)", "rating": 1286.5694, "lower": 1282.0676, "upper": 1291.0712, "votes": 62833, "date": "2024-05-24", "dateUrl": "https://docs.cloud.google.com/gemini/platform/models/model-versions"},
+      "Gemini 2.0 Flash": {"model": "Gemini 2.0 Flash (001)", "rating": 1360.0974, "lower": 1356.284, "upper": 1363.9108, "votes": 43415, "date": "2025-02-05", "dateUrl": "https://docs.cloud.google.com/gemini/platform/models/model-versions"},
+      "Gemini 2.5 Pro": {"model": "Gemini 2.5 Pro", "rating": 1445.4445, "lower": 1442.9781, "upper": 1447.9109, "votes": 124637, "date": "2025-06-17", "dateUrl": "https://docs.cloud.google.com/gemini/platform/models/model-versions"},
+      "Gemini 2.5 Flash": {"model": "Gemini 2.5 Flash", "rating": 1409.1739, "lower": 1406.7321, "upper": 1411.6157, "votes": 124811, "date": "2025-06-17", "dateUrl": "https://docs.cloud.google.com/gemini/platform/models/model-versions"},
+      "Gemini 3 Pro": {"model": "Gemini 3 Pro", "rating": 1485.7687, "lower": 1481.9671, "upper": 1489.5704, "votes": 41794},
+      "Gemini 3 Flash": {"model": "Gemini 3 Flash", "rating": 1472.9557, "lower": 1468.6053, "upper": 1477.3061, "votes": 31096},
+      "Gemini 3.1 Pro": {"model": "Gemini 3.1 Pro Preview", "rating": 1486.703, "lower": 1483.7763, "upper": 1489.6298, "votes": 131773},
+      "Gemini 3.5 Flash": {"model": "Gemini 3.5 Flash (High)", "rating": 1478.2415, "lower": 1474.3291, "upper": 1482.1538, "votes": 47406},
+      "Gemini 3.8 Flash": {"model": "Gemini 3.8 Flash (High)", "rating": 1497.9542, "lower": 1493.9558, "upper": 1501.9527, "votes": 76031},
+      "Gemini 4 Argon": {"model": "Gemini 4 Argon (High)", "rating": 1519.8114, "lower": 1514.7822, "upper": 1524.8407, "votes": 28856},
+      "Gemini 4 Carbon": {"model": "Gemini 4 Carbon (High)", "rating": 1526.5439, "lower": 1516.9231, "upper": 1536.1648, "votes": 4255},
+      "Gemini 4 Hydrogen": {"model": "Gemini 4 Hydrogen (High)", "rating": 1490.1354, "lower": 1481.1661, "upper": 1499.1047, "votes": 4737},
+      "Gemini 4 Neon": {"model": "Gemini 4 Neon (High)", "rating": 1512.2269, "lower": 1503.7653, "upper": 1520.6886, "votes": 5611}
+    }
+  },
   "sections": [
     {
       "heading": "December 2023 · Gemini 1.0",
