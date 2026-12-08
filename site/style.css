@@ -197,6 +197,6 @@ td a {color:var(--green);text-decoration:underline}
 .event b {font:600 19px var(--serif)}
 .event:hover b {text-decoration:underline}
 .event small {display:block;color:var(--muted);font-size:14px}
-@media(max-width:760px){.epoch{display:block}.epoch h2{font-size:28px}.event{grid-template-columns:42px 47px minmax(0,1fr);gap:8px}.mast nav{gap:20px}}
+@media(max-width:760px){.epoch{display:block}.epoch h2{font-size:28px}.event{grid-template-columns:42px 47px minmax(0,1fr);gap:8px}.mast nav{justify-content:space-between;gap:clamp(6px,2vw,20px)}}
 .graph-tools .link-toggle {font:13px var(--sans);border-right:1px solid var(--line)}
 .link-toggle[aria-pressed="true"] {background:#e0eade;color:var(--green)}
