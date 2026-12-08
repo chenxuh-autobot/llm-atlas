@@ -1,0 +1,22 @@
+[
+  {
+    "organization": "Reflection AI",
+    "family": "Beam",
+    "date": "2026-10-16",
+    "dateBasis": "Public release",
+    "url": "https://reflection.ai/blog/beam-is-available",
+    "models": [
+      {
+        "name": "Beam-1.0-501B-A23B",
+        "parametersB": 501,
+        "representative": true,
+        "activeB": 23,
+        "sizeUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+        "reportTitle": "Beam Model Technical Report",
+        "report": "https://reflection.ai/documents/beam-model-tech-report.pdf",
+        "pdf": "https://reflection.ai/documents/beam-model-tech-report.pdf",
+        "note": "Reflection’s open-weight flagship is a 501B mixture of experts with 23B active parameters per token."
+      }
+    ]
+  }
+]

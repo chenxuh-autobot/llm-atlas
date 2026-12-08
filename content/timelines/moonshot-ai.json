@@ -194,12 +194,13 @@
       {
         "name": "Kimi K3.1 Pro",
         "parametersB": 2780.0,
-        "note": "The published checkpoint contains approximately 2.78 trillion parameter elements.",
+        "note": "The open checkpoint is approximately 2.78T parameters according to the publisher’s model metadata. The model card covers its multimodal reasoning and evaluation setup.",
         "tracks": [
           "LLM",
           "VLM"
         ],
-        "sizeUrl": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro?expand=safetensors"
+        "sizeUrl": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+        "representative": true
       }
     ]
   }

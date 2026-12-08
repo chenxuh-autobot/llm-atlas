@@ -36,5 +36,23 @@
         "note": "StepFun reports approximately 198B total parameters, including a 196B sparse language backbone and a 1.8B vision encoder."
       }
     ]
+  },
+  {
+    "organization": "StepFun",
+    "family": "Step",
+    "date": "2026-02-11",
+    "dateBasis": "Paper date",
+    "url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash",
+    "models": [
+      {
+        "name": "Step-3.5-Flash",
+        "parametersB": 196,
+        "representative": true,
+        "activeB": 11,
+        "report": "https://arxiv.org/abs/2602.10604",
+        "pdf": "https://arxiv.org/pdf/2602.10604",
+        "note": "The technical report describes a 196B sparse model with roughly 11B active per token. Sliding-window attention and multi-token prediction support efficient agent workflows."
+      }
+    ]
   }
 ]

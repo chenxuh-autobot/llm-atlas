@@ -143,7 +143,9 @@
         "name": "Gemma 3 27B",
         "parametersB": 27.0,
         "report": "https://arxiv.org/abs/2503.19786",
-        "pdf": "https://arxiv.org/pdf/2503.19786"
+        "pdf": "https://arxiv.org/pdf/2503.19786",
+        "representative": true,
+        "note": "Representative dense Gemma 3 checkpoint. The model extends context and adds image inputs alongside text."
       }
     ]
   },

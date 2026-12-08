@@ -9,3 +9,4 @@ Product names and logos belong to their respective owners. The atlas uses the ma
 - OpenVLA uses the initials of the [collaborative project](https://openvla.github.io/).
 - The marks for [IPEC](https://huggingface.co/IPEC-COMMUNITY), [Robbyant](https://huggingface.co/robbyant), [X Square Robot](https://huggingface.co/x-square-robot), and [Xiaomi Robotics](https://huggingface.co/XiaomiRobotics) come from their publisher profiles.
 - [OpenBMB](https://huggingface.co/openbmb) and [OpenGVLab](https://huggingface.co/OpenGVLab) use their publisher profile marks.
+- Thinking Machines Lab uses its [site icon](https://thinkingmachines.ai/images/favicon-32x32.png).

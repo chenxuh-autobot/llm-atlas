@@ -1,0 +1,18 @@
+[
+  {
+    "organization": "IBM",
+    "family": "Granite 4",
+    "date": "2025-10-02",
+    "dateBasis": "Public release",
+    "url": "https://huggingface.co/ibm-granite/granite-4.0-h-small",
+    "models": [
+      {
+        "name": "Granite 4.0 H Small",
+        "parametersB": 32,
+        "representative": true,
+        "activeB": 9,
+        "note": "IBM reports 32B total and 9B active parameters. The Small hybrid checkpoint combines attention, Mamba, and sparse experts."
+      }
+    ]
+  }
+]

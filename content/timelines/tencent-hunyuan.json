@@ -163,7 +163,8 @@
         "sizeUrl": "https://huggingface.co/api/models/tencent/Hy-Memory-30B-A3B?expand=safetensors",
         "note": "The provider checkpoint contains 30,064,725,888 stored parameter elements. The date is the repository creation date in the registry.",
         "report": "https://arxiv.org/abs/2610.22196",
-        "pdf": "https://arxiv.org/pdf/2610.22196"
+        "pdf": "https://arxiv.org/pdf/2610.22196",
+        "representative": true
       }
     ]
   },
@@ -221,16 +222,18 @@
     "models": [
       {
         "name": "Hy4",
-        "parametersB": 770,
+        "parametersB": 774.43,
         "activeB": 49,
         "tracks": [
           "LLM",
           "VLM"
         ],
-        "note": "The date marks the open-weight release.",
+        "note": "The full public checkpoint contains about 774.43B parameters. The system card separately reports the 770B text backbone, vision encoder, and DFly2 drafter.",
         "report": "https://github.com/Tencent-Hunyuan/Hy4#system-card",
-        "reportTitle": "Hy4 System Card on the official model repository",
-        "representative": true
+        "reportTitle": "Hy4 System Card",
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/api/models/tencent/Hy4",
+        "pdf": "https://hy.tencent.ai/Hy4_system_card.pdf"
       }
     ]
   }

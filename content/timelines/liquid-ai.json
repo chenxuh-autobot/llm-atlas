@@ -18,5 +18,23 @@
         "note": "Table 1 reports 1.92B parameters across the language model, vision encoder, and projector. The model accepts images and video."
       }
     ]
+  },
+  {
+    "organization": "Liquid AI",
+    "family": "LFM3",
+    "date": "2026-10-27",
+    "dateBasis": "Public release",
+    "url": "https://www.liquid.ai/blog/lfm3",
+    "models": [
+      {
+        "name": "LFM3-1.7B",
+        "parametersB": 1.73,
+        "representative": true,
+        "sizeUrl": "https://arxiv.org/html/2612.00514",
+        "report": "https://arxiv.org/abs/2612.00514",
+        "pdf": "https://arxiv.org/pdf/2612.00514",
+        "note": "Table 1 of the technical report lists 1.73B parameters for the text checkpoint. Its hybrid backbone is designed for on-device inference."
+      }
+    ]
   }
 ]

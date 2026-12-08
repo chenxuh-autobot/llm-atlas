@@ -458,7 +458,12 @@
       {
         "name": "Qwen3-Coder-Next",
         "parametersB": 80.0,
-        "activeB": 3.0
+        "activeB": 3.0,
+        "representative": true,
+        "note": "The report gives 80B total and 3B active parameters. The hybrid architecture is adapted for coding agents and long-context repository work.",
+        "report": "https://arxiv.org/abs/2603.00729",
+        "pdf": "https://arxiv.org/pdf/2603.00729",
+        "reportTitle": "Qwen3-Coder-Next Technical Report"
       }
     ]
   },
@@ -577,7 +582,9 @@
           "LLM",
           "VLM"
         ],
-        "representative": true
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+        "note": "The publisher’s Qwen3.8-2.4T-A95B checkpoint confirms the rounded total of 2.4T and 95B active."
       }
     ]
   },
@@ -636,6 +643,25 @@
         "report": "https://arxiv.org/abs/2502.13923",
         "pdf": "https://arxiv.org/pdf/2502.13923",
         "note": "The total includes the vision encoder. Qwen2.5-VL improves document understanding, visual grounding, and temporal localization with time-aware position encoding."
+      }
+    ]
+  },
+  {
+    "organization": "Alibaba Qwen",
+    "family": "Qwen4",
+    "date": "2026-12-04",
+    "dateBasis": "Public release",
+    "url": "https://github.com/QwenLM/Qwen4",
+    "models": [
+      {
+        "name": "Qwen4-35B-A3B",
+        "parametersB": 56.82,
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+        "reportTitle": "Qwen4 Technical Report",
+        "report": "https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf",
+        "pdf": "https://raw.githubusercontent.com/QwenLM/Qwen4/main/tech_report.pdf",
+        "note": "The public checkpoint records about 56.82B parameters across the 35B-class main model, n-gram embeddings, and multi-token prediction layers. The model name describes the main MoE."
       }
     ]
   }

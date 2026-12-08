@@ -18,5 +18,41 @@
         "note": "The full checkpoint adds a visual encoder and projector to the 32B-class language model. Aya Vision focuses on multilingual visual understanding."
       }
     ]
+  },
+  {
+    "organization": "Cohere Labs",
+    "family": "Command A",
+    "date": "2025-03-13",
+    "dateBasis": "Public release",
+    "url": "https://cohere.com/blog/command-a",
+    "models": [
+      {
+        "name": "Command A",
+        "parametersB": 111,
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025",
+        "report": "https://arxiv.org/abs/2504.00698",
+        "pdf": "https://arxiv.org/pdf/2504.00698",
+        "note": "The 111B dense model focuses on multilingual enterprise tasks, retrieval, and tool use."
+      }
+    ]
+  },
+  {
+    "organization": "Cohere Labs",
+    "family": "Command A",
+    "date": "2026-05-20",
+    "dateBasis": "Public release",
+    "url": "https://docs.cohere.com/v2/changelog/command-a-plus-05-2026",
+    "models": [
+      {
+        "name": "Command A+",
+        "parametersB": 218,
+        "representative": true,
+        "activeB": 25,
+        "sizeUrl": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16",
+        "note": "The first sparse Command model has 218B total and 25B active parameters. It handles multilingual reasoning, tool use, and image inputs.",
+        "id": "cohere-labs-command-a-plus"
+      }
+    ]
   }
 ]

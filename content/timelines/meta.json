@@ -297,5 +297,43 @@
         "representative": true
       }
     ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Muse Glimmer",
+    "date": "2026-08-10",
+    "dateBasis": "Public release",
+    "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
+    "models": [
+      {
+        "name": "Muse Glimmer 30B",
+        "parametersB": 29.6,
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+        "report": "https://arxiv.org/abs/2610.24628",
+        "pdf": "https://arxiv.org/pdf/2610.24628",
+        "note": "Meta reports 29.6B total parameters including the perception encoder. The model distills Muse Spark for text-and-image reasoning and tool use on consumer hardware."
+      }
+    ]
+  },
+  {
+    "organization": "Meta",
+    "family": "Muse Spark",
+    "date": "2026-10-15",
+    "dateBasis": "Public release",
+    "url": "https://research.meta.ai/blog/muse-spark-open",
+    "models": [
+      {
+        "name": "Muse Spark Open",
+        "parametersB": 816,
+        "representative": true,
+        "activeB": 42,
+        "sizeUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+        "report": "https://research.meta.ai/static/muse-spark-open-evaluation-methodology",
+        "pdf": "https://research.meta.ai/static/muse-spark-open-evaluation-methodology",
+        "reportTitle": "Muse Spark Open Evaluation Methodology",
+        "note": "Meta reports 816B total and 42B active parameters for the open-weight Muse Spark checkpoint, a multimodal mixture of experts with a one-million-token context."
+      }
+    ]
   }
 ]

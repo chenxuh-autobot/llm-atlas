@@ -151,8 +151,14 @@
     "models": [
       {
         "name": "GLM-5.3",
-        "parametersB": 744.0,
-        "activeB": 40.0
+        "parametersB": 753.33,
+        "activeB": 40.0,
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/api/models/zai-org/GLM-5.3",
+        "note": "The plotted value covers the complete published checkpoint. The model follows the GLM-5 family design and targets agentic coding and long-context reasoning.",
+        "report": "https://arxiv.org/abs/2602.15763",
+        "pdf": "https://arxiv.org/pdf/2602.15763",
+        "reportTitle": "GLM-5 family technical report cited by the publisher"
       }
     ]
   },

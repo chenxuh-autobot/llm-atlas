@@ -141,5 +141,22 @@
         "note": "Molmo2 brings point-based grounding to video, including object tracking and counting. The total covers the full 8B-class checkpoint."
       }
     ]
+  },
+  {
+    "organization": "Allen Institute for AI",
+    "family": "Olmo 3",
+    "date": "2025-12",
+    "dateBasis": "Release month",
+    "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
+    "models": [
+      {
+        "name": "Olmo 3.1 32B Think",
+        "parametersB": 32,
+        "representative": true,
+        "report": "https://arxiv.org/abs/2512.13961",
+        "pdf": "https://arxiv.org/pdf/2512.13961",
+        "note": "Ai2 publishes the 32B model, training data, code, and intermediate checkpoints. The technical report describes extended reinforcement learning for the 3.1 Think checkpoint."
+      }
+    ]
   }
 ]

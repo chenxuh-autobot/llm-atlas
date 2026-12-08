@@ -157,7 +157,10 @@
         "name": "Mistral Large 3",
         "parametersB": 675.0,
         "activeB": 41.0,
-        "featured": true
+        "featured": true,
+        "representative": true,
+        "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+        "note": "Mistral’s open-weight flagship from December 2025 uses a mixture of experts and supports images and multilingual text."
       }
     ]
   },
@@ -198,7 +201,10 @@
         "name": "Mistral Large 4",
         "parametersB": 1000.0,
         "activeB": 52.0,
-        "representative": true
+        "representative": true,
+        "report": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf",
+        "pdf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/assets/technical_report.pdf",
+        "reportTitle": "Mistral Large 4 Technical Report"
       }
     ]
   },

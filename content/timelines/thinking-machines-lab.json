@@ -1,0 +1,39 @@
+[
+  {
+    "organization": "Thinking Machines Lab",
+    "family": "Inkling",
+    "date": "2026-07-15",
+    "dateBasis": "Public release",
+    "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+    "models": [
+      {
+        "name": "Inkling",
+        "parametersB": 975,
+        "representative": true,
+        "activeB": 41,
+        "report": "https://thinkingmachines.ai/news/introducing-inkling/#the-making-of-inkling",
+        "reportTitle": "Inkling architecture and training",
+        "note": "The developer’s first open-weight foundation model has 975B total and 41B active parameters. It combines native multimodal inputs with a one-million-token context."
+      }
+    ]
+  },
+  {
+    "organization": "Thinking Machines Lab",
+    "family": "Inkling 2",
+    "date": "2026-11-05",
+    "dateBasis": "Public release",
+    "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+    "models": [
+      {
+        "name": "Inkling 2 Small",
+        "parametersB": 594,
+        "representative": true,
+        "activeB": 17,
+        "sizeUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+        "report": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+        "reportTitle": "Inkling 2 Small Model Card",
+        "note": "The second-generation checkpoint supports text and image inputs and variable reasoning effort. The service launched on November 5, and the weights were published on November 12."
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "organization": "Xiaomi MiMo",
+    "family": "MiMo V2",
+    "date": "2025-12-16",
+    "dateBasis": "Public announcement",
+    "url": "https://mimo.mi.com/docs/news/previous-news/news20251216",
+    "models": [
+      {
+        "name": "MiMo-V2-Flash",
+        "parametersB": 309,
+        "representative": true,
+        "activeB": 15,
+        "sizeUrl": "https://arxiv.org/html/2601.02780",
+        "report": "https://arxiv.org/abs/2601.02780",
+        "pdf": "https://arxiv.org/pdf/2601.02780",
+        "note": "The paper reports 309B total and 15B active parameters. Hybrid attention and multi-token prediction target efficient long-context inference."
+      }
+    ]
+  },
+  {
+    "organization": "Xiaomi MiMo",
+    "family": "MiMo V2.5",
+    "date": "2026-04-28",
+    "dateBasis": "Public release",
+    "url": "https://mimo.mi.com/docs/en-US/news/latest/v2.5-open-sourced",
+    "models": [
+      {
+        "name": "MiMo-V2.5-Pro",
+        "parametersB": 1020,
+        "representative": true,
+        "activeB": 42,
+        "sizeUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+        "note": "Xiaomi’s model card reports 1.02T total and 42B active parameters. The release extends the V2 hybrid-attention design to a flagship reasoning model."
+      }
+    ]
+  },
+  {
+    "organization": "Xiaomi MiMo",
+    "family": "MiMo V2.6",
+    "date": "2026-09-22",
+    "dateBasis": "Public announcement",
+    "url": "https://mimo.mi.com/docs/en-US/news/latest/v2-6",
+    "models": [
+      {
+        "name": "MiMo-V2.6-Pro-RL",
+        "parametersB": 1020,
+        "representative": true,
+        "activeB": 42,
+        "sizeUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+        "report": "https://arxiv.org/abs/2610.11959",
+        "pdf": "https://arxiv.org/pdf/2610.11959",
+        "note": "Xiaomi’s flagship V2.6 checkpoint has 1.02T total and 42B active parameters. The report describes scaling reinforcement learning across tasks and harnesses with a shared training run."
+      }
+    ]
+  }
+]

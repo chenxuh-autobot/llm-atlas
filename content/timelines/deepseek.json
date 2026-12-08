@@ -333,11 +333,13 @@
     "models": [
       {
         "name": "DeepSeek-V3.2",
-        "parametersB": 671.0,
+        "parametersB": 685.36,
         "activeB": 37.0,
-        "note": "The provider reports the model total excluding the separate multi-token prediction module where applicable.",
+        "sizeUrl": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+        "note": "The public checkpoint contains about 685.36B parameters including the multi-token prediction module. The release uses DeepSeek Sparse Attention for efficient long-context reasoning.",
         "report": "https://arxiv.org/abs/2512.02556",
-        "pdf": "https://arxiv.org/pdf/2512.02556"
+        "pdf": "https://arxiv.org/pdf/2512.02556",
+        "representative": true
       },
       {
         "name": "DeepSeek-V3.2-Speciale",
@@ -416,6 +418,25 @@
         "pdf": "https://arxiv.org/pdf/2601.20552",
         "entry": "deepseek-ocr2",
         "note": "This document-focused VLM uses a visual encoder that reorders image tokens by context before decoding. The count covers the full published checkpoint."
+      }
+    ]
+  },
+  {
+    "organization": "DeepSeek",
+    "family": "DeepSeek V4",
+    "date": "2026-09-10",
+    "dateBasis": "Public release",
+    "url": "https://api-docs.deepseek.com/news/news260910/",
+    "models": [
+      {
+        "name": "DeepSeek-V4.1-Flash",
+        "parametersB": 763.21,
+        "representative": true,
+        "sizeUrl": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash",
+        "reportTitle": "DeepSeek-V4.1-Flash Technical Report",
+        "report": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+        "pdf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf",
+        "note": "The published checkpoint records about 763.21B parameters. DeepSeek describes 552B backbone parameters and 196B in Engram conditional memory. Prefill and decode have separate activation counts."
       }
     ]
   }

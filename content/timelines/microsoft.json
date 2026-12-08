@@ -177,8 +177,12 @@
       {
         "name": "Phi-4-reasoning-plus",
         "parametersB": 14.7,
-        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning-plus?expand=safetensors",
-        "note": "The provider checkpoint contains 14,659,507,200 stored parameter elements. The date is the repository creation date in the registry."
+        "sizeUrl": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning-plus",
+        "note": "The report presents the 14B-class Phi-4 reasoning family. This checkpoint adds reinforcement learning after supervised reasoning training.",
+        "representative": true,
+        "report": "https://arxiv.org/abs/2504.21318",
+        "pdf": "https://arxiv.org/pdf/2504.21318",
+        "reportTitle": "Phi-4-reasoning Technical Report"
       }
     ]
   },
