@@ -92,7 +92,7 @@ const agentTopics = {
 };
 const topicsByTrack = {LLM: llmTopics, VLM: vlmTopics, Agent: agentTopics};
 const trackTopicUrl = (track, id) => trackUrl(track) + '/' + id;
-let entries, timelines, byId, repo, branch, papers, stopGraph;
+let entries, timelines, byId, repo, branch, papers, stopPage;
 
 function indexPapers() {
   const index = new Map();
@@ -140,7 +140,7 @@ function showMap(track, topicId) {
     <section class="routes"><h2>Explore by Track</h2><div class="route-grid">${Object.entries(tracks).map(([key,t])=>
       `<a class="route-card" href="${trackUrl(key)}">${marker(key)}<strong>${t.name}</strong><small>${t.detail}</small></a>`).join('')}</div></section>`;
   const graphArea = main.querySelector('.graph-area');
-  stopGraph = renderGraph(graphArea, subset, track);
+  stopPage = renderGraph(graphArea, subset, track);
   const input=document.getElementById('entry-search');
   const list=main.querySelector('.index-list');
   const update=()=>{
@@ -158,8 +158,8 @@ function showMap(track, topicId) {
       document.getElementById('map-heading').textContent = mapTitle(filter.value);
       const url = filter.value ? trackTopicUrl(track, filter.value) : trackUrl(track);
       history.replaceState(history.state, '', url);
-      stopGraph?.();
-      stopGraph = renderGraph(graphArea, subset, track);
+      stopPage?.();
+      stopPage = renderGraph(graphArea, subset, track);
       update();
     };
   }
@@ -208,7 +208,7 @@ function showPapers() {
 }
 
 function route() {
-  stopGraph?.();stopGraph=null;
+  stopPage?.();stopPage=null;
   const [page,arg,topicId]=location.hash.slice(1).split('/').filter(Boolean);
   let tab='map',label='Foundation Model Atlas';
   if (!page || (page==='track' && Object.hasOwn(tracks,arg))) showMap(page?arg:'all',topicId);
@@ -216,7 +216,7 @@ function route() {
   else if(page==='history'){tab='history';label='Milestones';showHistory();}
   else if(page==='charts'){
     const track = timelineTracks.find(id=>id === arg?.toUpperCase()) || 'LLM';
-    tab='charts'; label=track+' Model Timeline'; chartsPage(main,timelines,track);
+    tab='charts'; label=track+' Model Timeline'; stopPage=chartsPage(main,timelines,track);
   }
   else if(page==='models' && timelineTracks.includes(arg) && timelines[arg].some(record=>record.id===topicId)){
     const model = timelines[arg].find(record=>record.id===topicId);
