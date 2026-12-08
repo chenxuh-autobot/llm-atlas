@@ -8,7 +8,7 @@
   "sections": [
     {
       "heading": "How the tree grows",
-      "body": "Each node records a partial interaction history. The search selects a promising node, expands it with candidate actions, and evaluates the resulting trajectory. Rewards from completed rollouts update the estimates for earlier decisions."
+      "body": "Each node records a partial interaction history. Monte Carlo tree search selects a promising node, tests candidate actions in the environment, and scores the resulting trajectories. Rewards from completed rollouts update estimates for earlier decisions."
     },
     {
       "heading": "Actions change the state",
@@ -24,7 +24,7 @@
     }
   ],
   "prereqs": [
-    "tree-of-thoughts",
+    "rap",
     "react",
     "reflexion"
   ]

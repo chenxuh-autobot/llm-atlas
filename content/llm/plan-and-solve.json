@@ -2,7 +2,7 @@
   "id": "plan-and-solve",
   "title": "Plan-and-Solve Prompting",
   "subtitle": "Decomposing a problem before solving it",
-  "track": "Agent",
+  "track": "LLM",
   "date": "2023-05",
   "summary": "Plan-and-Solve prompts a model to outline subtasks before carrying them out.",
   "sections": [
@@ -11,8 +11,8 @@
       "body": "A prompt asks the model to understand the problem, produce a plan, and then solve each step. The resulting text describes a sequence of reasoning steps. It can prevent errors caused by omitting a step in an otherwise simple task."
     },
     {
-      "heading": "When an agent needs a new plan",
-      "body": "A model planning a report might decide to collect data, calculate totals, then check discrepancies. If the first observation reveals the data source is incomplete, the runtime can hand that observation back for replanning. This is a separate control decision layered on top of the prompting technique."
+      "heading": "Example of a missing step",
+      "body": "For a trip of 120 km with a 40 km detour, a plan can separate three subtasks: add the distances, divide by the average speed of 80 km/h, and convert the result if needed. Following that order gives 2 hours."
     }
   ],
   "sources": [
@@ -24,7 +24,6 @@
     }
   ],
   "prereqs": [
-    "cot",
-    "agent-loop"
+    "zero-shot-cot"
   ]
 }

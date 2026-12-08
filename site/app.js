@@ -13,7 +13,8 @@ const trackUrl = t=>t==='all'?'#/':'#/track/'+t;
 const llmTopics = {
   basics: {label:'Basic Concepts', entries:[
     'kneser-ney', 'nplm', 'word2vec', 'bpe', 'sentencepiece', 'lm-head', 'attention',
-    'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'cot', 'mmlu', 'helm', 'gpqa', 'pass-at-k'
+    'attention-masks', 'causal-lm', 'decoding', 'kv-cache', 'cot', 'zero-shot-cot',
+    'mmlu', 'helm', 'gpqa', 'pass-at-k'
   ]},
   architecture: {label:'Model Architecture', entries:[
     'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
@@ -38,15 +39,16 @@ const llmTopics = {
     'prefill-decode', 'flashattention', 'speculative-decoding', 'eagle',
     'continuous-batching', 'pagedattention', 'prefix-caching', 'chunked-prefill',
     'disaggregated-serving', 'inference-parallelism', 'gptq', 'awq', 'kv-cache-quantization',
-    'self-consistency', 'test-time-compute', 'constrained-decoding'
+    'self-consistency', 'self-refine', 'plan-and-solve', 'tree-of-thoughts', 'test-time-compute',
+    'constrained-decoding'
   ]}
 };
 const agentTopics = {
   fundamentals: {label:'Agent Fundamentals', entries:[
-    'mrkl', 'agent-loop', 'react', 'pal', 'agent-workflows'
+    'mrkl', 'agent-loop', 'pal', 'agent-workflows'
   ]},
-  planning: {label:'Planning and Feedback', entries:[
-    'reflexion', 'self-refine', 'plan-and-solve', 'tree-of-thoughts', 'lats'
+  planning: {label:'Reasoning, Planning, and Feedback', entries:[
+    'saycan', 'react', 'reflexion', 'llm-plus-p', 'rap', 'critic', 'lats', 'adapt', 'webdancer'
   ]},
   memory: {label:'Memory and Retrieval', entries:[
     'rag', 'generative-agents', 'memgpt', 'voyager'

@@ -4,7 +4,7 @@
   "subtitle": "Demonstrating how to solve a problem in intermediate steps",
   "track": "LLM",
   "date": "2022-01",
-  "summary": "Use worked demonstrations to prompt intermediate reasoning steps before the final answer.",
+  "summary": "Chain-of-thought prompting uses worked examples to elicit intermediate reasoning steps before a final answer.",
   "sections": [
     {
       "heading": "From answer examples to worked examples",
@@ -12,7 +12,11 @@
     },
     {
       "heading": "Setting up a controlled comparison",
-      "body": "Keep the model, test questions, and demonstrations fixed. Vary whether the example answers include reasoning steps and extract the final answer in the same way. The paper examines model scale and task type separately. Test a new setup before assuming it has the same gains."
+      "body": "Keep the model, test questions, and demonstrated problems fixed. Vary whether the example answers include reasoning steps, and extract the final answer in the same way. The results depend on the model and the task."
+    },
+    {
+      "heading": "Accuracy and explanation faithfulness",
+      "body": "Score answer accuracy on checkable problems. Assess the written explanation separately. In a follow-up study, reordering options in the prompt examples to favor a particular answer position shifted some predictions. The generated explanations often omitted that cue. A readable sequence of steps can therefore leave out a factor that affected the answer."
     }
   ],
   "sources": [
@@ -27,6 +31,12 @@
       "url": "https://arxiv.org/abs/2303.18223v19",
       "pdf": "https://arxiv.org/pdf/2303.18223v19#page=52",
       "locator": "Chain-of-Thought Prompting, PDF page 52 onward."
+    },
+    {
+      "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+      "url": "https://arxiv.org/abs/2305.04388",
+      "pdf": "https://arxiv.org/pdf/2305.04388",
+      "locator": "Table 2 and the experiments on biasing features that the explanation omits."
     }
   ],
   "prereqs": [

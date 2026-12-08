@@ -7,12 +7,12 @@
   "summary": "ReAct interleaves reasoning, actions, and observations so the model can decide what to do next.",
   "sections": [
     {
-      "heading": "Where does the observation come from?",
-      "body": "In the question-answering experiments, the model chooses a search query or a term to look up on the current page. The Wikipedia interface executes the action and returns text. The system appends that observation to the context. A few example trajectories can illustrate when to keep investigating and when to answer."
+      "heading": "Reasoning, action, and observation",
+      "body": "The reasoning step frames what information is missing. The action is a request to a tool, such as searching Wikipedia. The observation is the result the tool actually returns. On the next turn, the model can use that result to choose another action, revise the plan, or give a final answer."
     },
     {
       "heading": "Following a clue",
-      "body": "To find a film director’s birthplace, the first lookup may reveal only the director’s name. The name then becomes the search term for a second lookup. The second observation can supply the evidence needed to answer the original question."
+      "body": "To find a film director’s birthplace, the agent first looks up who directed the film. The returned name becomes the query for the second lookup. If the results refer to two people with the same name, the agent can disambiguate them before reporting a birthplace. The next step depends on the evidence the tool returned."
     }
   ],
   "sources": [
@@ -25,7 +25,7 @@
   ],
   "prereqs": [
     "agent-loop",
-    "gpt3",
+    "cot",
     "rag"
   ]
 }

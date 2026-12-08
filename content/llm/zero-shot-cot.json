@@ -1,0 +1,29 @@
+{
+  "id": "zero-shot-cot",
+  "title": "Zero-Shot Chain-of-Thought",
+  "subtitle": "Eliciting intermediate steps without worked examples",
+  "track": "LLM",
+  "date": "2022-05",
+  "summary": "A short instruction can elicit step-by-step reasoning without worked examples in the prompt.",
+  "sections": [
+    {
+      "heading": "Generate steps, then extract the answer",
+      "body": "Kojima et al. append “Let’s think step by step” to the answer prompt. A second prompt combines the original question with the generated reasoning and asks for a final answer in a specific format, such as a number or a multiple-choice letter."
+    },
+    {
+      "heading": "Prompting example",
+      "body": "For a question about the total number of pages in three booklets, the first pass can describe the calculation and the second can return the number alone. The model weights stay fixed across both passes. To measure the effect of adding the instruction, compare answer accuracy on the same questions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Large Language Models are Zero-Shot Reasoners",
+      "url": "https://arxiv.org/abs/2205.11916",
+      "pdf": "https://arxiv.org/pdf/2205.11916",
+      "locator": "Section 3 and Figure 2 for the reasoning and answer extraction prompts."
+    }
+  ],
+  "prereqs": [
+    "cot"
+  ]
+}

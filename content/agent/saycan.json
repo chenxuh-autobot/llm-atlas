@@ -1,0 +1,29 @@
+{
+  "id": "saycan",
+  "title": "SayCan",
+  "subtitle": "Grounding language-based plans in executable skills",
+  "track": "Agent",
+  "date": "2022-04",
+  "summary": "SayCan selects robot skills by combining language-model relevance with estimated success in the current state.",
+  "sections": [
+    {
+      "heading": "Score usefulness and feasibility",
+      "body": "The language model scores how useful each available skill would be for the instruction. A learned value function estimates whether that skill can succeed in the current state. SayCan multiplies the scores, executes the highest-scoring skill, and repeats the selection with the updated state."
+    },
+    {
+      "heading": "An action depends on the current scene",
+      "body": "For a request to bring an empty cup, picking up the cup is relevant. The corresponding skill can have a low success score if the robot is out of reach. Moving closer can rank higher, and the pick-up skill can become feasible at the next step."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "url": "https://arxiv.org/abs/2204.01691",
+      "pdf": "https://arxiv.org/pdf/2204.01691",
+      "locator": "Sections 3–4 for skill selection, affordance scores, and execution."
+    }
+  ],
+  "prereqs": [
+    "cot"
+  ]
+}

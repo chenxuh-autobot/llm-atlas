@@ -1,0 +1,30 @@
+{
+  "id": "llm-plus-p",
+  "title": "LLM+P",
+  "subtitle": "Delegating action search to a classical planner",
+  "track": "Agent",
+  "date": "2023-04",
+  "summary": "LLM+P translates a request into a formal planning problem and delegates action search to a classical planner.",
+  "sections": [
+    {
+      "heading": "Translate the problem, then solve it",
+      "body": "A supplied domain file describes available actions, their preconditions, and their effects. The model translates the request into a problem file specifying objects, the initial state, and the goal. A classical planner searches for a valid sequence. The model can translate that sequence back into natural language."
+    },
+    {
+      "heading": "Check the translation",
+      "body": "To stack a red block on a blue one, a domain can require both blocks to be clear before stacking. The planner follows the encoded rules. If the generated problem file incorrectly marks the blue block as clear, a valid plan for that file can fail in the actual scene."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM+P: Empowering Large Language Models with Optimal Planning Proficiency",
+      "url": "https://arxiv.org/abs/2304.11477",
+      "pdf": "https://arxiv.org/pdf/2304.11477",
+      "locator": "Section II-B and Section III-C for PDDL inputs and the planning pipeline."
+    }
+  ],
+  "prereqs": [
+    "mrkl",
+    "saycan"
+  ]
+}

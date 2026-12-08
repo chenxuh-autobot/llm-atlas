@@ -1,0 +1,31 @@
+{
+  "id": "webdancer",
+  "title": "WebDancer",
+  "subtitle": "Post-training on multi-step browsing trajectories",
+  "track": "Agent",
+  "date": "2025-05",
+  "summary": "WebDancer trains a browsing agent on trajectories that interleave reasoning, search actions, and observations.",
+  "sections": [
+    {
+      "heading": "Learn from interactions",
+      "body": "The pipeline samples and filters successful browsing trajectories for supervised fine-tuning. In the reinforcement-learning stage, the model generates actions while search and visit tools supply observations. A model-based judge scores the final answer, and a format check scores the tool-call syntax."
+    },
+    {
+      "heading": "What an episode demonstrates",
+      "body": "An agent investigating a public report can use one query to identify its title, then visit the original page to confirm the publication date. The trajectory contains both the decisions and the returned evidence. A final-answer score alone leaves open which earlier decision made the episode succeed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WebDancer: Towards Autonomous Information Seeking Agency",
+      "url": "https://arxiv.org/abs/2505.22648",
+      "pdf": "https://arxiv.org/pdf/2505.22648",
+      "locator": "Sections 2.2 and 3 for trajectory filtering, supervised fine-tuning, and reinforcement learning."
+    }
+  ],
+  "prereqs": [
+    "react",
+    "deepseek-r1",
+    "gaia"
+  ]
+}

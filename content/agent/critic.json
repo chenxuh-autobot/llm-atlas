@@ -1,0 +1,30 @@
+{
+  "id": "critic",
+  "title": "CRITIC",
+  "subtitle": "Revising answers using external checks",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "CRITIC uses tool observations to critique a draft and decide whether to revise it.",
+  "sections": [
+    {
+      "heading": "Generate, verify, and correct",
+      "body": "The model produces an initial answer, identifies what needs checking, and consults a tool. It uses the returned evidence to generate a critique and revises the answer if necessary. The loop stops when the critique accepts the answer or the iteration budget runs out."
+    },
+    {
+      "heading": "Verify the claim against the result",
+      "body": "A draft might list the wrong opening year for a museum. The model can look for the museum’s own history page and revise the year if the page contradicts it. The check can still fail when the source refers to a different branch or to a reopening."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+      "url": "https://arxiv.org/abs/2305.11738",
+      "pdf": "https://arxiv.org/pdf/2305.11738",
+      "locator": "Sections 3.2–3.4 for tool interaction, verification, and revision."
+    }
+  ],
+  "prereqs": [
+    "react",
+    "self-refine"
+  ]
+}

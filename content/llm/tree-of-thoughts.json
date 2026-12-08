@@ -2,7 +2,7 @@
   "id": "tree-of-thoughts",
   "title": "Tree of Thoughts",
   "subtitle": "Searching over intermediate reasoning states",
-  "track": "Agent",
+  "track": "LLM",
   "date": "2023-05",
   "summary": "Tree of Thoughts generates and scores alternative intermediate states before choosing which branches to explore.",
   "sections": [
@@ -24,7 +24,7 @@
     }
   ],
   "prereqs": [
-    "cot",
+    "self-consistency",
     "plan-and-solve"
   ]
 }

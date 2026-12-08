@@ -1,0 +1,30 @@
+{
+  "id": "rap",
+  "title": "Reasoning via Planning (RAP)",
+  "subtitle": "Searching over predicted states before acting",
+  "track": "Agent",
+  "date": "2023-05",
+  "summary": "RAP uses a language model to predict action outcomes and searches those predictions for promising paths.",
+  "sections": [
+    {
+      "heading": "Proposal, prediction, and search",
+      "body": "One model call proposes a next action. Another predicts the state that would follow from that action. Monte Carlo tree search explores these candidate transitions and updates its estimates from their rewards. The framework also applies the same search pattern to intermediate states in math and logic problems."
+    },
+    {
+      "heading": "A predicted state can be wrong",
+      "body": "A block-stacking plan might predict that moving the top block frees the block below it. If the predicted state omits a different obstruction, later moves can look valid in the search tree and fail on execution. The search depends on both the quality of the transitions and the reward used to rank them."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "url": "https://arxiv.org/abs/2305.14992",
+      "pdf": "https://arxiv.org/pdf/2305.14992",
+      "locator": "Sections 3.1–3.3 and Figure 2 for state prediction, rewards, and search."
+    }
+  ],
+  "prereqs": [
+    "tree-of-thoughts",
+    "llm-plus-p"
+  ]
+}
