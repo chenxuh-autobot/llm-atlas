@@ -1,4 +1,4 @@
-import {tracks, esc, topic, external, exportPlot} from './shared.js';
+import {tracks, esc, topic, external, exportPlot, bibliography} from './shared.js';
 import {llmChartLinks} from './loss-charts.js';
 
 export const timelineTracks = ['LLM', 'VLM', 'VLA'];
@@ -237,10 +237,7 @@ export function timelineModelPage(main, track, model, entry) {
         <p>${formatDate(model.date)} · ${esc(model.dateBasis)}</p>
         ${model.note?`<p>${esc(model.note)}</p>`:''}
       </section>
-      ${model.report?`<section class="bibliography"><h2>Technical report</h2>
-        <div class="paper-item">${external(model.report,model.reportTitle || 'Open technical report','paper-title')}
-        ${model.pdf?external(model.pdf,'Read PDF'):''}</div></section>`:''}
-      <section class="bibliography"><h2>Model sources</h2><div class="paper-item">${sourceLinks(model)}</div></section>
+      ${bibliography('Model sources',model.citations)}
     </article>
     ${entry?`<aside class="aside"><section class="side-card"><h2>Knowledge entry</h2><p>${esc(entry.summary)}</p>
       <a class="textlink" href="${topic(entry.id)}">${esc(entry.title)}</a></section></aside>`:''}</div>`;

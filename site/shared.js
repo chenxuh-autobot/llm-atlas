@@ -25,6 +25,12 @@ export function external(url, label, className = 'source-btn') {
   return `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 }
 
+export function bibliography(title, citations) {
+  return `<section class="bibliography"><h2>${esc(title)}</h2>${citations.map(citation=>
+    `<div class="paper-item">${external(citation.url,citation.title,'paper-title')}${citation.pdf?' <span class="locator">PDF</span>':''}${citation.notes.map(note=>
+      `<p class="locator">${esc(note)}</p>`).join('')}</div>`).join('')}</section>`;
+}
+
 export async function exportPlot(svg,name) {
   const clone=svg.cloneNode(true);
   clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));

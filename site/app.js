@@ -1,4 +1,4 @@
-import {tracks, esc, marker, topic, external} from './shared.js';
+import {tracks, esc, marker, topic, external, bibliography} from './shared.js';
 import {renderGraph} from './graph.js';
 import {chartsPage, timelineModelPage, timelineTracks} from './charts.js';
 import {isLossSeries, lossChartsPage, lossPageTitle} from './loss-charts.js';
@@ -176,17 +176,15 @@ function showEntry(n) {
   const edit=repo+'/edit/'+branch+'/'+path;
   const group = Object.entries(topicsByTrack[n.track] ?? {}).find(([, group])=>group.entries.includes(n.id));
   const groupLink = group ? `<a href="${trackTopicUrl(n.track, group[0])}">${esc(group[1].label)}</a><span>/</span>` : '';
-  const modelSource = n.model && n.sources[n.model.source];
   main.innerHTML=`<div class="breadcrumb"><a href="#/">Knowledge Map</a><span>/</span><a href="${trackUrl(n.track)}">${n.track} · ${tracks[n.track].name}</a><span>/</span>${groupLink}<span>${esc(n.title)}</span></div>
     <div class="detail-layout"><article><header class="article-head"><div class="meta">${marker(n.track)}<span class="date">First released · ${n.date}</span></div>
     <h1>${esc(n.title)}</h1><p class="subtitle">${esc(n.subtitle)}</p><p class="lede">${esc(n.summary)}</p></header>
     ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2>
       <p>${esc(s.body)}</p>${s.formula?`<pre class="formula">${esc(s.formula)}</pre>`:''}</section>`).join('')}
-    <section class="bibliography"><h2>Papers and Reading Guide</h2>${n.sources.map(s=>
-      `<div class="paper-item">${external(s.url,s.title,'paper-title')}<p class="locator">${esc(s.locator)}</p>${s.pdf ? external(s.pdf,'Read PDF') : ''}</div>`).join('')}</section></article>
+    ${bibliography('Papers and Reading Guide',n.citations)}</article>
     <aside class="aside"><section class="side-card"><h2>Reading Path</h2><h3>Prerequisites</h3>${related(before)||'<p>You can start here.</p>'}
     ${after.length?`<h3>Read Next</h3>${related(after)}`:''}</section>
-    ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p>${external(modelSource.pdf || modelSource.url,'Check the source','textlink')}</section>`:''}
+    ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p></section>`:''}
     <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the explanation or sources in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}</section></aside></div>`;
 }
 function showHistory() {

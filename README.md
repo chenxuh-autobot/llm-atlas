@@ -137,6 +137,8 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 | `sources` | The original paper or document `title`, its `url`, and a `locator` such as a section, figure, table, or page. Include a direct `pdf` link when available. |
 | `model` | Optional. The specific model variant `name`, total parameters in billions as `parametersB`, a counting `note`, and the zero-based index `source` in the sources array. |
 
+Detail pages link each cited document once and open its PDF directly when available. Supply the document’s full title and keep reading locators in the source record. `content/citation-titles.json` holds verified titles for sources used across the atlas, including model timeline links. Explicitly cited versions retain their version and reading locator.
+
 New entries automatically appear in their track map, milestones, and search. For the LLM, VLM, or Agent topic filter, add the entry ID to its topic in [app.js](site/app.js). The overview uses the curated `overview` list in [graph.js](site/graph.js).
 
 ## Read the model timelines

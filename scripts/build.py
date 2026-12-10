@@ -8,6 +8,7 @@ import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
+from citations import add_citations
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ("LLM", "VLM", "VLA", "Agent")
@@ -201,7 +202,9 @@ def repository():
 
 if __name__ == "__main__":
     entries = read_entries()
-    data = {"entries": entries, "timelines": read_timelines(entries), "repository": repository(),
+    timelines = read_timelines(entries)
+    add_citations(ROOT, entries, timelines)
+    data = {"entries": entries, "timelines": timelines, "repository": repository(),
             "branch": os.environ.get("GITHUB_REF_NAME", "main")}
     out = ROOT / "dist"
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)

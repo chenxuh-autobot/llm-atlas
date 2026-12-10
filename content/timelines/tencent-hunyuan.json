@@ -229,7 +229,7 @@
           "VLM"
         ],
         "note": "The full public checkpoint contains about 774.43B parameters. The system card separately reports the 770B text backbone, vision encoder, and DFly2 drafter.",
-        "report": "https://github.com/Tencent-Hunyuan/Hy4#system-card",
+        "report": "https://hy.tencent.ai/Hy4_system_card.pdf",
         "reportTitle": "Hy4 System Card",
         "representative": true,
         "sizeUrl": "https://huggingface.co/api/models/tencent/Hy4",

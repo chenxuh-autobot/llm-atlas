@@ -658,7 +658,7 @@
         "parametersB": 56.82,
         "representative": true,
         "sizeUrl": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
-        "reportTitle": "Qwen4 Technical Report",
+        "reportTitle": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
         "report": "https://github.com/QwenLM/Qwen4/blob/main/tech_report.pdf",
         "pdf": "https://raw.githubusercontent.com/QwenLM/Qwen4/main/tech_report.pdf",
         "note": "The public checkpoint records about 56.82B parameters across the 35B-class main model, n-gram embeddings, and multi-token prediction layers. The model name describes the main MoE."
