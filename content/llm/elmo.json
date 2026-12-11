@@ -8,7 +8,7 @@
   "sections": [
     {
       "heading": "Context changes the representation",
-      "body": "Forward and backward LSTMs summarize context from opposite directions. Two occurrences of the same word can have different hidden states as their surrounding words change."
+      "body": "ELMo trains separate left-to-right and right-to-left LSTM language models and combines their representations for downstream tasks. The combined representation of an observed word can use both sides of the sentence. Each direction predicts tokens using only the context it has already traversed."
     },
     {
       "heading": "Which layers should a task use?",
@@ -25,6 +25,7 @@
   ],
   "prereqs": [
     "word2vec",
-    "lstm"
+    "lstm-language-model",
+    "bidirectional-rnn"
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "id": "rnn",
+  "title": "Recurrent Neural Networks",
+  "subtitle": "Reusing a hidden state across sequence positions",
+  "track": "LLM",
+  "date": "1990-03",
+  "summary": "An RNN applies the same update at each time step and carries a hidden state that summarizes previous inputs.",
+  "sections": [
+    {
+      "heading": "A state that travels through the sequence",
+      "body": "An Elman network copies its last hidden activation into the context units. The next update combines that state with the current input, so the same word can produce different activations after different prefixes.",
+      "formula": "hₜ = tanh(Wₓ xₜ + Wₕ hₜ₋₁ + b)"
+    },
+    {
+      "heading": "Unroll the update",
+      "body": "Draw one copy of the update per position and connect each hidden state to the next. All copies share parameters. A forward RNN can process a stream while retaining one state per layer, and every new state depends on completion of the preceding update."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Finding Structure in Time",
+      "url": "https://jeffelman.ucsd.edu/research/publications/",
+      "pdf": "https://cogsci.ucsd.edu/~rik/courses/readings/elman90-fsit.pdf",
+      "locator": "The context units and the experiments on discovering structure from prediction."
+    }
+  ],
+  "prereqs": []
+}

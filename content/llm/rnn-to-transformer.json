@@ -1,0 +1,68 @@
+{
+  "id": "rnn-to-transformer",
+  "title": "Why Language Models Moved to Transformers",
+  "subtitle": "Comparing context access, training parallelism, and generation cost",
+  "track": "LLM",
+  "date": "2018-06",
+  "summary": "The next-token objective carried over from recurrent language models. The Transformer changed how tokens access context and made much more training compute parallel across positions.",
+  "sections": [
+    {
+      "heading": "LSTM solved a memory problem",
+      "body": "Gated cells gave recurrent models a better path for long-range credit assignment. In early translation systems, additive attention also let a recurrent decoder look up encoder states directly. The recurrent encoder and decoder still updated their own states one position at a time."
+    },
+    {
+      "heading": "Self-attention changed two bottlenecks",
+      "body": "In a left-to-right RNN, information from position 5 reaches position 100 through 95 recurrent transitions. A full causal attention layer lets position 100 read position 5 directly. During training the token sequence is known, so a Transformer can compute every position in a layer in parallel while the causal mask preserves the next-token objective."
+    },
+    {
+      "heading": "Generation still advances one token at a time",
+      "body": "An autoregressive model must generate each next token before using it as input. An LSTM carries fixed-size states per layer. A standard Transformer keeps a key–value cache that grows with the prefix. Full attention creates a quadratic number of token pairs during training. Parallel training and direct context access came with these memory and compute costs."
+    },
+    {
+      "heading": "From translation to GPT",
+      "body": "The original Transformer was an encoder–decoder for translation. GPT used only a causal decoder for text pretraining. ULMFiT and ELMo show that pretraining and transfer were already possible with LSTMs. The architecture change made it practical to scale those ideas over larger text workloads."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "pdf": "https://arxiv.org/pdf/1409.0473",
+      "locator": "Section 3 for content-dependent access to encoder states in a recurrent decoder."
+    },
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "pdf": "https://arxiv.org/pdf/1706.03762",
+      "locator": "Sections 1, 3.2.3, and 4 and Table 1 for training parallelism, causal attention, and maximum path length."
+    },
+    {
+      "title": "Universal Language Model Fine-tuning for Text Classification",
+      "url": "https://arxiv.org/abs/1801.06146",
+      "pdf": "https://arxiv.org/pdf/1801.06146",
+      "locator": "Section 3 for transfer learning with an AWD-LSTM."
+    },
+    {
+      "title": "Deep contextualized word representations",
+      "url": "https://arxiv.org/abs/1802.05365",
+      "pdf": "https://arxiv.org/pdf/1802.05365",
+      "locator": "Section 3 for transfer of bidirectional LSTM language model features."
+    },
+    {
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "url": "https://openai.com/index/language-unsupervised/",
+      "pdf": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "locator": "Section 3.1 for the causal Transformer decoder and next-token pretraining."
+    },
+    {
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "pdf": "https://arxiv.org/pdf/2309.06180",
+      "locator": "Sections 2.2–2.3 for autoregressive generation and the memory occupied by cached keys and values."
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "ulmfit"
+  ]
+}

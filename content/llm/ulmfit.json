@@ -1,0 +1,29 @@
+{
+  "id": "ulmfit",
+  "title": "ULMFiT",
+  "subtitle": "Transferring an LSTM language model to classification",
+  "track": "LLM",
+  "date": "2018-01",
+  "summary": "ULMFiT demonstrated that an LSTM language model pretrained on broad text could be adapted to a new domain and then fine-tuned for classification.",
+  "sections": [
+    {
+      "heading": "Three stages of adaptation",
+      "body": "Start with general-domain language model pretraining. Continue language modeling on unlabeled text from the target domain. Finally attach a classification head and fine-tune using labelled examples."
+    },
+    {
+      "heading": "Preserving pretrained features",
+      "body": "Gradual unfreezing opens lower layers for updates in stages. Discriminative fine-tuning uses different learning rates across layers. These techniques aim to retain reusable features while adapting to the new task."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Universal Language Model Fine-tuning for Text Classification",
+      "url": "https://arxiv.org/abs/1801.06146",
+      "pdf": "https://arxiv.org/pdf/1801.06146",
+      "locator": "Sections 3.1–3.3 and Figure 1 for the three stages and layer-wise fine-tuning."
+    }
+  ],
+  "prereqs": [
+    "awd-lstm"
+  ]
+}

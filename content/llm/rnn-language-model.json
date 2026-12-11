@@ -1,0 +1,30 @@
+{
+  "id": "rnn-language-model",
+  "title": "Recurrent Neural Language Models",
+  "subtitle": "Predicting words from a recurrent prefix state",
+  "track": "LLM",
+  "date": "2010-09",
+  "summary": "An RNN language model reads words in order and uses its hidden state to predict a probability distribution over the next word.",
+  "sections": [
+    {
+      "heading": "From a fixed window to a learned summary",
+      "body": "An early feed-forward neural language model takes a fixed number of previous words as input. Mikolov et al. carry a state from one word to the next, so earlier words can influence a later prediction through that state. The recurrent update must learn to keep the useful information."
+    },
+    {
+      "heading": "One objective, many sequence positions",
+      "body": "After each observed word, compute the next-word distribution and score it against the following word. During generation, feed the selected word back into the same update. This next-token objective also applies when a Transformer replaces the recurrent state."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Recurrent neural network based language model",
+      "url": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html",
+      "pdf": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.pdf",
+      "locator": "Section 2 and Figure 1 for the recurrent hidden layer and next-word distribution."
+    }
+  ],
+  "prereqs": [
+    "nplm",
+    "rnn"
+  ]
+}

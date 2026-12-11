@@ -1,0 +1,29 @@
+{
+  "id": "bidirectional-rnn",
+  "title": "Bidirectional RNNs",
+  "subtitle": "Reading past and future input positions",
+  "track": "LLM",
+  "date": "1997-11",
+  "summary": "A forward recurrence and a backward recurrence give each position access to context on both sides of an observed sequence.",
+  "sections": [
+    {
+      "heading": "Two independent passes",
+      "body": "One state reads from the beginning and a second reads from the end. Combine the two hidden states for each position when labelling an already observed sequence or encoding a source sentence for translation."
+    },
+    {
+      "heading": "What a causal decoder can see",
+      "body": "A backward pass over a target sequence would see tokens that have yet to be generated. A causal next-token decoder runs forward. A translation encoder can still be bidirectional because the whole source is already available."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bidirectional Recurrent Neural Networks",
+      "url": "https://doi.org/10.1109/78.650093",
+      "pdf": "https://deeplearning.cs.cmu.edu/F20/document/readings/Bidirectional%20Recurrent%20Neural%20Networks.pdf",
+      "locator": "Section II and Figure 1 for training recurrent states in both directions."
+    }
+  ],
+  "prereqs": [
+    "rnn"
+  ]
+}

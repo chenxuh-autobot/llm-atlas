@@ -1,0 +1,29 @@
+{
+  "id": "awd-lstm",
+  "title": "AWD-LSTM",
+  "subtitle": "Training stronger recurrent language models through regularization",
+  "track": "LLM",
+  "date": "2017-08",
+  "summary": "AWD-LSTM improves a conventional stacked LSTM language model with regularization and a tuned optimization schedule.",
+  "sections": [
+    {
+      "heading": "Regularizing the recurrent weights",
+      "body": "Weight Drop applies DropConnect to hidden-to-hidden weights. The sampled recurrent weights are reused across time steps in a sequence. The paper also studies activation penalties and sequence-length variation."
+    },
+    {
+      "heading": "A strong baseline after the Transformer appeared",
+      "body": "AWD-LSTM achieved low perplexity on Penn Treebank and WikiText-2. Its results show that recurrent language models continued to improve after the first Transformer paper, especially in the settings those language modeling benchmarks measured."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Regularizing and Optimizing LSTM Language Models",
+      "url": "https://arxiv.org/abs/1708.02182",
+      "pdf": "https://arxiv.org/pdf/1708.02182",
+      "locator": "Sections 2–4 for Weight Drop, optimization, and word-level perplexity results."
+    }
+  ],
+  "prereqs": [
+    "lstm-language-model"
+  ]
+}

@@ -8,7 +8,7 @@
   "sections": [
     {
       "heading": "A fixed-size interface",
-      "body": "The encoder reads the source sentence into a vector. The decoder uses this vector to initialize generation, predicting target tokens one at a time until an end-of-sequence marker."
+      "body": "The encoder LSTM compresses the source sentence into a fixed-size vector. The decoder uses that vector to initialize what is effectively a language model over the target sequence. Long inputs make this interface harder to use because the decoder receives no separate state for each source position."
     },
     {
       "heading": "Why reverse the source?",
@@ -24,7 +24,6 @@
     }
   ],
   "prereqs": [
-    "nplm",
-    "lstm"
+    "lstm-language-model"
   ]
 }

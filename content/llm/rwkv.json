@@ -1,0 +1,29 @@
+{
+  "id": "rwkv",
+  "title": "RWKV",
+  "subtitle": "Combining parallel training with recurrent generation",
+  "track": "LLM",
+  "date": "2023-05",
+  "summary": "RWKV uses a weighted, causal time-mixing operation that can train across a full sequence and update a fixed-size state during generation.",
+  "sections": [
+    {
+      "heading": "Two ways to compute time mixing",
+      "body": "The sequence formulation aggregates earlier values with learned decay and key-dependent weights. The recurrent formulation keeps the running quantities needed to compute this weighted combination for the next token. Its state size per layer is independent of prefix length."
+    },
+    {
+      "heading": "Recurrence remains a useful trade-off",
+      "body": "RWKV shows that recurrent inference and parallel training can coexist when the update is designed for both. Storing a summary state changes how the model can retrieve exact distant information. Compare that trade-off with the selective states of Mamba and the token-indexed cache of a Transformer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RWKV: Reinventing RNNs for the Transformer Era",
+      "url": "https://arxiv.org/abs/2305.13048",
+      "pdf": "https://arxiv.org/pdf/2305.13048",
+      "locator": "Section 3 for the time-mixing block and its recurrent form."
+    }
+  ],
+  "prereqs": [
+    "rnn-to-transformer"
+  ]
+}

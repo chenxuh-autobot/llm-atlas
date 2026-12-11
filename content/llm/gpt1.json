@@ -30,6 +30,7 @@
     }
   ],
   "prereqs": [
-    "causal-lm"
+    "causal-lm",
+    "rnn-to-transformer"
   ]
 }

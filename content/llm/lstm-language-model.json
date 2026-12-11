@@ -1,0 +1,30 @@
+{
+  "id": "lstm-language-model",
+  "title": "LSTM Language Models",
+  "subtitle": "Predicting text with a gated recurrent state",
+  "track": "LLM",
+  "date": "2013-08",
+  "summary": "A stacked LSTM carries gated state between tokens and uses its hidden activations to score the next token.",
+  "sections": [
+    {
+      "heading": "Stacked recurrence for text",
+      "body": "Graves applies stacked LSTMs to text prediction. At each step a layer uses state from its previous step together with input from the current step. The output distribution can score the observed next character or produce a sample to feed into the next update."
+    },
+    {
+      "heading": "Why use a gated state?",
+      "body": "A plain recurrent state may quickly lose information about distant events. Gated cells can retain some features over many steps and replace others when the text changes topic. All earlier context still has to reach the next prediction through the current states."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Generating Sequences With Recurrent Neural Networks",
+      "url": "https://arxiv.org/abs/1308.0850",
+      "pdf": "https://arxiv.org/pdf/1308.0850",
+      "locator": "Sections 2 and 3 for stacked LSTMs and text prediction and generation."
+    }
+  ],
+  "prereqs": [
+    "rnn-language-model",
+    "lstm-forget-gate"
+  ]
+}

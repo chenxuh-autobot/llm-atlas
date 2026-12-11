@@ -7,6 +7,10 @@
   "summary": "Use attention to exchange information across positions and train each layer in parallel over the sequence.",
   "sections": [
     {
+      "heading": "Why remove recurrence?",
+      "body": "A recurrent layer must compute state t−1 before computing state t. With full self-attention, a layer can update every position in the known training sequence in parallel. A position can also receive information directly from any position the mask lets it see. Table 1 compares the number of sequential operations and the maximum information path length."
+    },
+    {
       "heading": "How attention reads context",
       "body": "Each position is projected into a query Q, key K, and value V. Scaled query–key dot products pass through a softmax to produce weights for aggregating the value vectors. Parallel heads learn these weights in different representation subspaces."
     },
@@ -28,7 +32,7 @@
       "title": "Attention Is All You Need",
       "url": "https://arxiv.org/abs/1706.03762",
       "pdf": "https://arxiv.org/pdf/1706.03762",
-      "locator": "Figure 1, Sections 3.1–3.2, and Table 3 for base-model parameters."
+      "locator": "Figure 1 and Sections 3.1–3.2 for the architecture. Section 4 and Table 1 compare self-attention with recurrence. Table 3 reports the base-model parameter count."
     },
     {
       "title": "A Survey of Large Language Models · v19",

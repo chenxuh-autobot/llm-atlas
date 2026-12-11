@@ -8,6 +8,9 @@ const overview = [
 ];
 const shortNames = {
   moe:'Sparse MoE', ffn:'Feed-Forward Network', mixtral:'Mixtral',
+  rnn:'Recurrent Networks (RNNs)', bptt:'BPTT', gru:'GRU',
+  'recurrent-gradients':'Vanishing / Exploding Gradients', 'lstm-forget-gate':'LSTM Forget Gate',
+  'rnn-to-transformer':'RNN → Transformer',
   vqa:'VQA', vit:'Vision Transformer (ViT)',
   'bottom-up-attention':'Bottom-Up Attention', 'visual-cot':'Visual CoT'
 };

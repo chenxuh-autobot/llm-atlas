@@ -1,0 +1,29 @@
+{
+  "id": "bptt",
+  "title": "Backpropagation Through Time",
+  "subtitle": "Assigning credit across an unrolled RNN",
+  "track": "LLM",
+  "date": "1990-10",
+  "summary": "Backpropagation through time applies the chain rule through earlier hidden states and adds gradient contributions from each use of a shared weight.",
+  "sections": [
+    {
+      "heading": "A late error can reach an early state",
+      "body": "After the forward pass, work backward through the recorded sequence of states. An error at position 8 sends a gradient through state 7 and earlier, in addition to any local error at each position. Parameter updates combine contributions from all these steps."
+    },
+    {
+      "heading": "Truncation changes which steps receive credit",
+      "body": "A training loop can carry the state value into the next chunk while detaching it from the previous computation graph. The forward state can still contain older context. A loss in the new chunk sends gradients only through the retained computation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Backpropagation Through Time: What It Does and How to Do It",
+      "url": "https://doi.org/10.1109/5.58337",
+      "pdf": "https://www.cs.cmu.edu/~bhiksha/courses/deeplearning/Fall.2016/pdfs/Werbos.backprop.pdf",
+      "locator": "The unfolded recurrent computation and its backward derivative calculation."
+    }
+  ],
+  "prereqs": [
+    "rnn"
+  ]
+}

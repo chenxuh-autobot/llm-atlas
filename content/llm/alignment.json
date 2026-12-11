@@ -12,7 +12,7 @@
     },
     {
       "heading": "Where does attention operate in the Transformer?",
-      "body": "Bahdanau attention links target positions to source positions within a recurrent encoder–decoder. In the Transformer, look for attention within the source, within the target prefix, and between the source and target."
+      "body": "Bahdanau attention gives the decoder a short path to individual encoder states. Both networks still compute their hidden states recurrently. The Transformer extends the idea with self-attention within the source and target prefix and uses cross-attention between the source and target."
     }
   ],
   "sources": [
@@ -24,6 +24,8 @@
     }
   ],
   "prereqs": [
-    "seq2seq"
+    "seq2seq",
+    "bidirectional-rnn",
+    "gru"
   ]
 }

@@ -8,11 +8,11 @@
   "sections": [
     {
       "heading": "A path through time",
-      "body": "Ordinary recurrent networks can repeatedly shrink or amplify gradients. The original LSTM cell has a linear self-connection intended to maintain error signals. Learned gates control when the cell is written and when its contents affect the output."
+      "body": "The original LSTM cell uses a linear self-connection with unit weight, called the constant error carousel. Along this direct path the stored value and its gradient can persist across steps. An input gate controls when the cell is written, and an output gate controls when stored information becomes visible."
     },
     {
       "heading": "Read the original cell in historical context",
-      "body": "The 1997 design describes input and output gates. The forget gate familiar from modern implementations was added in later work. LSTMs subsequently became important building blocks for sequence-to-sequence translation and contextual embeddings."
+      "body": "The 1997 design introduced the memory path and input and output gates. The later forget gate lets the model learn when to clear the cell during a continuing stream. LSTM language models use these gates to carry a summary of the prefix. Each new state still depends on the preceding state."
     }
   ],
   "sources": [
@@ -23,5 +23,7 @@
       "locator": "Sections 3–4 for the error-flow analysis and memory cell architecture."
     }
   ],
-  "prereqs": []
+  "prereqs": [
+    "recurrent-gradients"
+  ]
 }

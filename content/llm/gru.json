@@ -1,0 +1,31 @@
+{
+  "id": "gru",
+  "title": "Gated Recurrent Units",
+  "subtitle": "Using reset and update gates in a single recurrent state",
+  "track": "LLM",
+  "date": "2014-06",
+  "summary": "A GRU controls how much history goes into a candidate state and how much of the previous hidden state remains after the update.",
+  "sections": [
+    {
+      "heading": "Reset and update",
+      "body": "In the original GRU notation, the reset gate controls how much old state the candidate can use. The update gate z interpolates between the previous state and the candidate. A value of z near one retains the previous state.",
+      "formula": "hₜ = zₜ ⊙ hₜ₋₁ + (1 − zₜ) ⊙ h̃ₜ"
+    },
+    {
+      "heading": "Why it matters in the transition",
+      "body": "The GRU combines storage and output in one hidden state. Cho et al. used it in a recurrent translation encoder–decoder. Related gated units also appear in early attention-based translation systems, where attention and recurrence work together."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+      "url": "https://arxiv.org/abs/1406.1078",
+      "pdf": "https://arxiv.org/pdf/1406.1078",
+      "locator": "Sections 2.2–2.3 and Figure 2 for the GRU and the encoder–decoder that uses it."
+    }
+  ],
+  "prereqs": [
+    "recurrent-gradients",
+    "lstm-forget-gate"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "recurrent-gradients",
+  "title": "Vanishing and Exploding Gradients",
+  "subtitle": "Why distant events are hard to learn through recurrence",
+  "track": "LLM",
+  "date": "1994-03",
+  "summary": "A recurrent gradient crosses many state transitions. Multiplying those local derivatives can erase or amplify the signal from a distant loss.",
+  "sections": [
+    {
+      "heading": "Distance multiplies the problem",
+      "body": "A loss twenty steps later reaches an earlier state through twenty state Jacobians. In a scalar illustration, shrinking by 0.8 at every step leaves about 0.012 of the signal. Repeated growth can instead make a single gradient dominate an update.",
+      "formula": "Gradient path ∝ Jₜ Jₜ₋₁ … Jₜ₋ₖ₊₁"
+    },
+    {
+      "heading": "Two failure modes need different treatment",
+      "body": "Norm clipping rescales an abnormally large gradient. LSTM addresses weak long-range credit assignment with a memory path that can carry gradients across steps. Learning which details to store still depends on the data and training setup."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning Long-Term Dependencies with Gradient Descent is Difficult",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18267787/",
+      "pdf": "https://www.cs.cmu.edu/~bhiksha/courses/deeplearning/Fall.2016/pdfs/Bengio_94.pdf",
+      "locator": "The analysis of the long-term credit assignment problem and the trade-off with stable state dynamics."
+    },
+    {
+      "title": "On the difficulty of training recurrent neural networks",
+      "url": "https://proceedings.mlr.press/v28/pascanu13.html",
+      "pdf": "https://proceedings.mlr.press/v28/pascanu13.pdf",
+      "locator": "Sections 2 and 3 for the Jacobian product and gradient norm clipping."
+    }
+  ],
+  "prereqs": [
+    "bptt"
+  ]
+}

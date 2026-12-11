@@ -19,10 +19,18 @@ const llmTopics = {
     'mmlu', 'helm', 'gpqa', 'pass-at-k'
   ]},
   architecture: {label:'Model Architecture', entries:[
-    'lstm', 'seq2seq', 'alignment', 'elmo', 'transformer', 'ffn', 'moe', 'transformer-xl',
+    'rnn', 'bptt', 'recurrent-gradients', 'lstm', 'bidirectional-rnn', 'lstm-forget-gate',
+    'rnn-language-model', 'lstm-language-model', 'gru', 'seq2seq', 'alignment', 'awd-lstm',
+    'ulmfit', 'elmo', 'transformer', 'rnn-to-transformer', 'rwkv', 'ffn', 'moe', 'transformer-xl',
     'rmsnorm', 'mqa', 'swiglu', 'longformer', 'rope', 'gqa', 'mla', 'switch', 'mixtral',
     'transformer-normalization', 'mamba', 'gemini', 'deepseek-v3', 'llama4', 'gemma4',
     'qwen3-5', 'deepseek-v4'
+  ]},
+  'recurrent-models': {label:'RNNs to Transformers', entries:[
+    'nplm', 'rnn', 'bptt', 'recurrent-gradients', 'lstm', 'bidirectional-rnn',
+    'lstm-forget-gate', 'rnn-language-model', 'lstm-language-model', 'gru', 'seq2seq',
+    'alignment', 'transformer', 'awd-lstm', 'ulmfit', 'elmo', 'rnn-to-transformer', 'gpt1',
+    'rwkv', 'mamba'
   ]},
   pretraining: {label:'Pretraining', entries:[
     'gpt1', 'bert', 'gpt2', 't5', 'gpt3', 'scaling-laws', 'chinchilla', 'palm', 'llama', 'olmo',

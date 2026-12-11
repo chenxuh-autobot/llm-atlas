@@ -8,7 +8,7 @@
   "sections": [
     {
       "heading": "Shifted targets",
-      "body": "For the sequence “blue birds sing,” use the start marker, “blue,” “birds,” and “sing” as input positions. The corresponding targets are “blue,” “birds,” “sing,” and the end marker. The model can train all four predictions in one forward pass because each row sees only its available prefix.",
+      "body": "For the sequence “blue birds sing,” use the start marker, “blue,” “birds,” and “sing” as input positions. The corresponding targets are “blue,” “birds,” “sing,” and the end marker. A Transformer can compute all four training predictions in parallel within each layer because the causal mask limits each position to its available prefix. A recurrent language model can use the same targets while updating its states in sequence.",
       "formula": "Position  Input  Target\n   1      START  blue\n   2      blue   birds\n   3      birds  sing\n   4      sing   END"
     },
     {

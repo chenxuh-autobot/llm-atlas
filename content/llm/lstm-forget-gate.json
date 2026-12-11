@@ -1,0 +1,30 @@
+{
+  "id": "lstm-forget-gate",
+  "title": "The LSTM Forget Gate",
+  "subtitle": "Learning when recurrent memory should decay",
+  "track": "LLM",
+  "date": "2000-10",
+  "summary": "A learned gate scales the previous cell state before the LSTM writes new information, allowing it to reset memory during a continuous stream.",
+  "sections": [
+    {
+      "heading": "Keep, overwrite, or reset",
+      "body": "The forget gate f controls how much of each old cell component survives. The input gate i controls how much of the candidate state enters. Values of f near one retain the old cell. Values near zero let the model clear it when a new segment begins.",
+      "formula": "cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ"
+    },
+    {
+      "heading": "Gating changes the gradient path",
+      "body": "Holding the gates fixed, the direct gradient through the first term is scaled by f at each step. The model can learn a retention timescale. This update still reads the previous cell and runs in temporal order."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning to Forget: Continual Prediction with LSTM",
+      "url": "https://aris.supsi.ch/handle/123456789/18532",
+      "pdf": "https://static.aminer.org/pdf/PDF/001/022/945/learning_to_forget_continual_prediction_with_lstm.pdf",
+      "locator": "The forget gate equations and the continual prediction experiments."
+    }
+  ],
+  "prereqs": [
+    "lstm"
+  ]
+}
