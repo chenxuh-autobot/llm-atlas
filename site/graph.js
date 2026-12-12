@@ -1,3 +1,4 @@
+import {mapDownloads} from './share.js';
 import {locate} from './discovery.js';
 import {tracks, esc, symbol} from './shared.js';
 import {Graph, layout} from './vendor/dagre/dagre.esm.js';
@@ -135,10 +136,10 @@ export function renderGraph(container, entries, track, selected, byId, focusUrl=
     dispose = drawGraph(container, readingGraph(entries, track, allLinks, byId), selected, focusUrl);
     const tools = container.querySelector('.graph-tools');
     const footer = container.parentElement.querySelector('.mapfoot');
-    footer.querySelector('.graph-tools')?.remove();
+    footer.querySelectorAll('.graph-tools,.map-export').forEach(el=>el.remove());
     if (tools) {
       tools.prepend(toggle);
-      footer.append(tools);
+      footer.append(tools,mapDownloads(container.querySelector('.canvas-svg'),track));
     }
   }
   toggle.onclick = () => {

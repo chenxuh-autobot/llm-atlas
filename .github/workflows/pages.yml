@@ -13,7 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: python3 scripts/build.py
+      - run: python3 scripts/build.py && python3 scripts/test-pages.py
+        env:
+          ATLAS_URL: ${{ vars.ATLAS_URL }}
+      - run: node scripts/test-map.mjs
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0
         with:

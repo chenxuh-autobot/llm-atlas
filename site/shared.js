@@ -24,7 +24,11 @@ export function symbol(track, color) {
   return `<g color="${color}" transform="translate(-9 -9)">${glyph(track)}</g>`;
 }
 
-export function topic(id) { return '#/entry/' + encodeURIComponent(id); }
+const urls = new Map();
+export function registerEntries(entries) {
+  for (const n of entries) urls.set(n.id, n.track.toLowerCase() + '/' + n.id + '/');
+}
+export function topic(id) { return urls.get(id) || '#/entry/' + encodeURIComponent(id); }
 export function external(url, label, className = 'source-btn') {
   return `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 }
@@ -37,7 +41,7 @@ export function bibliography(title, citations) {
 
 export async function exportPlot(svg,name) {
   const clone=svg.cloneNode(true);
-  clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),location.href).href));
+  clone.querySelectorAll('a').forEach(link=>link.setAttribute('href',new URL(link.getAttribute('href'),document.baseURI).href));
   const images = [...clone.querySelectorAll('.brand-mark')];
   const logos = new Map();
   for (const image of images) {

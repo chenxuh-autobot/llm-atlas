@@ -61,7 +61,7 @@ export function findPath(start, end, byId, next) {
 }
 
 export function createLibrary(byId) {
-  const key='model-atlas:library:'+location.pathname;
+  const key='model-atlas:library:'+new URL(document.baseURI).pathname;
   const state={saved:[],recent:[],read:[],notes:{}};
   const badge=document.getElementById('saved-count');
   let permanent=true;
@@ -101,7 +101,7 @@ export function createLibrary(byId) {
     const blocks=['# Model Atlas Library'];
     for(const id of ids){
       const n=byId.get(id);
-      blocks.push(`## [${n.title}](${new URL(topic(id),location.href)})\n\n${n.track} · ${n.date} · ${state.read.includes(id)?'Read':'Unread'}${state.saved.includes(id)?' · Saved':''}`,
+      blocks.push(`## [${n.title}](${new URL(topic(id),document.baseURI)})\n\n${n.track} · ${n.date} · ${state.read.includes(id)?'Read':'Unread'}${state.saved.includes(id)?' · Saved':''}`,
         state.notes[id] || '',...n.citations.map(c=>`- [${c.title}](${c.url})`));
     }
     const link=document.createElement('a');
@@ -219,7 +219,7 @@ export function installFinder({search,byId,library}) {
     if(button)open(button.dataset.search);
   });
   document.addEventListener('keydown',e=>{
-    if(dialog.open||e.isComposing)return;
+    if(document.querySelector('dialog[open]')||e.isComposing)return;
     if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||
       (e.key==='/'&&!e.target.closest('input,textarea,select,[contenteditable]'))){
       e.preventDefault();open();

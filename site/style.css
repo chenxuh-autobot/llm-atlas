@@ -658,3 +658,41 @@ footer .repository {font-family:var(--sans)}
  .mast nav {gap:2px}
  .mast nav a {font-size:11px}
 }
+
+.totals {flex-wrap:wrap;flex:none}
+.totals a {display:inline-flex;min-height:44px;align-items:center}
+.project-link {color:var(--ink);font-weight:600}
+.desk a {display:inline-flex;align-items:center;min-height:44px;flex-wrap:wrap}
+#share-dialog {position:fixed;inset:0;margin:auto;width:min(700px,94vw);max-height:92dvh;padding:20px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);overflow:auto}
+#share-dialog::backdrop {background:#0d172b73}
+.share-head,.share-actions,.map-export {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share-head {justify-content:space-between;margin-bottom:12px}
+.share-head h2 {font:500 30px var(--serif)}
+.share-head button {width:44px;height:44px;border:0;background:#fff;font-size:26px}
+.card-preview {border:1px solid var(--line);margin-bottom:16px}
+.card-preview>svg {display:block;width:100%;height:auto}
+.share-actions input {flex:1;min-width:110px;height:44px;font-size:14px;border:1px solid var(--line);border-radius:5px;padding:0 9px}
+.share-actions button,.map-export button {min-height:44px}
+.share-actions [data-copy] {color:#fff;background:var(--navy)}
+#share-dialog p {margin-top:12px;color:var(--muted);font-size:14px}
+.map-export {gap:6px}
+.map-print {display:none}
+@media(max-width:540px) {
+ .share-actions input {flex-basis:100%;font-size:16px}
+ .share-actions button {flex:auto}
+ .totals {font-size:12px;gap:6px}
+ .desk strong {margin-left:0}
+ .desk a {column-gap:6px}
+}
+@media print {
+ @page {size:landscape;margin:6mm}
+ body:has(.map-print)>:not(.map-print) {display:none}
+ .map-print {display:block}
+ .map-print>svg {width:100%;height:94vh;display:block}
+}
+.directory .hero a {text-decoration:underline;text-underline-offset:4px}
+.directory ul {list-style:none;padding:0;columns:3;column-gap:42px}
+.directory li {break-inside:avoid;border-bottom:1px solid var(--line)}
+.directory li a {display:flex;align-items:center;padding:9px 0;min-height:44px}
+@media(max-width:960px){.directory ul{columns:2}}
+@media(max-width:630px){.directory ul{columns:1}}

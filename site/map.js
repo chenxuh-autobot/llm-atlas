@@ -12,9 +12,9 @@ function tabs(track) {
 
 export function introduction(main,{entries,byId,library,topics},count) {
   const recent=byId.get(library.state.recent[0]);
-  main.innerHTML=`<header class="intro">
-    <div><h1>Foundation Model Atlas</h1><p>A guide to five areas of AI research, from language and vision to prediction and action.</p></div>
-    <div class="totals"><a href="#/history">${entries.length} entries</a><span>·</span><a href="#/papers">${count} sources</a></div>
+  main.innerHTML=`<header class="intro" data-enter>
+    <div><h1>Foundation Model Atlas</h1><p>Trace how AI models evolved, explore the ideas behind them and read the original papers.</p></div>
+    <div class="totals"><a href="entries/">${entries.length} entries</a><span>·</span><a href="#/papers">${count} sources</a><span>·</span><a class="project-link" href="${esc(document.getElementById('repository').href)}">GitHub ↗</a></div>
   </header>
   <section class="plates" aria-label="Research areas">${Object.entries(tracks).map(([key,t],i)=>`
     <article class="area" style="--color:${t.color}">
@@ -27,7 +27,7 @@ export function introduction(main,{entries,byId,library,topics},count) {
     </article>`).join('')}</section>
     <section class="desk"><h2>Reading desk</h2><div>
     ${recent?`<a href="${topic(recent.id)}">Continue reading <strong>${esc(recent.title)}</strong> ${arrow}</a>`:
-      '<a href="#/entry/rnn-to-transformer">Start with a question <strong>Why did Transformers replace RNNs?</strong> →</a>'}
+      `<a href="${topic('rnn-to-transformer')}">Start with a question <strong>Why did Transformers replace RNNs?</strong> →</a>`}
       <a href="#/library">Library <strong>${library.state.saved.length} saved</strong> ${arrow}</a></div></section>`;
 }
 export function overview(main,{entries,byId}) {
