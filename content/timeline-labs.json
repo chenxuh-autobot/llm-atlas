@@ -1,0 +1,22 @@
+{
+  "LLM": [
+    "OpenAI", "Google", "Google DeepMind", "Meta", "Microsoft", "NVIDIA", "xAI",
+    "Mistral AI", "Cohere Labs", "Allen Institute for AI", "Thinking Machines Lab",
+    "Alibaba Qwen", "Baidu", "ByteDance Seed", "DeepSeek", "MiniMax", "Moonshot AI",
+    "Tencent Hunyuan", "Xiaomi MiMo", "Z.ai"
+  ],
+  "VLM": [
+    "OpenAI", "Google", "Google DeepMind", "Meta", "Microsoft", "NVIDIA",
+    "Mistral AI", "Cohere Labs", "Allen Institute for AI", "Salesforce",
+    "Alibaba Qwen", "Baidu", "DeepSeek", "MiniMax", "Moonshot AI", "Tencent Hunyuan",
+    "Z.ai", "OpenGVLab", "LLaVA Team"
+  ],
+  "VLA": [
+    "Google", "Google DeepMind", "Microsoft", "NVIDIA", "Physical Intelligence",
+    "Stanford and collaborators", "Tsinghua University", "Allen Institute for AI",
+    "IPEC at Shanghai AI Laboratory", "Robbyant", "Xiaomi Robotics"
+  ],
+  "WM": [
+    "Google Brain and IDSIA", "Google DeepMind", "Wayve", "NVIDIA", "Robbyant"
+  ]
+}

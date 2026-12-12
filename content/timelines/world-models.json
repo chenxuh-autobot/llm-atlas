@@ -1,0 +1,233 @@
+[
+  {
+    "organization": "Google Brain and IDSIA",
+    "family": "World Models · CarRacing",
+    "date": "2018-03-27",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/1803.10122",
+    "models": [
+      {
+        "name": "World Models · CarRacing",
+        "parametersB": 0.004771782,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/1803.10122",
+        "pdf": "https://arxiv.org/pdf/1803.10122",
+        "reportTitle": "World Models",
+        "note": "The CarRacing table on page 5 lists 4,348,547 VAE parameters, 422,368 MDN-RNN parameters and 867 controller parameters. Together they give 4,771,782 parameters.",
+        "entry": "world-models",
+        "parameterScope": "system parameters"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "DreamerV3 · 400M",
+    "date": "2023-01-10",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2301.04104",
+    "models": [
+      {
+        "name": "DreamerV3 · 400M",
+        "parametersB": 0.4,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2301.04104",
+        "pdf": "https://arxiv.org/pdf/2301.04104",
+        "reportTitle": "Mastering Diverse Domains through World Models",
+        "note": "Table 3 of the revised paper gives the largest configuration in the scaling study. The date refers to the original preprint.",
+        "entry": "dreamerv3",
+        "parameterScope": "agent parameters"
+      }
+    ]
+  },
+  {
+    "organization": "Wayve",
+    "family": "GAIA-1",
+    "date": "2023-09-29",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2309.17080",
+    "models": [
+      {
+        "name": "GAIA-1",
+        "parametersB": 9.4,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2309.17080",
+        "pdf": "https://arxiv.org/pdf/2309.17080",
+        "reportTitle": "GAIA-1: A Generative World Model for Autonomous Driving",
+        "note": "Sections 4.1–4.3 report 0.3B for image tokenization, 6.5B for autoregressive dynamics and 2.6B for video decoding. Their sum is approximately 9.4B.",
+        "parameterScope": "system parameters"
+      }
+    ]
+  },
+  {
+    "organization": "Google DeepMind",
+    "family": "Genie",
+    "date": "2024-02-23",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2402.15391",
+    "models": [
+      {
+        "name": "Genie",
+        "parametersB": 11,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2402.15391",
+        "pdf": "https://arxiv.org/pdf/2402.15391",
+        "reportTitle": "Genie: Generative Interactive Environments",
+        "note": "The abstract reports 11B parameters for this interactive environment model. It learns latent actions from video.",
+        "entry": "genie"
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos-Predict1-7B-Text2World",
+    "date": "2025-01-07",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2501.03575",
+    "models": [
+      {
+        "name": "Cosmos-Predict1-7B-Text2World",
+        "parametersB": 7,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2501.03575",
+        "pdf": "https://arxiv.org/pdf/2501.03575",
+        "reportTitle": "Cosmos World Foundation Model Platform for Physical AI",
+        "note": "Page 18 lists the Text2World diffusion checkpoints. The count describes the named generator.",
+        "parameterScope": "generator parameters"
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos-Predict1-14B-Text2World",
+    "date": "2025-01-07",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2501.03575",
+    "models": [
+      {
+        "name": "Cosmos-Predict1-14B-Text2World",
+        "parametersB": 14,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2501.03575",
+        "pdf": "https://arxiv.org/pdf/2501.03575",
+        "reportTitle": "Cosmos World Foundation Model Platform for Physical AI",
+        "note": "Page 18 lists the Text2World diffusion checkpoints. The count describes the named generator.",
+        "parameterScope": "generator parameters"
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos-Predict2.5-2B",
+    "date": "2025-10-28",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2511.00062",
+    "models": [
+      {
+        "name": "Cosmos-Predict2.5-2B",
+        "parametersB": 2,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2511.00062",
+        "pdf": "https://arxiv.org/pdf/2511.00062",
+        "reportTitle": "World Simulation with Video Foundation Models for Physical AI",
+        "note": "The abstract reports both sizes of the unified generator. Text, images and video can all condition the rollout.",
+        "parameterScope": "generator parameters"
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos-Predict2.5-14B",
+    "date": "2025-10-28",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2511.00062",
+    "models": [
+      {
+        "name": "Cosmos-Predict2.5-14B",
+        "parametersB": 14,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2511.00062",
+        "pdf": "https://arxiv.org/pdf/2511.00062",
+        "reportTitle": "World Simulation with Video Foundation Models for Physical AI",
+        "note": "The abstract reports both sizes of the unified generator. Text, images and video can all condition the rollout.",
+        "parameterScope": "generator parameters"
+      }
+    ]
+  },
+  {
+    "organization": "Robbyant",
+    "family": "LingBot-World",
+    "date": "2026-01-28",
+    "dateBasis": "First preprint",
+    "url": "https://arxiv.org/abs/2601.20540",
+    "models": [
+      {
+        "name": "LingBot-World",
+        "parametersB": 28,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://arxiv.org/abs/2601.20540",
+        "pdf": "https://arxiv.org/pdf/2601.20540",
+        "reportTitle": "Advancing Open-source World Models",
+        "note": "Page 10 reports two experts of about 14B each. Only one expert runs at a given denoising step.",
+        "activeB": 14
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos 3",
+    "date": "2026-05-31",
+    "dateBasis": "Checkpoint release",
+    "url": "https://huggingface.co/nvidia/Cosmos3-Nano",
+    "models": [
+      {
+        "name": "Cosmos 3 Nano",
+        "parametersB": 16,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf",
+        "pdf": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf",
+        "reportTitle": "Cosmos 3: Omnimodal World Models for Physical AI",
+        "note": "The model card gives the release date and parameter count. Cosmos 3 combines autoregressive reasoning and diffusion generation in a shared architecture."
+      }
+    ]
+  },
+  {
+    "organization": "NVIDIA",
+    "family": "Cosmos 3",
+    "date": "2026-05-31",
+    "dateBasis": "Checkpoint release",
+    "url": "https://huggingface.co/nvidia/Cosmos3-Super",
+    "models": [
+      {
+        "name": "Cosmos 3 Super",
+        "parametersB": 64,
+        "tracks": [
+          "WM"
+        ],
+        "report": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf",
+        "pdf": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf",
+        "reportTitle": "Cosmos 3: Omnimodal World Models for Physical AI",
+        "note": "The model card gives the release date and parameter count. Cosmos 3 combines autoregressive reasoning and diffusion generation in a shared architecture."
+      }
+    ]
+  }
+]

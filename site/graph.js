@@ -178,7 +178,7 @@ function drawGraph(container, graph, selected, focusUrl) {
       <title>${esc(item.title+' · '+item.subtitle)}</title>
       <g transform="translate(${x-width/2} ${y-cardHeight/2})">
         <rect class="node-card" width="${width}" height="${cardHeight}" rx="6" stroke="${color}"/>
-        <g transform="translate(17 20)">${symbol(item.track,5,color)}</g>
+        <g transform="translate(17 20)">${symbol(item.track,color)}</g>
         <text x="30" y="26" class="node-title">${esc(name)}</text>
         <text x="30" y="43" class="node-date">${item.date.replace('-','.')}</text>
       </g></a>`;

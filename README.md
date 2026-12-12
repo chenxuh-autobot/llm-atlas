@@ -2,13 +2,13 @@
 
 An open-source study guide to language models, vision-language models, vision-language-action models, world models, and agents. Follow prerequisites through the knowledge map or read milestones in release order. Each entry explains the concept and points to relevant sections of original papers or official specifications.
 
-[Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [LLM Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [VLM Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLM) · [VLA Timeline](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLA) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
+[Guide](https://chenxuh-autobot.github.io/llm-atlas/) · [Knowledge Map](https://chenxuh-autobot.github.io/llm-atlas/#/map) · [Milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) · [Model Timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [Paper Index](https://chenxuh-autobot.github.io/llm-atlas/#/papers) · [Library](https://chenxuh-autobot.github.io/llm-atlas/#/library) · [Fork this repository](https://github.com/chenxuh-autobot/llm-atlas/fork)
 
-![Model Atlas research tracks](docs/atlas-preview.png)
+![Model Atlas guide to five research areas](docs/atlas-preview.png)
 
 ## Where to start
 
-| Track | Guiding question | Reading path |
+| Area | Guiding question | Reading path |
 | --- | --- | --- |
 | LLM | How does a token read its context? How can multiple experts take the place of one feed-forward network? | [Transformer](content/llm/transformer.json) → [Position-Wise Feed-Forward Network](content/llm/ffn.json) → [Switch Transformer](content/llm/switch.json) |
 | VLM | How does information in an image become evidence for a language model? | [Vision Transformer](content/vlm/vit.json) → [CLIP](content/vlm/clip.json) → [BLIP-2](content/vlm/blip2.json) → [LLaVA](content/vlm/llava.json) |
@@ -18,20 +18,16 @@ An open-source study guide to language models, vision-language models, vision-la
 
 ## How to use the map
 
-Select a track or a milestone in the overview. The rows are short reading suggestions. For a specific concept, use **Find an entry** or press `/` or `⌘/Ctrl + K`. Search covers titles, aliases, explanations and cited paper titles. Use the arrow keys and Enter to focus a match, or select **Read** to open its article directly.
+Choose a research area in the Guide or select an entry on the Knowledge Map. The rows are short reading suggestions. For a specific concept, use **Find an entry** or press `/` or `⌘/Ctrl + K`. Search covers titles, aliases, explanations and cited paper titles. Use the arrow keys and Enter to focus a match, or select **Read** to open its article directly.
 
-* **Focus** puts a single entry between its prerequisites and follow-on topics. Follow a neighboring node, including one from another track. The trail above the map links to recently explored nodes. On small screens the current entry comes first.
+* **Focus** puts a single entry between its prerequisites and follow-on topics. Follow a neighboring node, including one from another area. The trail above the map links to recently explored nodes. On small screens the current entry comes first.
 * **Topic** narrows the index and full graph. Focus keeps direct neighbors from outside that topic available. **Full map** centers the chosen entry. Drag to pan, zoom, fit the graph or reveal shortcuts with **All Links**. In the [connected overview](https://chenxuh-autobot.github.io/llm-atlas/#/network) dashed edges span intermediate concepts.
 * **Trace a path** searches for a directed reading sequence in either direction first. For concepts on different branches, it finds a shortest connection and labels each prerequisite and follow-on step. Try [LSTM to Transformer](https://chenxuh-autobot.github.io/llm-atlas/#/trace/lstm/transformer) or [Transformer to V-JEPA 2](https://chenxuh-autobot.github.io/llm-atlas/#/trace/transformer/v-jepa-2). A reading dependency can connect two ideas even if the later paper does not cite the earlier one.
-* **Library** keeps saved entries, the last 24 articles opened and your position in each guided path in this browser. There is no account, analytics service or cross-device sync. Clear history independently of saved entries.
+* **Library** keeps saved entries, read status, notes and the last 24 articles opened. Save an article to add it to **To read**. Mark it read when finished. Search titles and notes, filter by area, or resume the last article. Clearing recent history leaves saved items, reading status and notes intact.
 
-## Across tracks
+Your Library lives in this browser. Clearing site data removes it. **Export Markdown** downloads saved, read and annotated entries with their notes and sources. There is no account or cross-device sync.
 
-[Can a robot move the right cup?](https://chenxuh-autobot.github.io/llm-atlas/#/path/cup/attention) follows one instruction through five research questions. Compare identifying an object, predicting a movement and forecasting the effect of a proposed movement. The guided paths compare designs from separate papers. They do not describe a single deployed system.
-
-[What should a model remember?](https://chenxuh-autobot.github.io/llm-atlas/#/path/memory/lstm) compares recurrent memory, cached attention, video completion and latent state. [When should an agent replan?](https://chenxuh-autobot.github.io/llm-atlas/#/path/planning/cot) separates reasoning from simulated outcomes and observed feedback.
-
-The LLM track draws on version 19 of *A Survey of Large Language Models* by Zhao et al. Figure 2 traces four stages of language modeling. Sections 4–7 cover pretraining, adaptation, utilization, and evaluation. Entries across all five tracks link to their primary sources. [Survey PDF](https://arxiv.org/pdf/2303.18223v19)
+The LLM section draws on version 19 of *A Survey of Large Language Models* by Zhao et al. Figure 2 traces four stages of language modeling. Sections 4–7 cover pretraining, adaptation, utilization, and evaluation. Entries across all five areas link to their primary sources. [Survey PDF](https://arxiv.org/pdf/2303.18223v19)
 
 ## LLM reading paths
 
@@ -110,7 +106,7 @@ Compare [open-vocabulary boxes](content/vlm/owl-vit.json), [phrase-conditioned d
 
 ## Agent reading paths
 
-Use the **Topic** selector to focus the Agent map and entry index. The prerequisite links connect techniques across topics and tracks. [Open the Agent map](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent)
+Use the **Topic** selector to focus the Agent map and entry index. The prerequisite links connect techniques across topics and research areas. [Open the Agent map](https://chenxuh-autobot.github.io/llm-atlas/#/track/Agent)
 
 | Topic | What to read |
 | --- | --- |
@@ -178,17 +174,23 @@ Copy an entry from the appropriate track directory. Each file gives the entry a 
 
 Detail pages link each cited document once and open its PDF directly when available. Supply the document’s full title and keep reading locators in the source record. `content/citation-titles.json` holds verified titles for sources used across the atlas, including model timeline links. Explicitly cited versions retain their version and reading locator.
 
-New entries automatically appear in their track map, milestones, and search. Maintain topic questions, starting entries and groups in [topics.json](content/topics.json). Entries outside a group appear under More entries. [paths.json](content/paths.json) defines the guided reading paths. The home rows are in [shared.js](site/shared.js), and the connected overview is in [graph.js](site/graph.js). The build validates the groups and paths. After building, run `node scripts/test-map.mjs` with Node 22.12 or newer to check search, path traversal and graph connectivity.
+New entries automatically appear in their track map, milestones, and search. Maintain topic questions, starting entries and groups in [topics.json](content/topics.json). Entries outside a group appear under More entries. The overview rows are in [shared.js](site/shared.js), and the connected overview is in [graph.js](site/graph.js). The build validates topic membership and timeline records. After building, run `node scripts/test-map.mjs` with Node 22.12 or newer to check search, path traversal, graph connectivity and timeline selection.
 
 ## Read the model timelines
 
-The LLM, VLM and VLA tracks each have a separate chart. Follow the timeline from oldest to newest. Models branch from their release year, with busy years split into quarters. Each release shows its developer's mark, exact model variant, and total parameter count. The parameter bars share a logarithmic scale from 10 million to 10 trillion. Filter by developer, year, or model name. Select a model to open its sources and available technical report. The chart and expandable data table use the same filters, and the current plot downloads as an SVG with embedded marks. The LLM chart highlights representative releases from each developer.
+[LLM](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [VLM](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLM) · [VLA](https://chenxuh-autobot.github.io/llm-atlas/#/charts/VLA) · [World models](https://chenxuh-autobot.github.io/llm-atlas/#/charts/WM) · [Agent frameworks](https://chenxuh-autobot.github.io/llm-atlas/#/charts/Agent)
+
+The four model charts focus on leading developers and frontier research labs. The [editorial selection](content/timeline-labs.json) is specific to each area. It is independent of the knowledge map. Earlier records outside the selection retain their detail URLs. The LLM chart further limits each developer to representative variants.
+
+Each label shows the developer, model, year and month, and published size. The bars use a logarithmic scale from 1 million to 10 trillion parameters. Filter by developer, year or name, then select a model for sources and reports. The data table and SVG download follow the same filters.
+
+The Agent timeline covers open-source frameworks, SDKs and assistants. It shows a dated project milestone and software type. [Project records](content/frameworks.json) identify the event, source and GitHub repository. For example, OpenClaw uses the announcement of the current name. Its project history goes back further.
 
 The timeline uses the publicly documented release, paper, or checkpoint date identified on each record. The detail page identifies the source for the total parameter count and includes active parameters for sparse models when available. The catalog requires a sourced total for every plotted model. General-purpose multimodal models can appear in both the LLM and VLM charts. The LLM chart includes the original Transformer as an architectural precursor. Developer marks are listed in the [image credits](site/timeline-logos/CREDITS.md).
 
 The [timeline catalog](content/timelines) groups variant records by developer and model family. Each release has an `organization`, `family`, `date`, `dateBasis`, source `url`, and a list of `models`. Each variant has a `name` and `parametersB` in billions. Add `representative: true` to include a variant in the curated LLM chart. Add `activeB`, `sizeUrl`, `report`, `pdf`, or a knowledge `entry` ID when available. A variant can specify `tracks` when it fits more than one chart.
 
-VLA records show the reported model or checkpoint size. Set `parameterScope` when the source reports policy parameters and the model uses separately pretrained encoders, as in Octo and RDT.
+World model records specify whether the published count covers a full system or one model. VLA records show the reported model or checkpoint size. Set `parameterScope` when the source reports policy parameters and the model uses separately pretrained encoders, as in Octo and RDT.
 
 The VLM timeline starts with CLIP as a contrastive precursor. When a model name refers to its language backbone, the record identifies the full vision-language checkpoint and its parameter source.
 

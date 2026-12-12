@@ -571,5 +571,7 @@
   "https://www.usenix.org/system/files/osdi22-yu.pdf": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
   "https://x.ai/news/grok-os": "Open Release of Grok-1",
   "https://x2robot.com/blogs/wall-oss-1-en": "WALL-OSS-1.0: Understand More, Act Better",
-  "https://z.ai/blog/glm-4.6v": "GLM-4.6V"
+  "https://z.ai/blog/glm-4.6v": "GLM-4.6V",
+  "https://huggingface.co/nvidia/Cosmos3-Nano": "Cosmos3-Nano Model Card",
+  "https://huggingface.co/nvidia/Cosmos3-Super": "Cosmos3-Super Model Card"
 }

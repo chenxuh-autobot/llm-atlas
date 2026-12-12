@@ -112,7 +112,6 @@ def read_entries():
 def read_map(entries):
     by_id = {item["id"]: item for item in entries}
     groups = json.loads((ROOT / "content/topics.json").read_text(encoding="utf-8"))
-    paths = json.loads((ROOT / "content/paths.json").read_text(encoding="utf-8"))
     require(set(groups) == set(TRACKS), "Expected topic groups for every track")
     for track, topics in groups.items():
         covered = set()
@@ -127,14 +126,28 @@ def read_map(entries):
         extra = [item["id"] for item in entries if item["track"] == track and item["id"] not in covered]
         if extra:
             topics["other"] = {"label": "More entries", "entries": extra, "start": extra[0]}
-    for slug, path in paths.items():
-        text_fields(path, ("title", "intro"), slug)
-        seen = set()
-        for key, label, note in path["steps"]:
-            require(key in by_id and key not in seen and label and note, f"Invalid step in {slug}: {key}")
-            seen.add(key)
-        require(len(seen) > 1, f"Incomplete path: {slug}")
-    return groups, paths
+    return groups
+
+
+def read_frameworks(entries):
+    items = json.loads((ROOT / "content/frameworks.json").read_text(encoding="utf-8"))
+    known = {entry["id"] for entry in entries if entry["track"] == "Agent"}
+    ids = set()
+    for item in items:
+        text_fields(item, ("id", "name", "kind", "organization", "note", "date", "dateBasis",
+                           "title", "url", "repository"), "Agent framework")
+        key = item["id"]
+        require(re.fullmatch(r"[a-z0-9-]+", key) and key not in ids, f"Duplicate or invalid framework: {key}")
+        ids.add(key)
+        timeline_date(item["date"])
+        require("parametersB" not in item, f"Software has no parameter count: {key}")
+        require(item.get("entry") is None or item["entry"] in known, f"Unknown Agent entry: {key}")
+        require(urlsplit(item["repository"]).netloc == "github.com", f"Missing GitHub project: {key}")
+        for field in ("url", "repository", "pdf"):
+            if field in item:
+                link = urlsplit(item[field])
+                require(link.scheme == "https" and link.netloc, f"Invalid {field}: {key}")
+    return sorted(items, key=lambda item: (item["date"], item["name"]))
 
 
 def timeline_date(value):
@@ -148,7 +161,9 @@ def positive_number(value):
 
 
 def read_timelines(entries):
-    tracks = TRACKS[:3]
+    selection = json.loads((ROOT / "content/timeline-labs.json").read_text(encoding="utf-8"))
+    tracks = [key for key in TRACKS if key != "Agent"]
+    require(set(selection) == set(tracks), "Expected a lab selection for each model timeline")
     by_id = {item["id"]: item for item in entries}
     timelines = {track: [] for track in tracks}
     covered = set()
@@ -183,7 +198,7 @@ def read_timelines(entries):
                     names.add(name)
                     if entry:
                         covered.add((track, entry))
-                    timelines[track].append(record)
+                    timelines[track].append(record.copy())
 
     labs = {"bert": "Google", "chinchilla": "Google DeepMind", "palm": "Google", "switch": "Google",
             "transformer": "Google", "clip": "OpenAI", "flamingo": "Google DeepMind", "blip2": "Salesforce",
@@ -211,7 +226,10 @@ def read_timelines(entries):
                 timelines[track][-1]["id"] = "smolvla-smolvla"  # Keep the published model URL.
     for track, records in timelines.items():
         ids = set()
+        require(set(selection[track]) <= {r["organization"] for r in records}, f"Unknown lab in {track}")
         for record in records:
+            record["listed"] = record["organization"] in selection[track] and (
+                track != "LLM" or record.get("representative", False))
             identifier = record.get("id") or re.sub(r"[^a-z0-9]+", "-", record["organization"].lower() + "-" + record["name"].lower()).strip("-")
             require(identifier and identifier not in ids, f"{track}: duplicate model ID {identifier}")
             record["id"] = identifier
@@ -231,9 +249,10 @@ def repository():
 if __name__ == "__main__":
     entries = read_entries()
     timelines = read_timelines(entries)
+    timelines["Agent"] = read_frameworks(entries)
     add_citations(ROOT, entries, timelines)
-    topics, paths = read_map(entries)
-    data = {"entries": entries, "topics": topics, "paths": paths, "timelines": timelines, "repository": repository(),
+    topics = read_map(entries)
+    data = {"entries": entries, "topics": topics, "timelines": timelines, "repository": repository(),
             "branch": os.environ.get("GITHUB_REF_NAME", "main")}
     out = ROOT / "dist"
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)

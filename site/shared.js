@@ -1,13 +1,14 @@
+import {glyph} from './illustrations.js';
 export const tracks = {
-  LLM: {name:'Language Models', color:'#18604f', question:'How does context shape the next token?', start:'transformer',
+  LLM: {name:'Language Models', color:'#2052b6', description:'Follow a token through attention, pretraining, alignment and inference.', question:'How does context shape the next token?', start:'transformer',
     route:['lstm','transformer','gpt3','instructgpt']},
-  VLM: {name:'Vision-Language Models', color:'#285f9d', question:'Which part of the image supports an answer?', start:'clip',
+  VLM: {name:'Vision-Language Models', color:'#ad285d', description:'Connect image features to words, regions and evidence in video.', question:'Which part of the image supports an answer?', start:'clip',
     route:['vit','clip','blip2','llava']},
-  VLA: {name:'Vision-Language-Action Models', color:'#a24b1e', question:'How does an instruction become a movement?', start:'openvla',
+  VLA: {name:'Vision-Language-Action Models', color:'#ad480b', description:'Trace a robot command from demonstration to closed-loop control.', question:'How does an instruction become a movement?', start:'openvla',
     route:['rt1','rt2','openvla','openvla-oft']},
-  WM: {name:'World Models', color:'#006d79', question:'What changes if we take a different action?', start:'world-models',
+  WM: {name:'World Models', color:'#6741ae', description:'Compare ways to forecast how a scene changes after an action.', question:'What changes if we take a different action?', start:'world-models',
     route:['world-models','planet','dreamer','dreamerv3']},
-  Agent: {name:'Agents', color:'#91435b', question:'How should the next step change after feedback?', start:'agent-loop',
+  Agent: {name:'Agents', color:'#007398', description:'Study how tools, memory and feedback shape a sequence of decisions.', question:'How should the next step change after feedback?', start:'agent-loop',
     route:['agent-loop','react','reflexion','lats']}
 };
 
@@ -16,15 +17,11 @@ export function esc(value) {
 }
 
 export function marker(track) {
-  return `<span class="track" data-track="${track}" style="--track:${tracks[track].color}"><i></i>${track}</span>`;
+  return `<span class="track" data-track="${track}" style="--track:${tracks[track].color}">${glyph(track)}${track}</span>`;
 }
 
-export function symbol(track, r, color) {
-  if (track === 'VLM') return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="1" fill="${color}"/>`;
-  if (track === 'VLA') return `<path d="M0 ${-r*1.3} L${r*1.3} 0 0 ${r*1.3} ${-r*1.3} 0Z" fill="${color}"/>`;
-  if (track === 'WM') return `<circle r="${r}" fill="none" stroke="${color}" stroke-width="2"/>`;
-  if (track === 'Agent') return `<path d="M0 ${-r*1.3} L${r*1.22} ${r} ${-r*1.22} ${r}Z" fill="${color}"/>`;
-  return `<circle r="${r}" fill="${color}"/>`;
+export function symbol(track, color) {
+  return `<g color="${color}" transform="translate(-9 -9)">${glyph(track)}</g>`;
 }
 
 export function topic(id) { return '#/entry/' + encodeURIComponent(id); }

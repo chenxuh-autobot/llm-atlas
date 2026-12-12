@@ -21,15 +21,16 @@ function drawPoint(point, rail, width) {
     <path d="${hasCallout ? `M${x+5} ${y}H${rail-24}L${rail-8} ${labelY}` : `M${x+6} ${y}h9`}" fill="none" stroke="${lightBlue}"/>
     <path d="M${x} ${high}V${low} M${x-4} ${high}h8 M${x-4} ${low}h8" fill="none" stroke="${blue}" stroke-width="1.15"/>
     <circle class="gemini-ring" cx="${x}" cy="${y}" r="9" fill="none" stroke="${blue}" opacity="0"/>
-    <circle cx="${x}" cy="${y}" r="4.5" fill="${blue}" stroke="#fdfdf9" stroke-width="1"/>
+    <circle cx="${x}" cy="${y}" r="4.5" fill="${blue}" stroke="#ffffff" stroke-width="1"/>
     <text class="gemini-model-label" x="${nameX}" y="${nameY}" font-size="15" font-weight="650" fill="#233649">${esc(release.label)}${hasCallout?'':`<tspan dx="8" font-size="13" fill="${blue}">${rating}</tspan>`}</text>
+    <text class="point-date" x="${hasCallout?width-124:nameX}" y="${hasCallout?nameY:nameY+16}" text-anchor="${hasCallout?'end':'start'}" font-size="12" font-family="ui-monospace,monospace" fill="#536175">${release.date.slice(0,7)}</text>
     ${hasCallout?`<text x="${width-40}" y="${nameY}" text-anchor="end" fill="${blue}" font-size="13" font-family="ui-monospace,monospace">${rating}</text>`:''}
   </a>`;
 }
 
 function drawChart(releases, benchmark) {
   const width = 1230, height = 725;
-  const left = 110, right = 897, top = 121, bottom = 618, rail = 935;
+  const left = 110, right = 806, top = 121, bottom = 618, rail = 841;
   const first = Date.parse(releases[0].date), last = Date.parse(releases.at(-1).date);
   const start = first-35*day, end = last+19*day;
   const x = time => left+(time-start)/(end-start)*(right-left);
@@ -70,25 +71,25 @@ function drawChart(releases, benchmark) {
   return `<svg class="loss-svg" id="plot-gemini" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"
     xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Gemini Text Arena scores by model release date" font-family="system-ui,sans-serif">
     <title>Gemini releases · Text Arena scores</title>
-    <rect width="${width}" height="${height}" fill="#fdfdf9"/>
+    <rect width="${width}" height="${height}" fill="#ffffff"/>
     <image class="brand-mark" x="${width-76}" y="26" width="32" height="32" href="./timeline-logos/google-color.svg" aria-hidden="true"/>
-    <text x="${left}" y="46" font-family="Georgia,serif" font-size="30" font-weight="600" fill="#20372e">Text Arena score</text>
-    <text x="${left}" y="71" font-size="13" fill="#53685d">Google DeepMind · Style-controlled overall ratings · ${formatDate(benchmark.snapshot)} snapshot</text>
-    <g font-size="12" fill="#435951">
+    <text x="${left}" y="46" font-family="Georgia,serif" font-size="30" font-weight="600" fill="#151f31">Text Arena score</text>
+    <text x="${left}" y="71" font-size="13" fill="#556176">Google DeepMind · Style-controlled overall ratings · ${formatDate(benchmark.snapshot)} snapshot</text>
+    <g font-size="12" fill="#556176">
       <path d="M${left} 98h25" stroke="${blue}" stroke-width="2"/>
       <text x="${left+33}" y="102">New highs among shown releases</text>
       <path d="M${left+250} 92v12 m-4 -12h8 m-8 12h8" stroke="${blue}" fill="none"/>
       <text x="${left+262}" y="102">95% confidence interval</text>
     </g>
-    <g font-family="ui-monospace,monospace" font-size="12" fill="#51635b">${horizontal}${vertical}</g>
+    <g font-family="ui-monospace,monospace" font-size="12" fill="#556176">${horizontal}${vertical}</g>
     <path d="M${left} ${top}V${bottom}H${right}" stroke="#8197ab" fill="none"/>
-    <text x="${(top+bottom)/-2}" y="31" transform="rotate(-90)" text-anchor="middle" font-size="13" fill="#435951">Text Arena score</text>
+    <text x="${(top+bottom)/-2}" y="31" transform="rotate(-90)" text-anchor="middle" font-size="13" fill="#556176">Text Arena score</text>
     <polyline points="${curve}" fill="none" stroke="${blue}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".66"/>
     ${points.map(point=>drawPoint(point,rail,width)).join('')}
-    <text x="${(left+right)/2}" y="${bottom+52}" text-anchor="middle" font-size="13" fill="#435951">Tested version’s public release date</text>
+    <text x="${(left+right)/2}" y="${bottom+52}" text-anchor="middle" font-size="13" fill="#556176">Tested version’s public release date</text>
     <path d="M${left} 683H${width-40}" stroke="#dfe7ec"/>
-    <a href="${esc(benchmark.url)}" target="_blank" rel="noopener noreferrer"><text x="${left}" y="705" fill="#315c49" font-size="12">Source · Arena Leaderboard Dataset (CC BY 4.0)</text></a>
-    <text x="${width-40}" y="705" text-anchor="end" fill="#53685d" font-size="12">Pairwise human preference · Higher is better</text>
+    <a href="${esc(benchmark.url)}" target="_blank" rel="noopener noreferrer"><text x="${left}" y="705" fill="#556176" font-size="12">Source · Arena Leaderboard Dataset (CC BY 4.0)</text></a>
+    <text x="${width-40}" y="705" text-anchor="end" fill="#556176" font-size="12">Pairwise human preference · Higher is better</text>
   </svg>`;
 }
 

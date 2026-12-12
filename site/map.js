@@ -1,3 +1,4 @@
+import {plate} from './illustrations.js';
 import {tracks, esc, marker, topic} from './shared.js';
 import {renderGraph} from './graph.js';
 import {findPath, locate, trackUrl, trackTopicUrl} from './discovery.js';
@@ -5,18 +6,35 @@ import {findPath, locate, trackUrl, trackTopicUrl} from './discovery.js';
 const short={lstm:'LSTM',vit:'ViT',lats:'LATS','agent-loop':'Agent loop'};
 const arrow='<span aria-hidden="true">→</span>';
 function tabs(track) {
-  return `<div class="tabs" role="group" aria-label="Research tracks"><a class="tab" href="#/">Overview</a>${Object.keys(tracks).map(t=>
-    `<a class="tab ${t===track?'on':''}" href="${trackUrl(t)}" ${t===track?'aria-current="true"':''}>${t}</a>`).join('')}</div>`;
+  return `<div class="tabs" role="group" aria-label="Research areas"><a class="tab" href="#/map">All</a>${Object.keys(tracks).map(t=>
+    `<a class="tab ${t===track?'on':''}" href="${trackUrl(t)}" ${t===track?'aria-current="true"':''}>${marker(t)}</a>`).join('')}</div>`;
 }
 
-export function overview(main,{entries,byId,library},count) {
+export function introduction(main,{entries,byId,library,topics},count) {
   const recent=byId.get(library.state.recent[0]);
-  main.innerHTML=`<header class="hero home" data-enter><div><h1>Foundation Model Atlas</h1>
-    <p>Follow a research question through the models, experiments and papers that shaped it.</p></div>
-    <div class="stats"><a href="#/history"><strong>${entries.length}</strong>Entries</a><a href="#/papers"><strong>${count}</strong>Sources</a></div></header>
-    ${recent?`<a class="resume" href="${library.state.lastPath?library.resumeLink(library.state.lastPath):topic(recent.id)}">Continue reading <b>${esc(recent.title)}</b> ${arrow}</a>`:''}
-    <section class="overview app-frame" aria-label="Knowledge map"><div class="maphead"><h2>Knowledge Map</h2>
-      <a class="textlink" href="#/network">Connected overview ${arrow}</a></div>
+  main.innerHTML=`<header class="intro">
+    <div><h1>Foundation Model Atlas</h1><p>A guide to five areas of AI research, from language and vision to prediction and action.</p></div>
+    <div class="totals"><a href="#/history">${entries.length} entries</a><span>·</span><a href="#/papers">${count} sources</a></div>
+  </header>
+  <section class="plates" aria-label="Research areas">${Object.entries(tracks).map(([key,t],i)=>`
+    <article class="area" style="--color:${t.color}">
+      <a class="area-cover" href="${trackUrl(key)}">
+        <span class="area-index"><span>0${i+1}</span><b>${key}</b></span>
+        ${plate(key)}<h2>${t.name}</h2><p>${t.description}</p>
+        <span class="area-count">${entries.filter(n=>n.track===key).length} entries <span>·</span> ${Object.keys(topics[key]).length} topics</span>
+        <strong>Open map ${arrow}</strong></a>
+      <a class="area-timeline" href="#/charts/${key}">${key==='Agent'?'Frameworks':'Model timeline'} ${arrow}</a>
+    </article>`).join('')}</section>
+    <section class="desk"><h2>Reading desk</h2><div>
+    ${recent?`<a href="${topic(recent.id)}">Continue reading <strong>${esc(recent.title)}</strong> ${arrow}</a>`:
+      '<a href="#/entry/rnn-to-transformer">Start with a question <strong>Why did Transformers replace RNNs?</strong> →</a>'}
+      <a href="#/library">Library <strong>${library.state.saved.length} saved</strong> ${arrow}</a></div></section>`;
+}
+export function overview(main,{entries,byId}) {
+  main.innerHTML=`<header class="hero home"><div><h1>Knowledge Map</h1>
+    <p>Choose a field or a milestone to explore its prerequisites and related research.</p></div>
+    <a class="textlink" href="#/network">Connected overview ${arrow}</a></header>
+    <section class="overview app-frame" aria-label="Knowledge map">
       ${Object.entries(tracks).map(([t,info])=>`<div class="lane" style="--color:${info.color}">
         <a class="lane-title" href="${trackUrl(t)}"><span>${marker(t)}<small>${entries.filter(n=>n.track===t).length} entries</small></span>
         <strong>${info.name}</strong><span>${info.question}</span></a>
@@ -25,7 +43,7 @@ export function overview(main,{entries,byId,library},count) {
           return `<a class="stop" href="${locate(id)}" title="${esc(n.subtitle)}"><span>${n.date.slice(0,4)}</span><b>${esc(short[id]||n.title)}</b></a>`;
         }).join('')}</div>
         <a class="open-track" aria-label="Browse ${t}" href="${trackUrl(t)}">${arrow}</a></div>`).join('')}
-    </section>${library.guides()}`;
+    </section>`;
 }
 
 function graphPanel() {
@@ -33,7 +51,7 @@ function graphPanel() {
 }
 
 export function network(main,ctx) {
-  main.innerHTML=`<header class="hero"><div><h1>Connected overview</h1><p>Selected connections across all five tracks. Arrows lead from prerequisites to later concepts.</p></div>${tabs('all')}</header>
+  main.innerHTML=`<header class="hero"><div><h1>Connected overview</h1><p>Selected connections across all five areas. Arrows lead from prerequisites to later concepts.</p></div>${tabs('all')}</header>
     <section class="map-panel network"><div class="maphead"><div class="legend">${Object.keys(tracks).map(marker).join('')}</div></div>${graphPanel()}</section>`;
   return renderGraph(main.querySelector('.graph-area'),ctx.entries,'all','transformer',ctx.byId);
 }
@@ -124,7 +142,7 @@ export function showMap(main,ctx,track,group,id,full) {
         <label class="searchbar"><input type="search" id="entry-search" aria-label="Search these entries" placeholder="Search ${subset.length} entries"></label>
         <div class="index-list"></div></aside>
     </section>
-    <div class="track-foot"><p>${full?'Use Focus to inspect direct connections.':'Select a neighbor to follow its connections across all tracks.'}</p><a href="#/network">Connected overview →</a></div>`;
+    <div class="track-foot"><p>${full?'Use Focus to inspect direct connections.':'Select a neighbor to follow its connections across all areas.'}</p><a href="#/network">Connected overview →</a></div>`;
   main.querySelector('select').onchange=e=>{
     const key=e.target.value;
     const entry=key?groups[key].start:tracks[track].start;
@@ -135,7 +153,7 @@ export function showMap(main,ctx,track,group,id,full) {
     const results=search(input.value,subset);
     main.querySelector('#matches').textContent=results.length+' / '+subset.length;
     list.innerHTML=results.map(item=>`<a class="index-link" href="${url(item.id,full)}" ${n.id===item.id?'aria-current="true"':''}><small>${item.date.slice(0,4)}</small><strong>${esc(item.title)}</strong></a>`).join('')||
-      '<p class="empty">No matches here. <button class="plain-btn" data-search>Search all tracks</button></p>';
+      '<p class="empty">No matches here. <button class="plain-btn" data-search>Search all areas</button></p>';
     const active=list.querySelector('[aria-current]');
     const items=[...list.children],index=items.indexOf(active);
     list.scrollTop=input.value||index<1?0:items[Math.max(0,index-3)].offsetTop;

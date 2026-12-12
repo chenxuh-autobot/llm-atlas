@@ -49,7 +49,7 @@ export const lossSeries = {
       ['2024-02',2024.162,.2949,'Claude 3 Opus','line',-32],
       ['2024-06',2024.457,.2787,'Claude 3.5 Sonnet','line',33],
       ['2024-10',2024.775,.2787,'Claude 3.6 Sonnet','line',-32],
-      ['2025-02',2025.134,.2787,'Claude 3.7 Sonnet','line',-74],
+      ['2025-02',2025.134,.2787,'Claude 3.7 Sonnet','line',-92],
       ['2025-05',2025.378,.2693,'Claude Opus 4','line',33],
       ['2025-07',2025.572,.2693,'Claude Opus 4.1','line'],
       ['2025-09',2025.723,.2697,'Claude Sonnet 4.5','other'],

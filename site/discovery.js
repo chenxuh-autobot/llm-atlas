@@ -60,80 +60,121 @@ export function findPath(start, end, byId, next) {
   return walk('down') || walk('up') || walk('both') || [];
 }
 
-export function createLibrary(byId, paths) {
+export function createLibrary(byId) {
   const key='model-atlas:library:'+location.pathname;
-  const state={saved:[],recent:[],resume:{},lastPath:null};
+  const state={saved:[],recent:[],read:[],notes:{}};
+  const badge=document.getElementById('saved-count');
   let permanent=true;
   try {
     const saved=JSON.parse(localStorage.getItem(key)) || {};
-    for(const name of ['saved','recent']) if(Array.isArray(saved[name]))
-      state[name]=saved[name].filter(id=>byId.has(id));
-    for(const [path,id] of Object.entries(saved.resume || {}))
-      if(Object.hasOwn(paths,path) && paths[path].steps.some(step=>step[0]===id)) state.resume[path]=id;
-    if(state.recent.length && state.resume[saved.lastPath]===state.recent[0])state.lastPath=saved.lastPath;
+    for(const name of ['saved','recent','read']) if(Array.isArray(saved[name]))
+      state[name]=[...new Set(saved[name].filter(id=>byId.has(id)))];
+    for(const [id,text] of Object.entries(saved.notes || {}))
+      if(byId.has(id)&&typeof text==='string') state.notes[id]=text;
   } catch {permanent=false;}
+  badge.textContent=state.saved.length;
   function persist() {
+    badge.textContent=state.saved.length;
     try {localStorage.setItem(key,JSON.stringify(state));} catch {permanent=false;}
+    const privacy=document.querySelector('#privacy');
+    if(privacy&&!permanent)privacy.textContent='Storage unavailable. Export your notes before reloading.';
   }
   function saveButton(id) {
     const on=state.saved.includes(id);
     return `<button class="save-entry" data-save="${id}" aria-pressed="${on}" aria-label="${on?'Unsave':'Save'} ${esc(byId.get(id).title)}"><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 2h12v14l-6-4-6 4z" stroke="currentColor" stroke-width="1.5" fill="${on?'currentColor':'none'}"/></svg>${on?'Saved':'Save'}</button>`;
   }
-  function remember(id,path) {
+  function readButton(id) {
+    const on=state.read.includes(id);
+    return `<button class="read-toggle" data-read="${id}" aria-pressed="${on}" aria-label="${on?'Mark unread':'Mark read'} · ${esc(byId.get(id).title)}">${on?'✓ Read':'Mark read'}</button>`;
+  }
+  function remember(id) {
     state.recent=[id,...state.recent.filter(key=>key!==id)].slice(0,24);
-    state.lastPath=path || null;
-    if(path) state.resume[path]=id;
     persist();
   }
-  function resumeLink(key) {
-    const id=state.resume[key];
-    return '#/path/'+key+'/'+(id || paths[key].steps[0][0]);
+  function note(id) {
+    return `<details class="note"><summary>My notes${state.notes[id]?' · Saved':''}</summary>
+      <textarea aria-label="Notes on ${esc(byId.get(id).title)}" rows="5" data-note="${id}" placeholder="Record an idea or a question…">${esc(state.notes[id]||'')}</textarea>
+      <small role="status">${permanent?'Edits save in this browser.':'Changes last until you reload.'}</small></details>`;
   }
-  function guides() {
-    return `<section class="guides"><h2>Across tracks</h2>${Object.entries(paths).map(([key,path])=>{
-      const step=path.steps.findIndex(([id])=>state.resume[key]===id);
-      return `<a href="${resumeLink(key)}"><strong>${esc(path.title)}</strong>
-        <span class="guide-stops">${path.steps.map(([id],i)=>`<i style="--color:${tracks[byId.get(id).track].color}" class="${i===step?'current':''}"></i>`).join('')}</span>
-        <span>${step<0?path.steps.length+' steps':'Resume '+(step+1)+' / '+path.steps.length} →</span></a>`;
-    }).join('')}</section>`;
-  }
-  function guide(key,id) {
-    const path=paths[key], steps=path.steps, index=steps.findIndex(step=>step[0]===id);
-    const [,label,note]=steps[index];
-    return `<section class="guide"><details><summary>${esc(path.title)}</summary>
-      <ol>${steps.map(([step],i)=>`<li><a ${i===index?'aria-current="step"':''} href="#/path/${key}/${step}">${esc(byId.get(step).title)}</a></li>`).join('')}</ol></details>
-      ${index===0?`<p>${esc(path.intro)}</p>`:''}
-      <strong>${index+1} / ${steps.length} · ${esc(label)}</strong><p>${esc(note)}</p>
-      <div class="guide-nav">${index?`<a href="#/path/${key}/${steps[index-1][0]}">← Previous</a>`:''}
-      ${index+1<steps.length?`<a href="#/path/${key}/${steps[index+1][0]}">Next · ${esc(byId.get(steps[index+1][0]).title)} →</a>`:'<a href="#/library">Back to library →</a>'}</div></section>`;
-  }
-  function page(main) {
-    const rows=(ids,empty)=>ids.map(id=>{
+  function download() {
+    const ids=new Set([...state.saved,...state.read,...Object.keys(state.notes)]);
+    const blocks=['# Model Atlas Library'];
+    for(const id of ids){
       const n=byId.get(id);
-      return `<div class="shelf-row"><a href="${topic(id)}">${marker(n.track)}<strong>${esc(n.title)}</strong></a>
-        <a class="textlink" href="${locate(id)}">Map</a>${saveButton(id)}</div>`;
-    }).join('') || `<p class="locator">${empty}</p>`;
-    main.innerHTML=`<header class="hero"><div><h1>Library</h1><p>${permanent?'Saved entries and reading history stay in this browser.':'Browser storage is unavailable. Changes last until you reload.'}</p></div></header>
-    <div class="shelves"><section><h2>Saved · ${state.saved.length}</h2>${rows(state.saved,'Use Save on an entry or its map to keep it here.')}</section>
-    <section><h2>Recently opened</h2>${rows(state.recent,'Open an entry to start your reading history.')}
-    ${state.recent.length?'<button class="plain-btn" id="forget">Clear history and reading positions</button>':''}</section></div>${guides()}`;
-    main.querySelector('#forget')?.addEventListener('click',()=>{
-      state.recent=[]; state.resume={};state.lastPath=null;persist();page(main);
-    });
-  }
-  document.addEventListener('click',event=>{
-    const button=event.target.closest('[data-save]');
-    if(!button)return;
-    const id=button.dataset.save;
-    state.saved=state.saved.includes(id)?state.saved.filter(k=>k!==id):[id,...state.saved];
-    persist();
-    if(location.hash==='#/library') page(document.querySelector('main'));
-    else {
-      button.outerHTML=saveButton(id);
-      document.querySelector('[data-save]')?.focus({preventScroll:true});
+      blocks.push(`## [${n.title}](${new URL(topic(id),location.href)})\n\n${n.track} · ${n.date} · ${state.read.includes(id)?'Read':'Unread'}${state.saved.includes(id)?' · Saved':''}`,
+        state.notes[id] || '',...n.citations.map(c=>`- [${c.title}](${c.url})`));
     }
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([blocks.filter(Boolean).join('\n\n')],{type:'text/markdown;charset=utf-8'}));
+    link.download='model-atlas-library.md';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  }
+  let refresh;
+  function page(main) {
+    const latest=byId.get(state.recent[0]);
+    let view=state.saved.length?'Saved':state.recent.length?'Recent':Object.keys(state.notes).length?'Notes':state.read.length?'Read':'Saved';
+    main.innerHTML=`<header class="hero"><div><h1>Library</h1><p id="privacy">${permanent?'Your reading list and notes stay in this browser.':'Storage unavailable. Export your notes before reloading.'}</p></div>
+    <button class="source-btn" id="export-library">Export Markdown ↓</button></header>
+    ${latest?`<a class="resume" href="${topic(latest.id)}">Continue reading <b>${esc(latest.title)}</b> <span>→</span></a>`:''}
+    <div class="library-tools"><div class="shelf-tabs" aria-label="Library views" role="group"></div>
+    <div class="shelf-filters"><select aria-label="Research area"><option value="">All areas</option>${Object.keys(tracks).map(k=>`<option>${k}</option>`).join('')}</select>
+    <input type="search" placeholder="Search titles or notes" aria-label="Search library"></div></div>
+    <div class="books"></div><button class="plain-btn" id="forget" hidden>Clear recent history</button>`;
+    const input=main.querySelector('input'),area=main.querySelector('select'),tabs=main.querySelector('.shelf-tabs');
+    const forget=main.querySelector('#forget'),exporter=main.querySelector('#export-library');
+    exporter.onclick=download;
+    refresh=()=>{
+      const sets={Saved:state.saved,'To read':state.saved.filter(id=>!state.read.includes(id)),
+        Read:state.read,Notes:Object.keys(state.notes),Recent:state.recent};
+      tabs.innerHTML=Object.entries(sets).map(([name,ids])=>`<button data-view="${name}" aria-pressed="${view===name}">${name} <small>${ids.length}</small></button>`).join('');
+      exporter.disabled=!(state.saved.length||state.read.length||sets.Notes.length);
+      forget.hidden=view!=='Recent'||!state.recent.length;
+      const q=normalize(input.value);
+      const rows=sets[view].map(id=>byId.get(id)).filter(n=>(!area.value||area.value===n.track)&&
+        normalize([n.id,n.title,n.subtitle,state.notes[n.id]].join(' ')).includes(q));
+      const messages={Saved:'Save entries from the map or an article to build a reading list.',
+        'To read':'Unread entries you save will appear here.',Read:'Use “Mark read” to keep a record of finished articles.',
+        Notes:'Open “My notes” on an article to write a note.',Recent:'Recently opened articles will appear here.'};
+      main.querySelector('.books').innerHTML=rows.map(n=>`<article class="book">
+        ${marker(n.track)}<div><h2><a href="${topic(n.id)}">${esc(n.title)}</a></h2><p>${esc(n.subtitle)}</p>
+        ${state.notes[n.id]?`<p class="excerpt">${esc(state.notes[n.id])}</p>`:''}</div>
+        <div class="book-tools"><a href="${locate(n.id)}">Map</a>${readButton(n.id)}${saveButton(n.id)}</div></article>`).join('')||
+        `<div class="shelf-empty"><p>${q||area.value?'No matches in this view.':messages[view]}</p><button class="source-btn" data-search>Find an entry</button></div>`;
+    };
+    tabs.onclick=e=>{
+      const chosen=e.target.closest('[data-view]');
+      if(!chosen)return;
+      view=chosen.dataset.view;refresh();tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    input.oninput=area.onchange=refresh;
+    forget.onclick=()=>{state.recent=[];persist();main.querySelector('.resume')?.remove();refresh();};
+    refresh();
+  }
+  document.addEventListener('input',e=>{
+    const id=e.target.dataset.note;
+    if(!id)return;
+    const text=e.target.value;
+    if(text.trim())state.notes[id]=text;
+    else delete state.notes[id];
+    persist();
+    e.target.previousElementSibling.textContent=text.trim()?'My notes · Saved':'My notes';
+    e.target.nextElementSibling.textContent=permanent?'Saved in this browser.':'Changes last until you reload.';
   });
-  return {state,saveButton,remember,page,guides,guide,resumeLink};
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-save],[data-read]');
+    if(!button)return;
+    const id=button.dataset.save||button.dataset.read;
+    const list=button.dataset.save?'saved':'read';
+    state[list]=state[list].includes(id)?state[list].filter(k=>k!==id):[id,...state[list]];
+    persist();
+    const onShelf=!!button.closest('.books');
+    if(onShelf)refresh();
+    else button.outerHTML=list==='saved'?saveButton(id):readButton(id);
+    const action=list==='saved'?'save':'read';
+    (document.querySelector(`[data-${action}="${id}"]`)||document.querySelector('.shelf-tabs [aria-pressed=true]'))?.focus({preventScroll:true});
+  });
+  return {state,saveButton,readButton,remember,page,note};
 }
 
 export function installFinder({search,byId,library}) {

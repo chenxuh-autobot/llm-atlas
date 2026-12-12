@@ -73,10 +73,18 @@ def add_citations(root, entries, timelines):
             sources[entry["model"]["source"]]["notes"].append("Total parameter count")
         entry["citations"] = assemble(sources, catalog)
 
-    for records in timelines.values():
+    for track, records in timelines.items():
         for model in records:
             name = model["name"]
-            sources = [{"url": model["url"], "title": f"{name} release information", "notes": [model["dateBasis"]]}]
+            if track == "Agent":
+                model["citations"] = assemble([
+                    {**model, "notes": [model["dateBasis"]]},
+                    {"url": model["repository"], "title": f"{name} on GitHub"}
+                ], catalog)
+                continue
+            title = model.get("reportTitle") if model.get("report") == model["url"] else None
+            sources = [{"url": model["url"], "title": title or f"{name} release information",
+                        "notes": [model["dateBasis"]]}]
             if "sizeUrl" in model:
                 sources.append({"url": model["sizeUrl"], "title": f"{name} specifications",
                                 "notes": ["Total parameter count"]})
