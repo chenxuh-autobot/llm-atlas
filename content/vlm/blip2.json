@@ -25,7 +25,8 @@
   ],
   "prereqs": [
     "blip",
-    "flamingo"
+    "flamingo",
+    "coca"
   ],
   "model": {
     "name": "BLIP-2 FlanT5XXL",

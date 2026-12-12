@@ -25,6 +25,7 @@
   ],
   "prereqs": [
     "tree-of-thoughts",
-    "llm-plus-p"
+    "llm-plus-p",
+    "muzero"
   ]
 }

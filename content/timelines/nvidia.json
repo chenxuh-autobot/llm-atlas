@@ -68,7 +68,8 @@
         "sizeUrl": "https://arxiv.org/html/2503.14734",
         "report": "https://arxiv.org/abs/2503.14734",
         "pdf": "https://arxiv.org/pdf/2503.14734",
-        "note": "The N1 paper reports 2.2B total parameters for the public GR00T-N1-2B model, including its vision-language backbone and action policy."
+        "note": "The N1 paper reports 2.2B total parameters for the public GR00T-N1-2B model, including its vision-language backbone and action policy.",
+        "entry": "groot-n1"
       }
     ]
   },

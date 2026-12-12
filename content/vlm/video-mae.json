@@ -1,0 +1,29 @@
+{
+  "id": "video-mae",
+  "title": "VideoMAE",
+  "subtitle": "Masking space and time in a video encoder",
+  "track": "VLM",
+  "date": "2022-03",
+  "summary": "VideoMAE trains a video Transformer to reconstruct masked video content. It hides the same spatial regions across multiple frames to reduce easy copying.",
+  "sections": [
+    {
+      "heading": "Why time changes masking",
+      "body": "If one frame hides a hand and the next shows it in almost the same place, a decoder can copy the answer. A tube mask removes the same patch locations through time. The paper explores very high masking ratios because video has temporal redundancy."
+    },
+    {
+      "heading": "What evaluation establishes",
+      "body": "Action recognition tests whether useful movement information survives in the representation. Forecasting the result of a chosen action requires a different input and a different test, as in an action-conditioned world model."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training",
+      "url": "https://arxiv.org/abs/2203.12602",
+      "pdf": "https://arxiv.org/pdf/2203.12602",
+      "locator": "Tube masking strategy and masking ratio experiments."
+    }
+  ],
+  "prereqs": [
+    "mae"
+  ]
+}

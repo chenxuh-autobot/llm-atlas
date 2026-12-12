@@ -1,0 +1,30 @@
+{
+  "id": "v-jepa",
+  "title": "V-JEPA",
+  "subtitle": "Learning motion by predicting masked video features",
+  "track": "WM",
+  "date": "2024-02",
+  "summary": "V-JEPA predicts features of missing space-time regions from visible video. Its training signal comes from a target encoder, so it can learn from clips without action labels.",
+  "sections": [
+    {
+      "heading": "The masking problem",
+      "body": "A moving hand appears in many neighboring frames. Hiding extended regions across time makes local copying harder. The context encoder has to retain information that helps infer the missing features."
+    },
+    {
+      "heading": "What would happen if I pushed?",
+      "body": "Recognizing motion in a clip can exploit both past and future context. To plan a push the system must distinguish candidate actions using only information available before execution. V-JEPA 2-AC adds a predictor for this purpose."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+      "url": "https://arxiv.org/abs/2404.08471",
+      "pdf": "https://arxiv.org/pdf/2404.08471",
+      "locator": "Feature prediction objective, multi-block video masks and frozen-backbone evaluation."
+    }
+  ],
+  "prereqs": [
+    "i-jepa",
+    "video-mae"
+  ]
+}

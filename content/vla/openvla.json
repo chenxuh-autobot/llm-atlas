@@ -25,7 +25,9 @@
   ],
   "prereqs": [
     "rt2",
-    "llava"
+    "llava",
+    "dinov2",
+    "open-x"
   ],
   "model": {
     "name": "OpenVLA",

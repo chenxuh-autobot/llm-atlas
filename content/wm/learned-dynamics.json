@@ -1,0 +1,28 @@
+{
+  "id": "learned-dynamics",
+  "title": "Learned Dynamics",
+  "subtitle": "Predicting the effect of an intervention",
+  "track": "WM",
+  "date": "2017-08",
+  "summary": "A policy chooses an action. A dynamics model takes a proposed action as input and predicts what will change. This lets a planner compare alternatives before executing one.",
+  "sections": [
+    {
+      "heading": "From transitions to a model",
+      "body": "Record the state before and after each action. A network can regress the change in state, which is often small at short intervals. Adding that change to the input gives the next predicted state.",
+      "formula": "ŝ(t+1) = s(t) + fθ(s(t), a(t))"
+    },
+    {
+      "heading": "What the data must cover",
+      "body": "Suppose every demonstration pushes a cup rightward. Small errors on held-out rightward pushes tell us little about a leftward push. Comparing predictions for both directions requires data that distinguishes their effects."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning",
+      "url": "https://arxiv.org/abs/1708.02596",
+      "pdf": "https://arxiv.org/pdf/1708.02596",
+      "locator": "Dynamics model training, state differences and the model-based loop in Algorithm 1."
+    }
+  ],
+  "prereqs": []
+}

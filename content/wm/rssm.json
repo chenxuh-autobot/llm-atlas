@@ -1,0 +1,30 @@
+{
+  "id": "rssm",
+  "title": "Recurrent State-Space Models",
+  "subtitle": "Separating memory from uncertainty",
+  "track": "WM",
+  "date": "2018-11",
+  "summary": "PlaNet’s recurrent state-space model (RSSM) combines deterministic memory with a stochastic latent state. It supports both filtering with real observations and prediction without them.",
+  "sections": [
+    {
+      "heading": "Two estimates of one moment",
+      "body": "Memory summarizes the preceding state and action. Before seeing a frame, the transition prior predicts possible latent states. The posterior uses the new frame to refine the estimate. A divergence term trains the prior toward that informed estimate.",
+      "formula": "prior p(zₜ ∣ hₜ)    posterior q(zₜ ∣ hₜ, oₜ)"
+    },
+    {
+      "heading": "When the camera goes dark",
+      "body": "After a ball passes behind a screen, memory carries its recent velocity while stochastic samples represent possible positions. During a hypothetical rollout, future frames are unavailable, so only the prior can advance the state."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning Latent Dynamics for Planning from Pixels",
+      "url": "https://arxiv.org/abs/1811.04551",
+      "pdf": "https://arxiv.org/pdf/1811.04551",
+      "locator": "Recurrent State-Space Model diagram and the transition and representation distributions."
+    }
+  ],
+  "prereqs": [
+    "world-models"
+  ]
+}

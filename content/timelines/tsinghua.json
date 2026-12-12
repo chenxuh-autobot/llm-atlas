@@ -16,7 +16,8 @@
         "sizeUrl": "https://rdt-robotics.github.io/rdt-robotics/",
         "report": "https://arxiv.org/abs/2410.07864",
         "pdf": "https://arxiv.org/pdf/2410.07864",
-        "note": "The authors report 1.2B parameters for the RDT policy. It predicts coordinated dual-arm actions by diffusion and is conditioned by separately pretrained vision and language encoders."
+        "note": "The authors report 1.2B parameters for the RDT policy. It predicts coordinated dual-arm actions by diffusion and is conditioned by separately pretrained vision and language encoders.",
+        "entry": "rdt"
       }
     ]
   },

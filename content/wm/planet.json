@@ -1,0 +1,30 @@
+{
+  "id": "planet",
+  "title": "PlaNet",
+  "subtitle": "Planning in a latent space learned from pixels",
+  "track": "WM",
+  "date": "2018-11",
+  "summary": "PlaNet learns to infer a state from images and predict future rewards. At decision time, it searches action sequences in that latent space.",
+  "sections": [
+    {
+      "heading": "Search without rendering",
+      "body": "Sample action sequences, roll out the dynamics and rank them by predicted reward. Refit a sampling distribution to high-scoring candidates and repeat. The controller executes the first action and updates its state from the next image."
+    },
+    {
+      "heading": "Longer predictions during training",
+      "body": "Latent overshooting compares a multi-step prediction with an estimate informed by the real future observation. This targets drift that can stay hidden when the learner receives a new image at every training step."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning Latent Dynamics for Planning from Pixels",
+      "url": "https://arxiv.org/abs/1811.04551",
+      "pdf": "https://arxiv.org/pdf/1811.04551",
+      "locator": "Section 2, Algorithm 1 and the latent overshooting objective."
+    }
+  ],
+  "prereqs": [
+    "rssm",
+    "mpc"
+  ]
+}

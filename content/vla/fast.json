@@ -1,0 +1,31 @@
+{
+  "id": "fast",
+  "title": "FAST Action Tokenization",
+  "subtitle": "Compressing smooth motion across time",
+  "track": "VLA",
+  "date": "2025-01",
+  "summary": "FAST turns an action chunk into a shorter token sequence by exploiting temporal regularity. It transforms each action dimension into frequency coefficients before quantization and byte-pair encoding.",
+  "sections": [
+    {
+      "heading": "Why a transform helps",
+      "body": "A nearly constant gripper position repeats frame after frame. A discrete cosine transform concentrates that signal near zero frequency. Quantizing the small coefficients yields many repeated patterns that the tokenizer can merge."
+    },
+    {
+      "heading": "What compression loses",
+      "body": "Byte-pair merges are reversible. Rounding coefficients loses precision, especially for rapid changes. Compare reconstructed commands around contact and count generated tokens per second of robot motion at the same sampling rate."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2501.09747",
+      "pdf": "https://arxiv.org/pdf/2501.09747",
+      "locator": "Algorithm 1 and the reconstruction and compression experiments."
+    }
+  ],
+  "prereqs": [
+    "action-bins",
+    "act",
+    "bpe"
+  ]
+}

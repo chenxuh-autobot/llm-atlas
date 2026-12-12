@@ -1,0 +1,31 @@
+{
+  "id": "rtc",
+  "title": "Real-Time Chunking (RTC)",
+  "subtitle": "Keeping adjacent action chunks consistent during inference",
+  "track": "VLA",
+  "date": "2025-06",
+  "summary": "RTC starts computing a new chunk while the previous chunk is still running. It conditions the new prediction on actions that will already have executed by the time inference finishes.",
+  "sections": [
+    {
+      "heading": "The delay in action steps",
+      "body": "At 50 commands per second, a 100 ms prediction spans five commands. Those five commands are already committed. A newly sampled sequence that starts from a different motion can cause a jump at the handoff.",
+      "formula": "delay in steps = ceil(latency in seconds × control frequency)"
+    },
+    {
+      "heading": "Inpainting the continuation",
+      "body": "RTC treats overlapping commands as a constraint during denoising, with strong guidance on the committed prefix and softer guidance farther out. This leaves later actions free to respond to the new image. Measure continuity as well as the time spent waiting."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Real-Time Execution of Action Chunking Flow Policies",
+      "url": "https://arxiv.org/abs/2506.07339",
+      "pdf": "https://arxiv.org/pdf/2506.07339",
+      "locator": "Figures 1–3 and the inference-time inpainting procedure."
+    }
+  ],
+  "prereqs": [
+    "pi0",
+    "act"
+  ]
+}

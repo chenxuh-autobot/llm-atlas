@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from citations import add_citations
 
 ROOT = Path(__file__).resolve().parents[1]
-TRACKS = ("LLM", "VLM", "VLA", "Agent")
+TRACKS = ("LLM", "VLM", "VLA", "WM", "Agent")
 
 
 def require(condition, message):
@@ -109,6 +109,34 @@ def read_entries():
     return sorted(entries.values(), key=lambda item: (item["date"], order[item["id"]]))
 
 
+def read_map(entries):
+    by_id = {item["id"]: item for item in entries}
+    groups = json.loads((ROOT / "content/topics.json").read_text(encoding="utf-8"))
+    paths = json.loads((ROOT / "content/paths.json").read_text(encoding="utf-8"))
+    require(set(groups) == set(TRACKS), "Expected topic groups for every track")
+    for track, topics in groups.items():
+        covered = set()
+        for slug, topic in topics.items():
+            text_fields(topic, ("label", "question"), slug)
+            ids = topic["entries"]
+            require(topic["start"] in ids, f"Invalid starting entry for {slug}")
+            require(ids and len(ids) == len(set(ids)), f"Empty or duplicate topic entries in {slug}")
+            for key in ids:
+                require(key in by_id and by_id[key]["track"] == track, f"Invalid {track}/{slug} entry: {key}")
+            covered.update(ids)
+        extra = [item["id"] for item in entries if item["track"] == track and item["id"] not in covered]
+        if extra:
+            topics["other"] = {"label": "More entries", "entries": extra, "start": extra[0]}
+    for slug, path in paths.items():
+        text_fields(path, ("title", "intro"), slug)
+        seen = set()
+        for key, label, note in path["steps"]:
+            require(key in by_id and key not in seen and label and note, f"Invalid step in {slug}: {key}")
+            seen.add(key)
+        require(len(seen) > 1, f"Incomplete path: {slug}")
+    return groups, paths
+
+
 def timeline_date(value):
     require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", value), f"Invalid timeline date {value}")
     date.fromisoformat(value + "-01" if len(value) == 7 else value)
@@ -204,7 +232,8 @@ if __name__ == "__main__":
     entries = read_entries()
     timelines = read_timelines(entries)
     add_citations(ROOT, entries, timelines)
-    data = {"entries": entries, "timelines": timelines, "repository": repository(),
+    topics, paths = read_map(entries)
+    data = {"entries": entries, "topics": topics, "paths": paths, "timelines": timelines, "repository": repository(),
             "branch": os.environ.get("GITHUB_REF_NAME", "main")}
     out = ROOT / "dist"
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)

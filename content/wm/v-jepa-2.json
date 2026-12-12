@@ -1,0 +1,31 @@
+{
+  "id": "v-jepa-2",
+  "title": "V-JEPA 2 and 2-AC",
+  "subtitle": "From observational video to action-conditioned planning",
+  "track": "WM",
+  "date": "2025-06",
+  "summary": "V-JEPA 2 learns visual features from images and video. V-JEPA 2-AC uses robot trajectories to learn how candidate actions change those features.",
+  "sections": [
+    {
+      "heading": "Where action supervision enters",
+      "body": "DROID trajectories pair observations with robot actions. The action-conditioned predictor learns to advance visual representations given the proposed control and robot state. The paper uses less than 62 hours of robot video for this stage."
+    },
+    {
+      "heading": "A goal image as a cost",
+      "body": "Encode a desired arrangement. Score candidate sequences by how close their predicted features come to that goal. Execute a prefix, observe again and replan. Compare this with a VLA that predicts action chunks directly from a command."
+    }
+  ],
+  "sources": [
+    {
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "url": "https://arxiv.org/abs/2506.09985",
+      "pdf": "https://arxiv.org/pdf/2506.09985",
+      "locator": "Figures 1–2, action-conditioned post-training and the real-robot image-goal planning experiments."
+    }
+  ],
+  "prereqs": [
+    "v-jepa",
+    "droid",
+    "dino-wm"
+  ]
+}

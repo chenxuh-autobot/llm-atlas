@@ -1,0 +1,30 @@
+{
+  "id": "spatialvla",
+  "title": "SpatialVLA",
+  "subtitle": "Encoding 3D observations and discretizing movement",
+  "track": "VLA",
+  "date": "2025-01",
+  "summary": "SpatialVLA augments image features with estimated 3D location and represents robot movements with adaptive grids.",
+  "sections": [
+    {
+      "heading": "From a pixel to a location",
+      "body": "Two handles can occupy nearby pixels yet lie at different depths. Estimated depth and camera geometry let the model encode position relative to the camera. An error in depth can move the inferred grasp point."
+    },
+    {
+      "heading": "Matching an action distribution",
+      "body": "Adaptive grids allocate action categories according to the movement distribution. Transferring to a robot with different ranges may require adjusting the grid. Check performance on both familiar movements and rare large displacements."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model",
+      "url": "https://arxiv.org/abs/2501.15830",
+      "pdf": "https://arxiv.org/pdf/2501.15830",
+      "locator": "Ego3D position encoding, adaptive action grids and cross-robot transfer experiments."
+    }
+  ],
+  "prereqs": [
+    "spatialvlm",
+    "openvla"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "action-bins",
+  "title": "Action Discretization",
+  "subtitle": "Representing movement with a finite vocabulary",
+  "track": "VLA",
+  "date": "2022-12",
+  "summary": "A discrete policy assigns a class to each action component. The robot interface determines whether the number describes a displacement, a target pose or a gripper command.",
+  "sections": [
+    {
+      "heading": "What a bin costs",
+      "body": "For an illustrative displacement range of −4 to 4 cm, eight equal bins each cover 1 cm. Decoding a bin to its center incurs at most half a centimeter of quantization error inside that range. Values beyond the range are clipped."
+    },
+    {
+      "heading": "Which range to learn",
+      "body": "RT-1 uses 256 bins per continuous dimension. OpenVLA chooses bounds from training quantiles. A narrower interval improves precision on small routine movements at the cost of saturating more rare commands. Units and reference frames still have to match at deployment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "url": "https://arxiv.org/abs/2212.06817",
+      "pdf": "https://arxiv.org/pdf/2212.06817",
+      "locator": "Action tokenization and the arm, base and mode outputs in Section IV."
+    },
+    {
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "pdf": "https://arxiv.org/pdf/2406.09246",
+      "locator": "Section 3 on quantile bounds and action tokens."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning"
+  ]
+}

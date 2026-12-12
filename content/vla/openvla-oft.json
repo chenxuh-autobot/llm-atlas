@@ -1,0 +1,31 @@
+{
+  "id": "openvla-oft",
+  "title": "OpenVLA-OFT",
+  "subtitle": "Adapting a token policy for continuous parallel output",
+  "track": "VLA",
+  "date": "2025-02",
+  "summary": "OpenVLA-OFT studies which fine-tuning choices change both control success and speed. Its recipe predicts chunks in parallel with a continuous action head trained using an L1 loss.",
+  "sections": [
+    {
+      "heading": "Counting serial steps",
+      "body": "An autoregressive decoder waits for one output token before producing the next. Parallel decoding predicts several actions in one forward pass. Chunk length and the fraction actually executed determine how often fresh camera data can enter."
+    },
+    {
+      "heading": "A fair comparison",
+      "body": "Keep camera views, robot state inputs and demonstration counts fixed when isolating the action head. A higher action throughput alone cannot tell whether the policy recovers from an unexpected displacement."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+      "url": "https://arxiv.org/abs/2502.19645",
+      "pdf": "https://arxiv.org/pdf/2502.19645",
+      "locator": "The optimization recipe, decoding ablations and LIBERO evaluations."
+    }
+  ],
+  "prereqs": [
+    "openvla",
+    "act",
+    "libero"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "droid",
+  "title": "DROID",
+  "subtitle": "Robot interaction data from hundreds of scenes",
+  "track": "VLA",
+  "date": "2024-03",
+  "summary": "DROID pairs robot controls with multiple camera views in a distributed collection of real settings. Its initial release reports 76,000 demonstrations across 564 scenes.",
+  "sections": [
+    {
+      "heading": "Two uses for one trajectory",
+      "body": "An imitation learner predicts the recorded action from the observations. A dynamics learner receives the action as input and predicts the resulting observation or feature. The same transition supplies supervision in opposite directions."
+    },
+    {
+      "heading": "Testing scene diversity",
+      "body": "A new countertop changes reflections, texture and clutter without changing the desired skill. Holding out whole scenes tests robustness to those changes. A new robot with different kinematics requires a separate experiment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+      "url": "https://arxiv.org/abs/2403.12945",
+      "pdf": "https://arxiv.org/pdf/2403.12945",
+      "locator": "Collection hardware, dataset statistics and scene generalization experiments."
+    },
+    {
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "url": "https://arxiv.org/abs/2506.09985",
+      "pdf": "https://arxiv.org/pdf/2506.09985",
+      "locator": "Action-conditioned post-training on DROID as an example of predictive learning."
+    }
+  ],
+  "prereqs": [
+    "bridgedata"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "cup": {
+    "title": "Can a robot move the right cup?",
+    "intro": "Two cups sit beside a book. The instruction is to slide the nearer cup onto a coaster. Where could the system go wrong?",
+    "steps": [
+      ["attention", "Language", "The word “nearer” depends on a reference point. Attention can combine the words in the request. Resolving the reference also needs evidence from the scene."],
+      ["spatialvlm", "Perception", "Keep the camera fixed and swap the cups. Does the chosen object follow the depth relation, or does the system always pick the one on the left?"],
+      ["pi0", "Action", "A policy can produce a sequence of motor commands from the view and instruction. Watch for a gap between identifying the right cup and actually making contact."],
+      ["v-jepa-2", "Prediction", "A different design scores several candidate motions against a goal image. Change the proposed push while holding the starting image fixed and compare the predicted outcomes."],
+      ["agent-loop", "Feedback", "After acting, inspect the scene again. A cup that missed the coaster calls for another decision. Record which cup moved and where it ended up."]
+    ]
+  },
+  "memory": {
+    "title": "What should a model remember?",
+    "intro": "A ball rolls behind a screen. Compare four ways to preserve the evidence needed to predict where it will appear.",
+    "steps": [
+      ["lstm", "State", "A recurrent cell can carry an estimate of speed through the occlusion. Which input should overwrite that estimate?"],
+      ["kv-cache", "Context", "A decoder can retain earlier keys and values and attend back to observations. The memory cost grows with the sequence."],
+      ["video-mae", "Observation", "A video model can learn to fill gaps from neighboring frames. Check which frames the encoder could see when reasoning about the missing ones."],
+      ["rssm", "Uncertainty", "Before the ball returns, multiple locations are possible. A recurrent state-space model separates the forecast from the update made when evidence returns."]
+    ]
+  },
+  "planning": {
+    "title": "When should an agent replan?",
+    "intro": "A plan looks promising until an action fails. Compare the evidence available before and after execution.",
+    "steps": [
+      ["cot", "Reasoning", "A written intermediate step can expose an assumption. It does not measure the outside world."],
+      ["rap", "Search", "A model can propose several actions and simulate their consequences. A mistaken transition can make a bad branch look attractive."],
+      ["mpc", "Control", "A controller executes only the first part of its plan. It then replaces the forecast with a measurement before choosing again."],
+      ["react", "Observation", "A tool result supplies fresh evidence. Check whether the next step actually responds to it."],
+      ["tau-bench", "Evaluation", "Inspect the final state and repeat the task. A convincing explanation may coexist with an unchanged record or inconsistent behavior."]
+    ]
+  }
+}

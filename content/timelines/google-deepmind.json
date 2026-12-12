@@ -276,7 +276,8 @@
         "sizeUrl": "https://arxiv.org/html/2310.08864",
         "report": "https://arxiv.org/abs/2310.08864",
         "pdf": "https://arxiv.org/pdf/2310.08864",
-        "note": "The 55B RT-2-X policy in Table II of the Open X-Embodiment paper was trained across robot embodiments. The paper also evaluates a separate 5B variant."
+        "note": "The 55B RT-2-X policy in Table II of the Open X-Embodiment paper was trained across robot embodiments. The paper also evaluates a separate 5B variant.",
+        "entry": "open-x"
       }
     ]
   }

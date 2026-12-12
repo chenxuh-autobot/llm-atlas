@@ -1,0 +1,29 @@
+{
+  "id": "bridgedata",
+  "title": "BridgeData V2",
+  "subtitle": "Collecting diverse demonstrations on a shared robot",
+  "track": "VLA",
+  "date": "2023-08",
+  "summary": "BridgeData V2 contains 60,096 manipulation trajectories across 24 environments. The same low-cost robot platform appears with different objects, backgrounds and tasks.",
+  "sections": [
+    {
+      "heading": "What defines a goal?",
+      "body": "A language command can describe a family of acceptable outcomes. A goal image specifies an arrangement but also contains incidental details such as lighting. The dataset supports both kinds of conditioning."
+    },
+    {
+      "heading": "Testing transfer",
+      "body": "A random frame split can put near-identical parts of an episode on both sides. Holding out a scene or object asks a stronger question about generalization. Moving to an entirely different arm adds an extra source of variation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BridgeData V2: A Dataset for Robot Learning at Scale",
+      "url": "https://arxiv.org/abs/2308.12952",
+      "pdf": "https://arxiv.org/pdf/2308.12952",
+      "locator": "Dataset composition and the language-conditioned and goal-conditioned policy experiments."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning"
+  ]
+}

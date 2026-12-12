@@ -1,0 +1,29 @@
+{
+  "id": "sam",
+  "title": "Segment Anything (SAM)",
+  "subtitle": "Turning prompts into object boundaries",
+  "track": "VLM",
+  "date": "2023-04",
+  "summary": "SAM predicts a pixel mask from an image and a spatial prompt such as a point or box. A language-grounding model can supply the box in a larger system.",
+  "sections": [
+    {
+      "heading": "Why cache the image?",
+      "body": "An image encoder computes a grid once. A prompt encoder represents the selected points or rectangle. A lightweight decoder combines the two, so adding a point can refine a mask without repeating the expensive image encoding."
+    },
+    {
+      "heading": "Ambiguity in a single click",
+      "body": "A click on a handle might refer to the handle or to the whole cup. SAM can propose multiple masks and estimate their quality. A precise contour can still belong to the wrong referent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Segment Anything",
+      "url": "https://arxiv.org/abs/2304.02643",
+      "pdf": "https://arxiv.org/pdf/2304.02643",
+      "locator": "Promptable segmentation task, ambiguity-aware mask outputs and the model architecture."
+    }
+  ],
+  "prereqs": [
+    "visual-grounding"
+  ]
+}

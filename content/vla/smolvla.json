@@ -25,7 +25,8 @@
   ],
   "prereqs": [
     "pi0",
-    "openvla"
+    "openvla",
+    "act"
   ],
   "model": {
     "name": "SmolVLA",

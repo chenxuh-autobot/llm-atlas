@@ -1,0 +1,29 @@
+{
+  "id": "dreamer",
+  "title": "Dreamer",
+  "subtitle": "Learning a policy in imagined trajectories",
+  "track": "WM",
+  "date": "2019-12",
+  "summary": "Dreamer trains an actor and a value model on trajectories sampled from learned latent dynamics. The actor can then choose actions directly from an inferred state.",
+  "sections": [
+    {
+      "heading": "Where training data comes from",
+      "body": "Real experience trains the world model. Starting at states inferred from that experience, the actor proposes actions and the model predicts rewards and future states. The value function estimates what lies beyond the rollout."
+    },
+    {
+      "heading": "Search or train a policy?",
+      "body": "PlaNet spends computation optimizing candidate sequences at each decision. Dreamer spends computation learning the actor across imagined sequences. A policy can be fast to execute while still inheriting a biased prediction about contact or reward."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+      "url": "https://arxiv.org/abs/1912.01603",
+      "pdf": "https://arxiv.org/pdf/1912.01603",
+      "locator": "Figure 1 and the behavior learning section on latent imagination and value estimates."
+    }
+  ],
+  "prereqs": [
+    "planet"
+  ]
+}

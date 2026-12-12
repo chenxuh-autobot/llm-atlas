@@ -25,6 +25,7 @@
   ],
   "prereqs": [
     "llava",
-    "flamingo"
+    "flamingo",
+    "video-mae"
   ]
 }

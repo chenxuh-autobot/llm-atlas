@@ -1,0 +1,31 @@
+{
+  "id": "spatialvlm",
+  "title": "SpatialVLM",
+  "subtitle": "Teaching metric and qualitative relations from images",
+  "track": "VLM",
+  "date": "2024-01",
+  "summary": "SpatialVLM generates spatial question–answer pairs by combining estimated geometry, object masks and language. It teaches relations such as near and far alongside approximate distances.",
+  "sections": [
+    {
+      "heading": "How an image becomes supervision",
+      "body": "Estimate depth, isolate objects and lift their pixels into approximate 3D point clouds. Object geometry supports questions about relative position and distance. Captions give the objects names that can appear in a question."
+    },
+    {
+      "heading": "What a good answer means",
+      "body": "A model can correctly identify the nearer cup yet misestimate the gap in centimeters. Measure ordering and metric error separately. A policy that uses those estimates must also account for the camera’s position relative to the robot."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities",
+      "url": "https://arxiv.org/abs/2401.12168",
+      "pdf": "https://arxiv.org/pdf/2401.12168",
+      "locator": "Spatial data synthesis pipeline and qualitative and quantitative spatial reasoning evaluations."
+    }
+  ],
+  "prereqs": [
+    "visual-grounding",
+    "sam",
+    "vqa"
+  ]
+}

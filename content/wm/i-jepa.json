@@ -1,0 +1,29 @@
+{
+  "id": "i-jepa",
+  "title": "I-JEPA",
+  "subtitle": "Predicting missing regions in feature space",
+  "track": "WM",
+  "date": "2023-01",
+  "summary": "I-JEPA learns from a visible image context by predicting the representations of hidden regions computed by a target encoder.",
+  "sections": [
+    {
+      "heading": "Where targets come from",
+      "body": "A context encoder processes visible patches. A predictor also receives the locations of missing blocks. It predicts vectors from an encoder updated by a moving average. The target encoder has access to the image content inside those blocks."
+    },
+    {
+      "heading": "From space to time",
+      "body": "The target may capture an object’s shape while leaving its precise texture uncertain. Extending this setup to video adds temporal structure. Testing what an action changes requires another ingredient, information about the action."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+      "url": "https://arxiv.org/abs/2301.08243",
+      "pdf": "https://arxiv.org/pdf/2301.08243",
+      "locator": "Architecture comparison in Figure 2, target encoder and multi-block masking strategy."
+    }
+  ],
+  "prereqs": [
+    "mae"
+  ]
+}

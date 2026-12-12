@@ -1,0 +1,30 @@
+{
+  "id": "open-x",
+  "title": "Open X-Embodiment and RT-X",
+  "subtitle": "Pooling trajectories across robot platforms",
+  "track": "VLA",
+  "date": "2023-10",
+  "summary": "Open X-Embodiment brings robot trajectories into a common dataset format. The RT-X experiments ask when training on other platforms improves a target robot.",
+  "sections": [
+    {
+      "heading": "What a shared file format fixes",
+      "body": "A loader can iterate through episodes of observations, actions and instructions from many labs. A seven-dimensional command may still use a different coordinate frame, frequency or gripper convention. A training mixture has to address these differences."
+    },
+    {
+      "heading": "Evidence for transfer",
+      "body": "Compare the same robot and task with training on its own demonstrations and on a broader mixture. Check whether the gain holds on each platform. A pooled average can hide a decline on one embodiment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "url": "https://arxiv.org/abs/2310.08864",
+      "pdf": "https://arxiv.org/pdf/2310.08864",
+      "locator": "Dataset standardization, RT-1-X and RT-2-X transfer experiments."
+    }
+  ],
+  "prereqs": [
+    "bridgedata",
+    "rt2"
+  ]
+}

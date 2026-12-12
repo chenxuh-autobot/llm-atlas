@@ -26,7 +26,8 @@
   "prereqs": [
     "blip2",
     "llava",
-    "visual-grounding"
+    "visual-grounding",
+    "grounding-dino"
   ],
   "model": {
     "name": "Qwen-VL",

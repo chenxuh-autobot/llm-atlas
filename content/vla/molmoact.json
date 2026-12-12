@@ -1,0 +1,30 @@
+{
+  "id": "molmoact",
+  "title": "MolmoAct",
+  "subtitle": "Using depth and a visible path to guide action",
+  "track": "VLA",
+  "date": "2025-08",
+  "summary": "MolmoAct predicts depth information and a spatial path before generating robot controls. This makes an intermediate plan available for inspection and editing.",
+  "sections": [
+    {
+      "heading": "From screen coordinates to movement",
+      "body": "A trace can show the intended path of a gripper over an image. Depth helps distinguish passing above an object from colliding with it. The action decoder converts this evidence into commands for the robot."
+    },
+    {
+      "heading": "Intervening on the plan",
+      "body": "Compare the original trace with one redirected around an obstacle. A change in executed motion tests whether the controller uses the trace. A plausible line alone cannot establish that the policy can follow it."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MolmoAct: Action Reasoning Models that can Reason in Space",
+      "url": "https://arxiv.org/abs/2508.07917",
+      "pdf": "https://arxiv.org/pdf/2508.07917",
+      "locator": "Figures 1–2 and the trajectory editing and control experiments."
+    }
+  ],
+  "prereqs": [
+    "molmo",
+    "spatialvla"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "dinov2",
+  "title": "DINOv2",
+  "subtitle": "Learning reusable image and patch descriptors",
+  "track": "VLM",
+  "date": "2023-04",
+  "summary": "DINOv2 learns visual features from curated images without paired captions. Its training combines agreement between image views with prediction at masked patch positions.",
+  "sections": [
+    {
+      "heading": "Global and local evidence",
+      "body": "A student learns from a moving-average teacher. Image-level agreement encourages different crops to share semantics. Patch-level supervision preserves information about where details occur. The resulting grid can be reused for dense tasks."
+    },
+    {
+      "heading": "Why a robot might use two encoders",
+      "body": "The instruction “move the blue cup” needs word–image alignment and a precise location. OpenVLA concatenates DINOv2 and SigLIP features at corresponding patches. Spatial precision can be checked by comparing policies with one encoder removed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "url": "https://arxiv.org/abs/2304.07193",
+      "pdf": "https://arxiv.org/pdf/2304.07193",
+      "locator": "Discriminative self-supervised training, data curation and dense prediction evaluations."
+    },
+    {
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "pdf": "https://arxiv.org/pdf/2406.09246",
+      "locator": "Figure 2 for the fused DINOv2 and SigLIP visual backbone."
+    }
+  ],
+  "prereqs": [
+    "vit",
+    "mae"
+  ]
+}

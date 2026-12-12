@@ -1,0 +1,29 @@
+{
+  "id": "video-mme",
+  "title": "Video-MME",
+  "subtitle": "Testing access to evidence over long videos",
+  "track": "VLM",
+  "date": "2024-05",
+  "summary": "Video-MME evaluates video understanding across short, medium and long clips. Results with and without subtitles show how much linguistic evidence can help.",
+  "sections": [
+    {
+      "heading": "When the decisive frame disappears",
+      "body": "A person briefly puts a key in a pocket and later walks away. Sparse uniform sampling may omit the only frame that answers “where is the key?” A larger context window cannot recover an event absent from the input."
+    },
+    {
+      "heading": "What to hold fixed",
+      "body": "Compare the same duration bucket with the same number of sampled frames and the same access to subtitles and audio. A gain from a spoken clue may leave temporal localization unchanged."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis",
+      "url": "https://arxiv.org/abs/2405.21075",
+      "pdf": "https://arxiv.org/pdf/2405.21075",
+      "locator": "Duration groups, input modalities and results with and without subtitles."
+    }
+  ],
+  "prereqs": [
+    "video-llava"
+  ]
+}

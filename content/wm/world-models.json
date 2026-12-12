@@ -1,0 +1,29 @@
+{
+  "id": "world-models",
+  "title": "World Models",
+  "subtitle": "A compact state for predicting the future",
+  "track": "WM",
+  "date": "2018-03",
+  "summary": "A world model represents what the agent has observed and predicts how the situation may evolve. Ha and Schmidhuber split the problem into vision, memory and control.",
+  "sections": [
+    {
+      "heading": "What a single image leaves out",
+      "body": "One frame shows a ball near a cup. Two histories can produce that frame, one with the ball approaching and one with it receding. The recurrent memory carries information about motion that the current visual code lacks."
+    },
+    {
+      "heading": "A controller inside a learned environment",
+      "body": "A variational autoencoder compresses a frame. An MDN-RNN models a distribution over subsequent codes given the current code, action and memory. A small controller uses code and memory to act. In the simulated training experiment, the controller can exploit flaws in this learned environment, so transfer to the original task matters."
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Models",
+      "url": "https://arxiv.org/abs/1803.10122",
+      "pdf": "https://arxiv.org/pdf/1803.10122",
+      "locator": "Section 2 for V, M and C, then the Doom experiment and discussion of exploiting model imperfections."
+    }
+  ],
+  "prereqs": [
+    "learned-dynamics"
+  ]
+}

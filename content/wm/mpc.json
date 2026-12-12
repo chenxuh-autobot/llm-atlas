@@ -1,0 +1,30 @@
+{
+  "id": "mpc",
+  "title": "Model Predictive Control",
+  "subtitle": "Planning again after each observation",
+  "track": "WM",
+  "date": "2017-08",
+  "summary": "Model predictive control (MPC) scores short action sequences through a dynamics model, executes the first action and plans again from the measured state.",
+  "sections": [
+    {
+      "heading": "A moving horizon",
+      "body": "Imagine moving a cup to a coaster. Simulate five pushes, score distance to the target and the cost of movement, then perform one push. Measure the cup again and solve another five-step problem.",
+      "formula": "J(a₀…a₄) = Σₜ cost(ŝₜ, aₜ) + goal_cost(ŝ₅)"
+    },
+    {
+      "heading": "Why stop after one action?",
+      "body": "A slippery surface changes the outcome of the first push. Replanning limits how long the controller follows a mistaken forecast. A longer horizon can reveal a detour but increases both computation and exposure to model error."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning",
+      "url": "https://arxiv.org/abs/1708.02596",
+      "pdf": "https://arxiv.org/pdf/1708.02596",
+      "locator": "The random-shooting controller and model predictive control inside Algorithm 1."
+    }
+  ],
+  "prereqs": [
+    "learned-dynamics"
+  ]
+}

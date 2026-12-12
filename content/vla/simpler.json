@@ -1,0 +1,30 @@
+{
+  "id": "simpler",
+  "title": "SIMPLER",
+  "subtitle": "Checking whether simulation ranks policies like real trials",
+  "track": "VLA",
+  "date": "2024-05",
+  "summary": "SIMPLER compares manipulation policies in simulation with corresponding physical experiments. It asks whether a simulated benchmark predicts differences between real policies.",
+  "sections": [
+    {
+      "heading": "Two sources of mismatch",
+      "body": "An altered background changes the camera input. Different friction or controller gains change the effect of the very same action. The authors align controls and test both visual matching and variations in simulated appearance."
+    },
+    {
+      "heading": "Rank versus absolute success",
+      "body": "Suppose policies score 90% and 70% in simulation but 60% and 40% in the lab. The ordering survives even though the success rates are optimistic. Check correspondence on the relevant tasks before using simulation to choose a policy."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+      "url": "https://arxiv.org/abs/2405.05941",
+      "pdf": "https://arxiv.org/pdf/2405.05941",
+      "locator": "Visual matching, variant aggregation and paired simulation and real-world comparisons."
+    }
+  ],
+  "prereqs": [
+    "rt1",
+    "rt2"
+  ]
+}

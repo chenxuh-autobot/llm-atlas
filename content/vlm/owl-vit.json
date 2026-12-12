@@ -1,0 +1,30 @@
+{
+  "id": "owl-vit",
+  "title": "OWL-ViT",
+  "subtitle": "Moving from whole-image similarity to open-vocabulary boxes",
+  "track": "VLM",
+  "date": "2022-05",
+  "summary": "OWL-ViT turns a pretrained image–text model into a detector. A text query supplies the visual category to find at inference time.",
+  "sections": [
+    {
+      "heading": "From a global vector to a grid",
+      "body": "The detector keeps spatial tokens and attaches box and classification heads. Each location proposes a region and a feature that can be compared with the embedding of a phrase such as “striped mug.”"
+    },
+    {
+      "heading": "What is open about the vocabulary?",
+      "body": "Changing the query can change the class without retraining the classifier. Localization still depends on detection supervision and image resolution. Evaluate unseen categories separately from categories present during detection training."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Simple Open-Vocabulary Object Detection with Vision Transformers",
+      "url": "https://arxiv.org/abs/2205.06230",
+      "pdf": "https://arxiv.org/pdf/2205.06230",
+      "locator": "Architecture and transfer from contrastive pretraining to text-conditioned detection."
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "visual-grounding"
+  ]
+}

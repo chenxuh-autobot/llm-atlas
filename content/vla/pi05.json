@@ -1,0 +1,30 @@
+{
+  "id": "pi05",
+  "title": "π₀.₅",
+  "subtitle": "Predicting subtasks and actions in unfamiliar homes",
+  "track": "VLA",
+  "date": "2025-04",
+  "summary": "π₀.₅ combines heterogeneous training data with high-level subtask prediction and continuous action generation. The paper tests household work in environments outside the training set.",
+  "sections": [
+    {
+      "heading": "Choosing the next skill",
+      "body": "For “clean the kitchen,” the next step could be to put a cup in the sink. A semantic subtask narrows the immediate goal. The control policy still has to infer where to reach and how to move from the current images."
+    },
+    {
+      "heading": "Reading the generalization test",
+      "body": "Success in a new kitchen can involve recognizing an unfamiliar sink, choosing the correct subtask and executing a familiar grasp. Tracking these outcomes separately helps locate a failure that an overall task score would hide."
+    }
+  ],
+  "sources": [
+    {
+      "title": "π₀.₅: a Vision-Language-Action Model with Open-World Generalization",
+      "url": "https://arxiv.org/abs/2504.16054",
+      "pdf": "https://arxiv.org/pdf/2504.16054",
+      "locator": "Figure 1, heterogeneous co-training examples and held-out home experiments."
+    }
+  ],
+  "prereqs": [
+    "pi0",
+    "fast"
+  ]
+}

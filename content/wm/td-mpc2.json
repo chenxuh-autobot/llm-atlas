@@ -1,0 +1,30 @@
+{
+  "id": "td-mpc2",
+  "title": "TD-MPC2",
+  "subtitle": "Combining short latent plans with a value estimate",
+  "track": "WM",
+  "date": "2023-10",
+  "summary": "TD-MPC2 learns task-relevant dynamics in a latent space. Its planner scores a short rollout using predicted rewards plus a learned estimate of the remaining return.",
+  "sections": [
+    {
+      "heading": "A value beyond the horizon",
+      "body": "If opening a drawer takes longer than the planning window, immediate rewards may look identical. A value estimate can distinguish a hand approaching the handle from one drifting away. The planner can use policy proposals as candidates."
+    },
+    {
+      "heading": "Testing the representation",
+      "body": "The latent consistency loss compares a predicted representation with an encoding of the observed next state. Reward and value losses tell the representation what matters for control. A good value estimate on one reward function may discard information needed for a new task."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+      "url": "https://arxiv.org/abs/2310.16828",
+      "pdf": "https://arxiv.org/pdf/2310.16828",
+      "locator": "Model architecture, latent consistency, TD learning and online planning."
+    }
+  ],
+  "prereqs": [
+    "mpc",
+    "muzero"
+  ]
+}

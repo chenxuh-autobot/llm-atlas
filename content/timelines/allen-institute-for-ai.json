@@ -78,7 +78,8 @@
         "sizeUrl": "https://huggingface.co/allenai/MolmoAct-7B-D-Pretrain-0812",
         "report": "https://arxiv.org/abs/2508.07917",
         "pdf": "https://arxiv.org/pdf/2508.07917",
-        "note": "The checkpoint card rounds the full model to 8B. The 7B in the model name denotes its language backbone. MolmoAct predicts depth and image-space traces as intermediates for action."
+        "note": "The checkpoint card rounds the full model to 8B. The 7B in the model name denotes its language backbone. MolmoAct predicts depth and image-space traces as intermediates for action.",
+        "entry": "molmoact"
       }
     ]
   },

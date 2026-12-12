@@ -1,0 +1,29 @@
+{
+  "id": "calvin",
+  "title": "CALVIN",
+  "subtitle": "Measuring chains of language-conditioned skills",
+  "track": "VLA",
+  "date": "2021-12",
+  "summary": "CALVIN evaluates policies on sequences of language instructions in a simulated manipulation environment. Each completed subtask leaves the scene in the starting state for the next.",
+  "sections": [
+    {
+      "heading": "Why chains expose new errors",
+      "body": "A hand can open a drawer successfully and leave the handle occluding a block. The next command requires grasping the block from that configuration. Testing each skill after an independent reset removes this dependency."
+    },
+    {
+      "heading": "Reading the results",
+      "body": "Look at the share of sequences reaching each prefix length and the average number of consecutive tasks completed. Check whether the test environment was seen during training before comparing policies."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "url": "https://arxiv.org/abs/2112.03227",
+      "pdf": "https://arxiv.org/pdf/2112.03227",
+      "locator": "Language-conditioned long-horizon evaluation and the environment splits."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning"
+  ]
+}

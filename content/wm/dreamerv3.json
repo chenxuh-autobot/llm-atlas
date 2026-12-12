@@ -1,0 +1,30 @@
+{
+  "id": "dreamerv3",
+  "title": "DreamerV3",
+  "subtitle": "Keeping learning signals useful across tasks",
+  "track": "WM",
+  "date": "2023-01",
+  "summary": "DreamerV3 adapts the scale of inputs, reward targets and actor updates so a shared training recipe works across domains with very different returns.",
+  "sections": [
+    {
+      "heading": "A compressed scale",
+      "body": "A signed logarithm keeps zero fixed, preserves sign and compresses large magnitudes. The paper also uses distributions over transformed bins for scalar predictions. A target between two bins assigns weight to both.",
+      "formula": "symlog(x) = sign(x) · ln(1 + abs(x))"
+    },
+    {
+      "heading": "Reading a generality claim",
+      "body": "The experiments reuse hyperparameters across tasks. Check whether each environment gets its own training run before interpreting results as transfer by a single frozen policy. These settings answer different questions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mastering Diverse Domains through World Models",
+      "url": "https://arxiv.org/abs/2301.04104",
+      "pdf": "https://arxiv.org/pdf/2301.04104",
+      "locator": "World model prediction targets, actor return normalization and the multi-domain experiments."
+    }
+  ],
+  "prereqs": [
+    "dreamer"
+  ]
+}

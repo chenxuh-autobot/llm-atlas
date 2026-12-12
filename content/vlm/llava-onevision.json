@@ -26,6 +26,7 @@
   "prereqs": [
     "internvl-1-5",
     "video-llava",
-    "siglip"
+    "siglip",
+    "video-mme"
   ]
 }

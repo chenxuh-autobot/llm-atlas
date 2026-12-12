@@ -1,0 +1,30 @@
+{
+  "id": "genie",
+  "title": "Genie",
+  "subtitle": "Inferring hidden actions from video",
+  "track": "WM",
+  "date": "2024-02",
+  "summary": "Genie learns an interactive video model from videos without recorded controls. A latent action model assigns compact codes to changes between frames.",
+  "sections": [
+    {
+      "heading": "Training with hindsight",
+      "body": "The action encoder can inspect a transition during training. A dynamics model learns to predict subsequent video tokens from past tokens and the inferred code. At generation time a user selects a code and the model produces a continuation."
+    },
+    {
+      "heading": "What does a code mean?",
+      "body": "A code might repeatedly move a character to the right. Its meaning comes from patterns in the data. Mapping it to a robot displacement in centimeters requires separate calibration and testing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Genie: Generative Interactive Environments",
+      "url": "https://arxiv.org/abs/2402.15391",
+      "pdf": "https://arxiv.org/pdf/2402.15391",
+      "locator": "Figure 3 and Section 2 for the video tokenizer, latent action model and dynamics model."
+    }
+  ],
+  "prereqs": [
+    "world-models",
+    "video-mae"
+  ]
+}

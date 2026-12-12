@@ -25,6 +25,8 @@
   ],
   "prereqs": [
     "rt1",
-    "transformer"
+    "transformer",
+    "open-x",
+    "diffusion-policy"
   ]
 }

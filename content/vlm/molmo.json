@@ -1,0 +1,30 @@
+{
+  "id": "molmo",
+  "title": "Molmo and PixMo",
+  "subtitle": "Supervising answers with visible points",
+  "track": "VLM",
+  "date": "2024-09",
+  "summary": "PixMo includes human descriptions and pointing annotations. Molmo can emit image coordinates as part of an answer, so a reader can inspect which instances the model selected.",
+  "sections": [
+    {
+      "heading": "Counting by pointing",
+      "body": "For “how many cups?”, a list of locations exposes a repeated cup or a missed one. A correct total can hide one omission and one duplicate. Compare both the count and which objects the points identify."
+    },
+    {
+      "heading": "What a point leaves out",
+      "body": "A point can identify a cup without indicating its contour, depth or a feasible approach direction. A robot policy needs additional information to convert that reference into movement. MolmoAct adds a spatial trace and a control prediction."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
+      "url": "https://arxiv.org/abs/2409.17146",
+      "pdf": "https://arxiv.org/pdf/2409.17146",
+      "locator": "Figures 1–2, PixMo-Points and the pointing and counting evaluations."
+    }
+  ],
+  "prereqs": [
+    "llava",
+    "visual-grounding"
+  ]
+}

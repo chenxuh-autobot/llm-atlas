@@ -1,0 +1,30 @@
+{
+  "id": "dino-wm",
+  "title": "DINO-WM",
+  "subtitle": "Planning toward a goal image with patch features",
+  "track": "WM",
+  "date": "2024-11",
+  "summary": "DINO-WM learns how actions change spatial features from a frozen DINOv2 encoder. It plans toward a target image by minimizing the gap between predicted and goal features.",
+  "sections": [
+    {
+      "heading": "Preserving a location",
+      "body": "A pooled feature may say “block on a table” in both images. A grid of patch embeddings can also distinguish which end of the table holds the block. The model predicts feature grids from recent observations and candidate actions."
+    },
+    {
+      "heading": "A diagnostic for planning",
+      "body": "Hold the object fixed and move the camera. If the goal distance changes more than when the block moves, the optimizer may chase viewpoint differences. Compare feature distance with actual task success under matched conditions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+      "url": "https://arxiv.org/abs/2411.04983",
+      "pdf": "https://arxiv.org/pdf/2411.04983",
+      "locator": "Figures 1–2 and Section 3 on patch prediction and goal-conditioned planning."
+    }
+  ],
+  "prereqs": [
+    "dinov2",
+    "mpc"
+  ]
+}

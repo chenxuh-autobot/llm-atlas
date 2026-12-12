@@ -1,0 +1,29 @@
+{
+  "id": "libero",
+  "title": "LIBERO",
+  "subtitle": "Separating transfer across objects, layouts and goals",
+  "track": "VLA",
+  "date": "2023-06",
+  "summary": "LIBERO builds simulated manipulation task suites to study what a policy transfers between tasks and what it forgets as training continues.",
+  "sections": [
+    {
+      "heading": "Change one source of difficulty",
+      "body": "A spatial suite changes which location identifies the target. An object suite varies the relevant object. A goal suite changes what to do with the scene. Longer tasks also require composing skills over time."
+    },
+    {
+      "heading": "Comparing reported scores",
+      "body": "A policy fine-tuned jointly on a suite and a learner receiving tasks sequentially see different data schedules. For sequential training, retest earlier tasks to measure forgetting. For both, record the suite, demonstrations, initial states and number of trials."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "url": "https://arxiv.org/abs/2306.03310",
+      "pdf": "https://arxiv.org/pdf/2306.03310",
+      "locator": "Task suite construction, transfer metrics and lifelong learning protocols."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning"
+  ]
+}

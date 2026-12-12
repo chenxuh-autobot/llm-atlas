@@ -1,0 +1,30 @@
+{
+  "id": "groot-n1",
+  "title": "GR00T N1",
+  "subtitle": "Separating visual reasoning and continuous motor control",
+  "track": "VLA",
+  "date": "2025-03",
+  "summary": "GR00T N1 combines a vision-language module for interpreting the scene and command with a diffusion Transformer that generates continuous actions for a humanoid.",
+  "sections": [
+    {
+      "heading": "Two rates of computation",
+      "body": "The visual backbone provides features to an action module that also reads robot state. The action module refines a chunk using flow matching. Feature reuse can reduce work, but observations become stale as the scene changes."
+    },
+    {
+      "heading": "Where the data comes from",
+      "body": "The training pyramid combines real robot demonstrations, synthetic data and human video. Each provides different supervision. A human video shows a possible task outcome while robot trajectories supply commands tied to a specific body."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "url": "https://arxiv.org/abs/2503.14734",
+      "pdf": "https://arxiv.org/pdf/2503.14734",
+      "locator": "Figures 1–2 on the data pyramid and dual-system architecture."
+    }
+  ],
+  "prereqs": [
+    "pi0",
+    "rdt"
+  ]
+}

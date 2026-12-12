@@ -1,0 +1,30 @@
+{
+  "id": "blink",
+  "title": "BLINK",
+  "subtitle": "Isolating visual perception in multimodal tests",
+  "track": "VLM",
+  "date": "2024-04",
+  "summary": "BLINK turns visual perception tasks into multiple-choice questions. Relative depth, correspondence and multiple views expose errors that fluent descriptions can conceal.",
+  "sections": [
+    {
+      "heading": "When naming objects is easy",
+      "body": "Two photos show the same chair from different angles. Identifying the matching corner requires correspondence across views. A caption saying “a wooden chair” could describe both photos and still lose the answer."
+    },
+    {
+      "heading": "Reading a score",
+      "body": "Compare performance by task with human and chance baselines. A combined average may conceal good color judgments and poor depth estimates. Multiple-choice accuracy also leaves open how precisely a model can produce a coordinate."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BLINK: Multimodal Large Language Models Can See but Not Perceive",
+      "url": "https://arxiv.org/abs/2404.12390",
+      "pdf": "https://arxiv.org/pdf/2404.12390",
+      "locator": "The 14 perception tasks, visual prompting examples and per-task comparisons."
+    }
+  ],
+  "prereqs": [
+    "vqa-v2",
+    "spatialvlm"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "winoground",
+  "title": "Winoground",
+  "subtitle": "Testing whether word order changes image matching",
+  "track": "VLM",
+  "date": "2022-04",
+  "summary": "Each Winoground item pairs two images with two captions using the same words in a different order. Correct matches require sensitivity to how the words fit together.",
+  "sections": [
+    {
+      "heading": "A crossed pair",
+      "body": "Imagine “the red cube supports the blue sphere” and “the blue sphere supports the red cube.” Both scenes contain the same objects and colors. A score based only on their presence cannot decide which object is on top."
+    },
+    {
+      "heading": "Four comparisons",
+      "body": "The text score asks whether each image favors its own caption. The image score asks whether each caption favors its own image. Group success requires all four inequalities. High retrieval accuracy on ordinary pairs can hide this failure."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality",
+      "url": "https://arxiv.org/abs/2204.03162",
+      "pdf": "https://arxiv.org/pdf/2204.03162",
+      "locator": "Dataset construction and definitions of text, image and group scores."
+    }
+  ],
+  "prereqs": [
+    "clip"
+  ]
+}

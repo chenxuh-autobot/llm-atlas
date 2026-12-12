@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A paper-based atlas of language models, vision-language models, robot policies, and agents.">
+  <meta name="description" content="A paper-based atlas of language models, vision-language models, robot policies, world models, and agents.">
   <meta name="theme-color" content="#f9f8f3">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
+  <meta property="og:title" content="Foundation Model Atlas">
+  <meta property="og:description" content="Trace research questions through five interactive maps and read the original papers.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <title>Model Atlas · Knowledge Map</title>
   <link rel="icon" href="atlas.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -14,17 +18,20 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="mast">
-    <div class="mast-inner">
+    <div class="mast-inner wrap">
       <a class="brand" href="#/"><img src="atlas.svg" width="31" height="31" alt="">Model Atlas</a>
       <nav aria-label="Main navigation">
-        <a data-nav="map" href="#/">Knowledge Map</a>
-        <a data-nav="history" href="#/history">Milestones</a>
-        <a data-nav="charts" href="#/charts/LLM">Model Timelines</a>
-        <a data-nav="papers" href="#/papers">Paper Index</a>
+        <a data-nav="map" href="#/" aria-label="Knowledge Map"><span>Knowledge Map</span><span class="compact">Map</span></a>
+        <a data-nav="history" href="#/history" aria-label="Milestones"><span>Milestones</span><span class="compact">Years</span></a>
+        <a data-nav="charts" href="#/charts/LLM" aria-label="Model Timelines"><span>Model Timelines</span><span class="compact">Timelines</span></a>
+        <a data-nav="papers" href="#/papers" aria-label="Paper Index"><span>Paper Index</span><span class="compact">Papers</span></a>
+        <a data-nav="library" href="#/library">Library</a>
       </nav>
+      <button class="launcher" type="button" data-search>Find an entry <kbd>/</kbd></button>
       <a id="repository" class="repository" href="https://github.com/chenxuh-autobot/llm-atlas">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+  <dialog id="finder" aria-label="Find an entry"></dialog>
   <main id="main-content" tabindex="-1"><p class="loading" role="status">Loading entries…</p></main>
   <footer><span class="footer-mark">Model Atlas</span><a href="https://arxiv.org/abs/2303.18223v19">Survey by Zhao et al. · v19</a></footer>
   <script src="app.js" type="module"></script>

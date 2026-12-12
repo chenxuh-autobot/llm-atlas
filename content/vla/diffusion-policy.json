@@ -1,0 +1,29 @@
+{
+  "id": "diffusion-policy",
+  "title": "Diffusion Policy",
+  "subtitle": "Denoising possible action sequences",
+  "track": "VLA",
+  "date": "2023-03",
+  "summary": "Diffusion Policy learns a conditional distribution over future actions by reversing a noising process. This lets the same camera view support more than one plausible movement.",
+  "sections": [
+    {
+      "heading": "Two paths around an obstacle",
+      "body": "An expert sometimes approaches from the left and sometimes from the right. A squared-error model may predict their average, straight into the obstacle. Iterative denoising can sample a coherent route from either mode."
+    },
+    {
+      "heading": "How often to look again",
+      "body": "The observation horizon determines how much history the model sees. The prediction horizon sets how far ahead it generates. The execution horizon limits how many actions the robot applies before sensing again. More denoising steps also take more time."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "pdf": "https://arxiv.org/pdf/2303.04137",
+      "locator": "Section 2 and Figures 1–2 for multimodal policies and receding-horizon control."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning"
+  ]
+}

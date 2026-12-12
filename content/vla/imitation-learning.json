@@ -1,0 +1,27 @@
+{
+  "id": "imitation-learning",
+  "title": "Behavior Cloning and DAgger",
+  "subtitle": "Learning to act on the states a policy visits",
+  "track": "VLA",
+  "date": "2010-11",
+  "summary": "Behavior cloning fits a policy to expert demonstrations. At deployment, each prediction changes what the policy observes next, so a small mistake can move it beyond its training examples.",
+  "sections": [
+    {
+      "heading": "A missing recovery",
+      "body": "A demonstration shows the hand approaching a mug along the center line. A learned policy drifts sideways. The expert dataset might contain many centered grasps and almost no examples of returning from the side. Low average error on expert frames can hide this gap."
+    },
+    {
+      "heading": "Dataset aggregation",
+      "body": "DAgger rolls out a learner or a mixture with the expert, requests expert labels on the visited states and adds the examples to the training set. Repeating this procedure gives the learner supervision on its own mistakes. Expert labeling remains a cost."
+    }
+  ],
+  "sources": [
+    {
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "url": "https://arxiv.org/abs/1011.0686",
+      "pdf": "https://arxiv.org/pdf/1011.0686",
+      "locator": "The distribution shift argument and the DAgger dataset aggregation algorithm."
+    }
+  ],
+  "prereqs": []
+}

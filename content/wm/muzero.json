@@ -1,0 +1,29 @@
+{
+  "id": "muzero",
+  "title": "MuZero",
+  "subtitle": "Learning the predictions needed for tree search",
+  "track": "WM",
+  "date": "2019-11",
+  "summary": "MuZero maps an observation history to a hidden state. Its learned dynamics predict the effect and reward of a move, while a prediction head estimates policy and value.",
+  "sections": [
+    {
+      "heading": "What search asks for",
+      "body": "A tree search expands a candidate move. It needs the immediate reward, plausible next moves and a value estimate at the frontier. Training targets include actual rewards, return targets and the move distribution produced by search."
+    },
+    {
+      "heading": "What remains unknown",
+      "body": "Two positions could require the same move and return while looking different. Success at choosing moves is consistent with discarding visual details. Reconstructing a board from a hidden vector would require a separate test."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+      "url": "https://arxiv.org/abs/1911.08265",
+      "pdf": "https://arxiv.org/pdf/1911.08265",
+      "locator": "Figure 1 and Section 3 for representation, dynamics, prediction and search targets."
+    }
+  ],
+  "prereqs": [
+    "learned-dynamics"
+  ]
+}

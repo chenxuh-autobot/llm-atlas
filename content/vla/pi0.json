@@ -25,7 +25,9 @@
   ],
   "prereqs": [
     "paligemma",
-    "octo"
+    "octo",
+    "act",
+    "diffusion-policy"
   ],
   "model": {
     "name": "π₀",

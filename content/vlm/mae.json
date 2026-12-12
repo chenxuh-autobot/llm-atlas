@@ -1,0 +1,29 @@
+{
+  "id": "mae",
+  "title": "Masked Autoencoders (MAE)",
+  "subtitle": "Learning image features from missing patches",
+  "track": "VLM",
+  "date": "2021-11",
+  "summary": "MAE hides most image patches and trains a model to reconstruct their pixels. Its encoder spends computation only on the visible patches during pretraining.",
+  "sections": [
+    {
+      "heading": "An asymmetric design",
+      "body": "Consider a 14 × 14 grid with 75% of its patches hidden. The encoder sees 49 patch tokens. A smaller decoder restores the grid with mask tokens, adds position information and predicts pixel targets for the hidden locations."
+    },
+    {
+      "heading": "What the loss teaches",
+      "body": "Neighboring pixels provide strong clues, so a high masking ratio makes reconstruction harder. The learned encoder can transfer to recognition tasks. Compare I-JEPA, which changes the target from pixels to learned features."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Masked Autoencoders Are Scalable Vision Learners",
+      "url": "https://arxiv.org/abs/2111.06377",
+      "pdf": "https://arxiv.org/pdf/2111.06377",
+      "locator": "Figure 1, masking ratio ablations and the asymmetric encoder–decoder design."
+    }
+  ],
+  "prereqs": [
+    "vit"
+  ]
+}

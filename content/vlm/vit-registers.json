@@ -1,0 +1,29 @@
+{
+  "id": "vit-registers",
+  "title": "Registers in Vision Transformers",
+  "subtitle": "Giving internal computations dedicated tokens",
+  "track": "VLM",
+  "date": "2023-09",
+  "summary": "Some vision Transformers produce unusually high-norm patch vectors in low-information background areas. Registers give the network extra tokens for internal computations.",
+  "sections": [
+    {
+      "heading": "A misleading feature map",
+      "body": "A blank wall can acquire a very large activation even when a downstream task cares about the foreground. The authors examine how certain patches lose local information and carry global information instead."
+    },
+    {
+      "heading": "Where registers go",
+      "body": "Append learned tokens to the input sequence during training. They participate in attention but are discarded when reading out the spatial grid. Compare patch norm maps and dense prediction performance to see whether local features improve."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vision Transformers Need Registers",
+      "url": "https://arxiv.org/abs/2309.16588",
+      "pdf": "https://arxiv.org/pdf/2309.16588",
+      "locator": "Analysis of high-norm tokens, register construction and dense feature evaluations."
+    }
+  ],
+  "prereqs": [
+    "dinov2"
+  ]
+}

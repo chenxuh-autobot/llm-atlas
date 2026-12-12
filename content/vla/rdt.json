@@ -1,0 +1,30 @@
+{
+  "id": "rdt",
+  "title": "RDT-1B",
+  "subtitle": "Representing two coordinated arms in a diffusion policy",
+  "track": "VLA",
+  "date": "2024-10",
+  "summary": "RDT-1B adapts a diffusion Transformer to bimanual manipulation. A shared action representation organizes measurements by physical meaning across robot designs.",
+  "sections": [
+    {
+      "heading": "Where coordination matters",
+      "body": "When one hand holds a container and the other inserts an object, the correct motion for either arm depends on the other. Denoising a joint action sequence lets the policy model this dependence across time."
+    },
+    {
+      "heading": "Combining robot datasets",
+      "body": "The representation assigns quantities such as joint positions and gripper state to designated slots. Missing fields must be distinguished from a measured zero. Pretraining shares structure, while adaptation still has to capture the target robot’s geometry."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+      "url": "https://arxiv.org/abs/2410.07864",
+      "pdf": "https://arxiv.org/pdf/2410.07864",
+      "locator": "Figures 1–2, the physically interpretable unified action space and bimanual experiments."
+    }
+  ],
+  "prereqs": [
+    "diffusion-policy",
+    "open-x"
+  ]
+}

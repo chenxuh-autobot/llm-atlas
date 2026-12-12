@@ -16,7 +16,8 @@
         "report": "https://arxiv.org/abs/2504.16054",
         "pdf": "https://arxiv.org/pdf/2504.16054",
         "note": "The count is rounded from the public LeRobot conversion of the base checkpoint. The policy combines high-level task decomposition with low-level action generation for unfamiliar settings.",
-        "id": "physical-intelligence-pi0-5"
+        "id": "physical-intelligence-pi0-5",
+        "entry": "pi05"
       }
     ]
   },

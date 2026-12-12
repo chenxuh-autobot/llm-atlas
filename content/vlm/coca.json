@@ -1,0 +1,30 @@
+{
+  "id": "coca",
+  "title": "CoCa",
+  "subtitle": "Training one model for retrieval and captioning",
+  "track": "VLM",
+  "date": "2022-05",
+  "summary": "CoCa combines a contrastive objective for matching images to text with a captioning objective for predicting individual words from visual evidence.",
+  "sections": [
+    {
+      "heading": "Where the image enters",
+      "body": "Early decoder layers process text alone, producing a text representation that can be compared with an image independently. Later layers use cross-attention to visual features for conditional generation."
+    },
+    {
+      "heading": "Two ways to use the model",
+      "body": "An image search system can precompute image embeddings and rank them with a query. Writing a description also requires selecting details and ordering words. The caption loss supervises those choices token by token."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoCa: Contrastive Captioners are Image-Text Foundation Models",
+      "url": "https://arxiv.org/abs/2205.01917",
+      "pdf": "https://arxiv.org/pdf/2205.01917",
+      "locator": "The split text decoder and joint contrastive and captioning objectives."
+    }
+  ],
+  "prereqs": [
+    "clip",
+    "show-and-tell"
+  ]
+}

@@ -15,7 +15,8 @@
         "sizeUrl": "https://huggingface.co/IPEC-COMMUNITY/spatialvla-4b-224-pt",
         "report": "https://arxiv.org/abs/2501.15830",
         "pdf": "https://arxiv.org/pdf/2501.15830",
-        "note": "The IPEC model card reports 4B parameters for the 224px checkpoint. SpatialVLA combines egocentric 3D position cues with adaptive spatial action grids."
+        "note": "The IPEC model card reports 4B parameters for the 224px checkpoint. SpatialVLA combines egocentric 3D position cues with adaptive spatial action grids.",
+        "entry": "spatialvla"
       }
     ]
   }

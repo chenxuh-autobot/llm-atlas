@@ -1,8 +1,14 @@
 export const tracks = {
-  LLM: {name:'Language Models', color:'#28634e', detail:'Attention, sparse experts, and reasoning'},
-  VLM: {name:'Vision-Language Models', color:'#3766a0', detail:'Image representations and text generation'},
-  VLA: {name:'Vision-Language-Action Models', color:'#ac5b2c', detail:'From visual instructions to robot actions'},
-  Agent: {name:'Agent Applications', color:'#865187', detail:'Planning, memory, tools, and evaluation'}
+  LLM: {name:'Language Models', color:'#18604f', question:'How does context shape the next token?', start:'transformer',
+    route:['lstm','transformer','gpt3','instructgpt']},
+  VLM: {name:'Vision-Language Models', color:'#285f9d', question:'Which part of the image supports an answer?', start:'clip',
+    route:['vit','clip','blip2','llava']},
+  VLA: {name:'Vision-Language-Action Models', color:'#a24b1e', question:'How does an instruction become a movement?', start:'openvla',
+    route:['rt1','rt2','openvla','openvla-oft']},
+  WM: {name:'World Models', color:'#006d79', question:'What changes if we take a different action?', start:'world-models',
+    route:['world-models','planet','dreamer','dreamerv3']},
+  Agent: {name:'Agents', color:'#91435b', question:'How should the next step change after feedback?', start:'agent-loop',
+    route:['agent-loop','react','reflexion','lats']}
 };
 
 export function esc(value) {
@@ -16,6 +22,7 @@ export function marker(track) {
 export function symbol(track, r, color) {
   if (track === 'VLM') return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="1" fill="${color}"/>`;
   if (track === 'VLA') return `<path d="M0 ${-r*1.3} L${r*1.3} 0 0 ${r*1.3} ${-r*1.3} 0Z" fill="${color}"/>`;
+  if (track === 'WM') return `<circle r="${r}" fill="none" stroke="${color}" stroke-width="2"/>`;
   if (track === 'Agent') return `<path d="M0 ${-r*1.3} L${r*1.22} ${r} ${-r*1.22} ${r}Z" fill="${color}"/>`;
   return `<circle r="${r}" fill="${color}"/>`;
 }

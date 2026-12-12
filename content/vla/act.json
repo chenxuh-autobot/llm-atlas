@@ -1,0 +1,30 @@
+{
+  "id": "act",
+  "title": "Action Chunking with Transformers (ACT)",
+  "subtitle": "Predicting a sequence of joint targets at once",
+  "track": "VLA",
+  "date": "2023-04",
+  "summary": "ACT learns coordinated bimanual motion by predicting a chunk of future joint targets from camera views and current joint positions.",
+  "sections": [
+    {
+      "heading": "Where demonstrations enter",
+      "body": "During training a conditional variational autoencoder infers a style code using the demonstrated action sequence. A Transformer predicts the chunk given this code and the observations. Inference uses a fixed prior mean for the style code."
+    },
+    {
+      "heading": "Why chunks can overlap",
+      "body": "At successive timesteps the policy may predict several targets for the same future instant. Temporal ensembling combines those predictions to smooth motion. Increasing the chunk length can improve consistency but committing too far ahead can delay correction."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "url": "https://arxiv.org/abs/2304.13705",
+      "pdf": "https://arxiv.org/pdf/2304.13705",
+      "locator": "Algorithms 1–2 on ACT training and inference, then the chunk size and temporal ensembling ablations."
+    }
+  ],
+  "prereqs": [
+    "imitation-learning",
+    "transformer"
+  ]
+}

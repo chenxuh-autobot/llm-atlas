@@ -1,0 +1,35 @@
+{
+  "id": "worldmodelbench",
+  "title": "WorldModelBench",
+  "subtitle": "Testing whether generated events obey physical constraints",
+  "track": "WM",
+  "date": "2025-02",
+  "summary": "WorldModelBench separates instruction following from physical plausibility when evaluating generated videos. A realistic-looking result can still violate object continuity.",
+  "sections": [
+    {
+      "heading": "Two ways to fail",
+      "body": "A prompt asks for a cup to slide across a table. A stationary cup can be physically plausible but miss the request. A moving cup that doubles in size without explanation may follow the instruction while failing a physics check."
+    },
+    {
+      "heading": "A separate test for control",
+      "body": "A video judge can flag visible violations. A planner also needs reliable differences between candidate actions. Test that by executing plans and measuring the resulting state, as in goal-conditioned robot experiments."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldModelBench: Judging Video Generation Models As World Models",
+      "url": "https://arxiv.org/abs/2502.20694",
+      "pdf": "https://arxiv.org/pdf/2502.20694",
+      "locator": "Evaluation dimensions, human annotation procedure and examples of physical violations."
+    },
+    {
+      "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+      "url": "https://arxiv.org/abs/2411.04983",
+      "pdf": "https://arxiv.org/pdf/2411.04983",
+      "locator": "Goal-reaching experiments for an example of a control metric."
+    }
+  ],
+  "prereqs": [
+    "genie"
+  ]
+}

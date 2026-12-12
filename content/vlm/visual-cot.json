@@ -26,6 +26,7 @@
   "prereqs": [
     "visual-grounding",
     "llava",
-    "cot"
+    "cot",
+    "grounding-dino"
   ]
 }

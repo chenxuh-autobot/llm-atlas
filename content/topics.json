@@ -1,0 +1,597 @@
+{
+  "LLM": {
+    "basics": {
+      "label": "Basic Concepts",
+      "entries": [
+        "kneser-ney",
+        "nplm",
+        "word2vec",
+        "bpe",
+        "sentencepiece",
+        "lm-head",
+        "attention",
+        "attention-masks",
+        "causal-lm",
+        "decoding",
+        "kv-cache",
+        "cot",
+        "zero-shot-cot",
+        "mmlu",
+        "helm",
+        "gpqa",
+        "pass-at-k"
+      ],
+      "start": "causal-lm",
+      "question": "How do token IDs become a probability distribution for the next word?"
+    },
+    "architecture": {
+      "label": "Model Architecture",
+      "entries": [
+        "rnn",
+        "bptt",
+        "recurrent-gradients",
+        "lstm",
+        "bidirectional-rnn",
+        "lstm-forget-gate",
+        "rnn-language-model",
+        "lstm-language-model",
+        "gru",
+        "seq2seq",
+        "alignment",
+        "awd-lstm",
+        "ulmfit",
+        "elmo",
+        "transformer",
+        "rnn-to-transformer",
+        "rwkv",
+        "ffn",
+        "moe",
+        "transformer-xl",
+        "rmsnorm",
+        "mqa",
+        "swiglu",
+        "longformer",
+        "rope",
+        "gqa",
+        "mla",
+        "switch",
+        "mixtral",
+        "transformer-normalization",
+        "mamba",
+        "gemini",
+        "deepseek-v3",
+        "llama4",
+        "gemma4",
+        "qwen3-5",
+        "deepseek-v4"
+      ],
+      "start": "transformer",
+      "question": "Which computations mix tokens, and which transform each position separately?"
+    },
+    "recurrent-models": {
+      "label": "RNNs to Transformers",
+      "entries": [
+        "nplm",
+        "rnn",
+        "bptt",
+        "recurrent-gradients",
+        "lstm",
+        "bidirectional-rnn",
+        "lstm-forget-gate",
+        "rnn-language-model",
+        "lstm-language-model",
+        "gru",
+        "seq2seq",
+        "alignment",
+        "transformer",
+        "awd-lstm",
+        "ulmfit",
+        "elmo",
+        "rnn-to-transformer",
+        "gpt1",
+        "rwkv",
+        "mamba"
+      ],
+      "start": "lstm",
+      "question": "What did memory gates solve, and why did sequence models still need attention?"
+    },
+    "pretraining": {
+      "label": "Pretraining",
+      "entries": [
+        "gpt1",
+        "bert",
+        "gpt2",
+        "t5",
+        "gpt3",
+        "scaling-laws",
+        "chinchilla",
+        "palm",
+        "llama",
+        "olmo",
+        "dclm",
+        "gpt4",
+        "llama3",
+        "megatron-lm",
+        "zero",
+        "gshard",
+        "adamw",
+        "mixed-precision",
+        "pipeline-parallelism",
+        "deduplication",
+        "learning-rate-schedules",
+        "muon",
+        "grok1",
+        "hunyuan-large",
+        "seed-oss",
+        "minimax-m4"
+      ],
+      "start": "gpt3",
+      "question": "What changes when a model sees more data or uses more compute?"
+    },
+    "mid-training": {
+      "label": "Mid-Training",
+      "entries": [
+        "adaptive-pretraining",
+        "mid-training",
+        "olmo2-mid-training",
+        "glm-4-5-mid-training",
+        "glm-5-mid-training",
+        "yarn"
+      ],
+      "start": "mid-training",
+      "question": "When should a training run change its data mixture or context length?"
+    },
+    "post-training": {
+      "label": "Post-Training",
+      "entries": [
+        "lora",
+        "flan",
+        "rlhf-summarization",
+        "instructgpt",
+        "dpo",
+        "qlora",
+        "deepseekmath",
+        "sft",
+        "on-policy-distillation",
+        "galore",
+        "deepseek-r1",
+        "qwen3",
+        "rlvr",
+        "ppo",
+        "star",
+        "process-supervision",
+        "gpt-oss",
+        "kimi-k2"
+      ],
+      "start": "sft",
+      "question": "How do demonstrations, preferences and rewards shape a model’s behavior?"
+    },
+    "inference": {
+      "label": "Model Inference",
+      "entries": [
+        "prefill-decode",
+        "flashattention",
+        "speculative-decoding",
+        "eagle",
+        "continuous-batching",
+        "pagedattention",
+        "prefix-caching",
+        "chunked-prefill",
+        "disaggregated-serving",
+        "inference-parallelism",
+        "gptq",
+        "awq",
+        "kv-cache-quantization",
+        "self-consistency",
+        "self-refine",
+        "plan-and-solve",
+        "tree-of-thoughts",
+        "test-time-compute",
+        "constrained-decoding"
+      ],
+      "start": "prefill-decode",
+      "question": "What determines time to first token and the cost of each later token?"
+    },
+    "reasoning": {
+      "label": "Reasoning and Verification",
+      "entries": [
+        "cot",
+        "zero-shot-cot",
+        "self-consistency",
+        "plan-and-solve",
+        "tree-of-thoughts",
+        "self-refine",
+        "star",
+        "process-supervision",
+        "deepseekmath",
+        "rlvr",
+        "deepseek-r1",
+        "test-time-compute",
+        "pass-at-k",
+        "gpqa"
+      ],
+      "start": "cot",
+      "question": "Which reasoning steps can a model check before it answers?"
+    }
+  },
+  "VLM": {
+    "basics": {
+      "label": "Visual Foundations",
+      "entries": [
+        "show-and-tell",
+        "vqa",
+        "bottom-up-attention",
+        "visual-grounding",
+        "vit",
+        "mae",
+        "dinov2",
+        "vit-registers"
+      ],
+      "start": "vit",
+      "question": "What happens to object boundaries when an image becomes a grid of patches?"
+    },
+    "alignment": {
+      "label": "Image–Text Alignment and Pretraining",
+      "entries": [
+        "visualbert",
+        "uniter",
+        "clip",
+        "align",
+        "albef",
+        "blip",
+        "siglip",
+        "datacomp",
+        "siglip2",
+        "coca",
+        "winoground"
+      ],
+      "start": "clip",
+      "question": "How can a caption teach an encoder which images belong together?"
+    },
+    "architecture": {
+      "label": "Model Architecture and Fusion",
+      "entries": [
+        "flamingo",
+        "pali",
+        "blip2",
+        "qwen-vl",
+        "chameleon",
+        "idefics2",
+        "paligemma",
+        "deepseek-vl2",
+        "qwen3-vl"
+      ],
+      "start": "blip2",
+      "question": "How much visual evidence reaches the language decoder?"
+    },
+    "post-training": {
+      "label": "Instruction Tuning and Reasoning",
+      "entries": [
+        "llava",
+        "llava-rlhf",
+        "llava-1-5",
+        "sharegpt4v",
+        "visual-cot",
+        "r1-vl"
+      ],
+      "start": "llava",
+      "question": "Which training signals make an answer depend on the image?"
+    },
+    "inference": {
+      "label": "Visual Inference",
+      "entries": [
+        "video-llava",
+        "gemini-1-5",
+        "fastv",
+        "internvl-1-5",
+        "llava-onevision",
+        "qwen2-vl",
+        "deepseek-ocr2"
+      ],
+      "start": "qwen2-vl",
+      "question": "Which details survive when a model compresses visual tokens?"
+    },
+    "evaluation": {
+      "label": "Evaluation and Reliability",
+      "entries": [
+        "vqa-v2",
+        "textvqa",
+        "docvqa",
+        "chartqa",
+        "pope",
+        "mmbench",
+        "ocrbench",
+        "mathvista",
+        "mmmu",
+        "blink",
+        "video-mme",
+        "winoground"
+      ],
+      "start": "pope",
+      "question": "Can a fluent answer hide a failure to see the object?"
+    },
+    "spatial": {
+      "label": "Grounding and Spatial Reasoning",
+      "entries": [
+        "visual-grounding",
+        "owl-vit",
+        "grounding-dino",
+        "sam",
+        "qwen-vl",
+        "spatialvlm",
+        "blink",
+        "visual-cot",
+        "molmo"
+      ],
+      "start": "visual-grounding",
+      "question": "How does a phrase become a box, a mask or a position in space?"
+    },
+    "video": {
+      "label": "Video and Temporal Evidence",
+      "entries": [
+        "vit",
+        "video-mae",
+        "video-llava",
+        "gemini-1-5",
+        "video-mme",
+        "llava-onevision",
+        "qwen2-vl",
+        "qwen3-vl"
+      ],
+      "start": "video-llava",
+      "question": "Which frames carry the evidence for an event?"
+    }
+  },
+  "Agent": {
+    "fundamentals": {
+      "label": "Agent Fundamentals",
+      "entries": [
+        "mrkl",
+        "agent-loop",
+        "pal",
+        "agent-workflows"
+      ],
+      "start": "agent-loop",
+      "question": "Who chooses the next action, executes it and checks the result?"
+    },
+    "planning": {
+      "label": "Reasoning, Planning, and Feedback",
+      "entries": [
+        "saycan",
+        "react",
+        "reflexion",
+        "llm-plus-p",
+        "rap",
+        "critic",
+        "lats",
+        "adapt",
+        "webdancer"
+      ],
+      "start": "react",
+      "question": "When should observations change an agent’s plan?"
+    },
+    "memory": {
+      "label": "Memory and Retrieval",
+      "entries": [
+        "rag",
+        "generative-agents",
+        "memgpt",
+        "voyager"
+      ],
+      "start": "rag",
+      "question": "Which past observations belong in the next model call?"
+    },
+    "tools": {
+      "label": "Tools and Protocols",
+      "entries": [
+        "toolformer",
+        "gorilla",
+        "rewoo",
+        "function-calling",
+        "mcp",
+        "agent-skills"
+      ],
+      "start": "function-calling",
+      "question": "What connects a proposed tool call to an actual result?"
+    },
+    "harness": {
+      "label": "Harness and Runtime",
+      "entries": [
+        "agent-harness",
+        "durable-agent-execution",
+        "agent-tracing",
+        "sandbox-and-approvals",
+        "context-engineering",
+        "context-compaction",
+        "long-running-agents",
+        "eval-harness",
+        "harness-engineering",
+        "managed-agent-runtime"
+      ],
+      "start": "agent-harness",
+      "question": "How can a long task pause, recover and leave an inspectable record?"
+    },
+    "multi-agent": {
+      "label": "Multi-Agent Systems",
+      "entries": [
+        "camel",
+        "autogen",
+        "magentic-one",
+        "a2a"
+      ],
+      "start": "autogen",
+      "question": "Which decisions benefit from separate roles and shared messages?"
+    },
+    "evaluation": {
+      "label": "Environments and Evaluation",
+      "entries": [
+        "webarena",
+        "agentbench",
+        "swe-bench",
+        "gaia",
+        "osworld",
+        "swe-agent",
+        "tau-bench",
+        "browsecomp"
+      ],
+      "start": "tau-bench",
+      "question": "Did the environment change as requested across repeated runs?"
+    }
+  },
+  "VLA": {
+    "basics": {
+      "label": "Demonstrations and Control",
+      "entries": [
+        "imitation-learning",
+        "action-bins",
+        "rt1",
+        "rt2",
+        "act",
+        "diffusion-policy"
+      ],
+      "start": "imitation-learning",
+      "question": "What happens when a policy drifts away from expert demonstrations?"
+    },
+    "data": {
+      "label": "Robot Data and Transfer",
+      "entries": [
+        "bridgedata",
+        "open-x",
+        "droid",
+        "octo",
+        "openvla",
+        "pi05"
+      ],
+      "start": "open-x",
+      "question": "Which skills transfer across robot bodies and camera setups?"
+    },
+    "actions": {
+      "label": "Action Representations",
+      "entries": [
+        "action-bins",
+        "rt1",
+        "rt2",
+        "act",
+        "diffusion-policy",
+        "octo",
+        "openvla",
+        "pi0",
+        "rdt",
+        "fast",
+        "spatialvla",
+        "openvla-oft"
+      ],
+      "start": "act",
+      "question": "Should the policy output a token, a continuous target or a sequence?"
+    },
+    "architecture": {
+      "label": "Generalist Policies",
+      "entries": [
+        "rt1",
+        "rt2",
+        "open-x",
+        "octo",
+        "openvla",
+        "pi0",
+        "rdt",
+        "spatialvla",
+        "groot-n1",
+        "pi05",
+        "smolvla",
+        "molmoact"
+      ],
+      "start": "openvla",
+      "question": "What can a robot borrow from visual and language pretraining?"
+    },
+    "deployment": {
+      "label": "Adaptation and Latency",
+      "entries": [
+        "act",
+        "openvla",
+        "pi0",
+        "fast",
+        "openvla-oft",
+        "smolvla",
+        "rtc"
+      ],
+      "start": "openvla-oft",
+      "question": "How many actions can a policy predict before its observations go stale?"
+    },
+    "evaluation": {
+      "label": "Evaluation and Generalization",
+      "entries": [
+        "imitation-learning",
+        "calvin",
+        "libero",
+        "simpler",
+        "openvla-oft",
+        "pi05"
+      ],
+      "start": "libero",
+      "question": "Can a policy handle a new object, a changed layout or an unfamiliar goal?"
+    }
+  },
+  "WM": {
+    "basics": {
+      "label": "State and Dynamics",
+      "entries": [
+        "learned-dynamics",
+        "world-models",
+        "rssm",
+        "planet"
+      ],
+      "start": "world-models",
+      "question": "What information must a model retain to predict the next state?"
+    },
+    "planning": {
+      "label": "Planning and Uncertainty",
+      "entries": [
+        "learned-dynamics",
+        "mpc",
+        "pets",
+        "planet",
+        "muzero",
+        "td-mpc2",
+        "dino-wm",
+        "v-jepa-2"
+      ],
+      "start": "mpc",
+      "question": "When do longer forecasts help a planner, and when does error take over?"
+    },
+    "imagination": {
+      "label": "Learning in Imagination",
+      "entries": [
+        "world-models",
+        "rssm",
+        "planet",
+        "dreamer",
+        "dreamerv3"
+      ],
+      "start": "dreamer",
+      "question": "How can a controller learn from experience generated by its own model?"
+    },
+    "prediction": {
+      "label": "Predictive Representations",
+      "entries": [
+        "i-jepa",
+        "v-jepa",
+        "dino-wm",
+        "v-jepa-2"
+      ],
+      "start": "v-jepa",
+      "question": "Which features must a predictor preserve for a robot to reach a goal?"
+    },
+    "simulation": {
+      "label": "Interactive Video and Evaluation",
+      "entries": [
+        "world-models",
+        "genie",
+        "worldmodelbench",
+        "dino-wm",
+        "v-jepa-2"
+      ],
+      "start": "genie",
+      "question": "How do we test whether generated motion obeys physical constraints?"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "grounding-dino",
+  "title": "Grounding DINO",
+  "subtitle": "Letting words influence which regions get examined",
+  "track": "VLM",
+  "date": "2023-03",
+  "summary": "Grounding DINO incorporates language at several stages of object detection. The requested phrase helps choose candidate regions before the final box predictions.",
+  "sections": [
+    {
+      "heading": "Following a phrase",
+      "body": "For “the cup beside the plate,” image and text features interact in a feature enhancer. Language-guided query selection promotes image locations relevant to the words. A cross-modal decoder refines the boxes."
+    },
+    {
+      "heading": "Boxes and boundaries",
+      "body": "A rectangle around a handle includes background pixels. It can serve as a spatial prompt for a segmentation model. Test the detector and the mask separately to distinguish selection errors from poor boundaries."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+      "url": "https://arxiv.org/abs/2303.05499",
+      "pdf": "https://arxiv.org/pdf/2303.05499",
+      "locator": "Feature enhancer, language-guided query selection and cross-modality decoder."
+    }
+  ],
+  "prereqs": [
+    "owl-vit"
+  ]
+}

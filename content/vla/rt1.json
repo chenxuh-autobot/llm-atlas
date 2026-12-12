@@ -24,7 +24,8 @@
     }
   ],
   "prereqs": [
-    "transformer"
+    "transformer",
+    "action-bins"
   ],
   "model": {
     "name": "RT-1",

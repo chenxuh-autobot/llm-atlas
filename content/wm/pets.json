@@ -1,0 +1,29 @@
+{
+  "id": "pets",
+  "title": "PETS",
+  "subtitle": "Propagating dynamics uncertainty through a rollout",
+  "track": "WM",
+  "date": "2018-05",
+  "summary": "PETS trains an ensemble of probabilistic dynamics models and carries simulated particles through candidate action sequences. The planner compares returns across possible outcomes.",
+  "sections": [
+    {
+      "heading": "Two sources of spread",
+      "body": "Each network predicts a distribution. Spread within a prediction can capture noisy outcomes. Disagreement between networks trained on resampled data can indicate limited evidence. Both estimates depend on modeling assumptions."
+    },
+    {
+      "heading": "Why a mean trajectory can mislead",
+      "body": "A rolling ball may pass a peg on either side. The average position can land inside the peg. Sampling multiple trajectories retains alternatives as the planner estimates the expected reward. All ensemble members can still share a blind spot."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+      "url": "https://arxiv.org/abs/1805.12114",
+      "pdf": "https://arxiv.org/pdf/1805.12114",
+      "locator": "Figure 1 and the sections on probabilistic ensembles and trajectory sampling."
+    }
+  ],
+  "prereqs": [
+    "mpc"
+  ]
+}

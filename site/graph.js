@@ -1,10 +1,12 @@
-import {tracks, esc, topic, symbol} from './shared.js';
+import {locate} from './discovery.js';
+import {tracks, esc, symbol} from './shared.js';
 import {Graph, layout} from './vendor/dagre/dagre.esm.js';
 
 // Layout uses the same prerequisite relations as the entry pages.
 const overview = [
   'moe', 'ffn', 'switch', 'mixtral', 'transformer', 'gpt3', 'rag', 'react',
-  'clip', 'pali', 'paligemma', 'rt1', 'rt2', 'pi0'
+  'vit', 'clip', 'pali', 'paligemma', 'rt1', 'rt2', 'pi0', 'droid', 'dinov2',
+  'world-models', 'learned-dynamics', 'mpc', 'planet', 'dreamer', 'muzero', 'rap', 'dino-wm', 'v-jepa-2'
 ];
 const shortNames = {
   moe:'Sparse MoE', ffn:'Feed-Forward Network', mixtral:'Mixtral',
@@ -16,8 +18,7 @@ const shortNames = {
 };
 const cardHeight = 54;
 
-function readingGraph(entries, track, allLinks) {
-  const byId = new Map(entries.map(item => [item.id, item]));
+function readingGraph(entries, track, allLinks, byId) {
   const full = track === 'all';
   const visible = full ? overview.filter(id => byId.has(id))
                        : entries.filter(item => item.track === track).map(item => item.id).sort();
@@ -39,7 +40,7 @@ function readingGraph(entries, track, allLinks) {
       if (graph.hasNode(parent)) {
         const previous = graph.edge(parent, id);
         graph.setEdge(parent, id, {indirect:indirect && (previous?.indirect ?? true)});
-      } else if (full && !visited.has(parent)) {
+      } else if (byId.has(parent) && !visited.has(parent)) {
         visited.add(parent);
         byId.get(parent).prereqs.forEach(p => connect(p, true));
       }
@@ -120,7 +121,7 @@ function routeEdges(graph) {
   }
 }
 
-export function renderGraph(container, entries, track) {
+export function renderGraph(container, entries, track, selected, byId, focusUrl=locate) {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'link-toggle';
@@ -131,7 +132,7 @@ export function renderGraph(container, entries, track) {
   function draw() {
     dispose?.();
     const allLinks = toggle.getAttribute('aria-pressed') === 'true';
-    dispose = drawGraph(container, readingGraph(entries, track, allLinks));
+    dispose = drawGraph(container, readingGraph(entries, track, allLinks, byId), selected, focusUrl);
     const tools = container.querySelector('.graph-tools');
     const footer = container.parentElement.querySelector('.mapfoot');
     footer.querySelector('.graph-tools')?.remove();
@@ -149,7 +150,7 @@ export function renderGraph(container, entries, track) {
   return () => dispose();
 }
 
-function drawGraph(container, graph) {
+function drawGraph(container, graph, selected, focusUrl) {
   routeEdges(graph);
   if (!graph.nodeCount()) {
     container.innerHTML = '<p class="empty">No entries in this view.</p>';
@@ -173,7 +174,7 @@ function drawGraph(container, graph) {
   const nodes = graph.nodes().map(id => {
     const {item, name, x, y, width} = graph.node(id);
     const color = tracks[item.track].color;
-    return `<a href="${topic(id)}" class="node" data-id="${id}" aria-label="${esc(item.title)}, ${item.date}, open entry">
+    return `<a href="${focusUrl(id)}" class="node ${id===selected?'selected':''}" data-id="${id}" aria-label="${esc(item.title)}, ${item.date}, focus on map">
       <title>${esc(item.title+' · '+item.subtitle)}</title>
       <g transform="translate(${x-width/2} ${y-cardHeight/2})">
         <rect class="node-card" width="${width}" height="${cardHeight}" rx="6" stroke="${color}"/>
@@ -221,9 +222,12 @@ function drawGraph(container, graph) {
   }
   container.querySelectorAll('[data-zoom]').forEach(button => button.onclick = () => {
     const current = scale(), action = button.dataset.zoom;
+    const cx=(viewport.scrollLeft+viewport.clientWidth/2)/current;
+    const cy=(viewport.scrollTop+viewport.clientHeight/2)/current;
     fit = action === 'fit';
     zoom = fit ? null : Math.max(.25, Math.min(3, current * (action === 'in' ? 1.25 : .8)));
-    scale();
+    const factor=scale();
+    viewport.scrollTo(cx*factor-viewport.clientWidth/2,cy*factor-viewport.clientHeight/2);
   });
   let start;
   viewport.onpointerdown = event => {
@@ -240,6 +244,7 @@ function drawGraph(container, graph) {
   viewport.onpointerup = viewport.onpointercancel = () => {start = null;};
   const resize = new ResizeObserver(scale);
   resize.observe(viewport);
-  scale();
+  const factor=scale(), point=graph.node(selected);
+  if(point)viewport.scrollTo(point.x*factor-viewport.clientWidth/2,(point.y-top)*factor-viewport.clientHeight/2);
   return () => resize.disconnect();
 }
