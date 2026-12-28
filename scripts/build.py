@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from citations import add_citations
 from publish import publish
+from guides import build_guides
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ("LLM", "VLM", "VLA", "WM", "Agent")
@@ -257,6 +258,7 @@ if __name__ == "__main__":
             "branch": os.environ.get("GITHUB_REF_NAME", "main")}
     out = ROOT / "dist"
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
+    build_guides(ROOT, entries, out)
     (out / "atlas.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     publish(out, data)
     print(f"Built {len(data['entries'])} entries in {out}")

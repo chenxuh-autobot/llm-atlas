@@ -1,3 +1,4 @@
+import {guideHTML} from './guides.js';
 import {installShare} from './share.js';
 import {registerEntries, tracks, esc, marker, topic, external, bibliography} from './shared.js';
 import {introduction, overview, showMap, trace, network} from './map.js';
@@ -48,6 +49,7 @@ function showEntry(n) {
     <div class="detail-layout"><article><header class="article-head"><div class="meta">${marker(n.track)}<span class="date">${n.date}</span></div>
     <div class="article-tools"><a href="${locate(n.id)}">Show on map</a><button data-search="${n.id}">Trace a path</button><button data-share>Share ↗</button>${library.readButton(n.id)}${library.saveButton(n.id)}</div>
     <h1>${esc(n.title)}</h1><p class="subtitle">${esc(n.subtitle)}</p><p class="lede">${esc(n.summary)}</p></header>
+    ${guideHTML(n)}
     ${library.note(n.id)}
     ${n.sections.map(s=>`<section class="body-section"><h2>${esc(s.heading)}</h2>
       <p>${esc(s.body)}</p>${s.formula?`<pre class="formula">${esc(s.formula)}</pre>`:''}</section>`).join('')}
@@ -56,7 +58,7 @@ function showEntry(n) {
     <section class="side-card"><h2>Reading Path</h2><h3>Prerequisites</h3>${related(before)||'<p>You can start here.</p>'}
     ${after.length?`<h3>Read Next</h3>${related(after)}`:''}</section>
     ${n.model?`<section class="side-card"><h2>Timeline Data</h2><strong>${esc(n.model.name)} · ${n.model.parametersB} B</strong><p class="locator">${esc(n.model.note)}</p></section>`:''}
-    <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the explanation or sources in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}</section></aside></div>`;
+    <section class="side-card"><h2>Contribute to This Entry</h2><p class="locator">Edit the explanation or sources in your fork, then commit your changes.</p>${external(edit,'Edit on GitHub')}${n.guide ? external(repo+'/edit/'+branch+'/'+n.guide.path,'Edit visual guide') : ''}</section></aside></div>`;
   installShare(n);
 }
 function showHistory() {

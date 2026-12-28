@@ -1,3 +1,4 @@
+import {guideHTML} from '../site/guides.js';
 // Run after scripts/build.py with Node 22.12+.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -59,3 +60,20 @@ for(const [area,records] of Object.entries(timelines)){
   console.log(area,records.filter(row=>area==='Agent'||row.listed).length,'timeline records displayed');
 }
 console.log(`Checked search, path direction, track membership and connectivity for ${entries.length} entries.`);
+
+const guides=entries.filter(n=>n.track==='LLM');
+const compactHTML=s=>s.replace(/>\s+</g,'><').replaceAll('&#x27;','&#39;');
+for (const n of entries) {
+  const section=guideHTML(n);
+  if(n.track!=='LLM') {
+    assert.equal(section,'');
+    continue;
+  }
+  assert.ok(n.guide && section.includes('figures/'+n.id+'.svg'), n.id);
+  const page=readFileSync(new URL('../dist/llm/'+n.id+'/index.html',import.meta.url),'utf8');
+  assert.ok(compactHTML(page).includes(compactHTML(section)), 'Static and map guides differ for '+n.id);
+}
+for (const [q,id] of [['遗忘门','lstm-forget-gate'],['键和值','mqa'],['预填充','prefill-decode']]) {
+  assert.ok(search(q).some(n=>n.id===id),q);
+}
+console.log('Checked '+guides.length+' static and interactive guides and Chinese search.');

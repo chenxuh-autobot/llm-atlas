@@ -18,7 +18,7 @@ export function makeSearch(entries) {
   const index = entries.map(n=>{
     const title=normalize(n.title), id=normalize(n.id);
     const headings=[id,title,normalize(aliases[n.id] || '')].filter(Boolean);
-    const text=normalize([n.subtitle,n.track,tracks[n.track].name,n.summary,...n.sources.map(s=>s.title),
+    const text=normalize([n.subtitle,n.track,tracks[n.track].name,n.summary,n.guide?.heading,n.guide?.lead,n.guide?.detail,...n.sources.map(s=>s.title),
       ...n.sections.flatMap(s=>[s.heading,s.body])].join(' '));
     return {n, headings, paper:normalize(n.sources[0].title), text:headings.join(' ')+' '+text};
   });
@@ -33,7 +33,7 @@ export function makeSearch(entries) {
       const rank=exact ? 0 : paper===q ? 0.5 : headings.some(h=>h.startsWith(q)) ? 1 :
         headings.some(h=>compact(h).includes(compact(q))) ? 2 :
         (' '+text+' ').includes(' '+q+' ') ? 3 :
-        words.every(word=>word.length<=3?(' '+text+' ').includes(' '+word+' '):text.includes(word)) ? 4 : -1;
+        words.every(word=>word.length<=3&&!/\p{Script=Han}/u.test(word)?(' '+text+' ').includes(' '+word+' '):text.includes(word)) ? 4 : -1;
       if(rank>=0) hits.push({n,rank});
     }
     return hits.sort((a,b)=>a.rank-b.rank).map(hit=>hit.n);

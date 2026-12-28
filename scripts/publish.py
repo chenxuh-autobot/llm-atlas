@@ -4,6 +4,7 @@ import os
 from collections import defaultdict
 from html import escape as e
 from urllib.parse import urlsplit
+from guides import guide_html
 
 
 def site_url(repo):
@@ -54,6 +55,7 @@ def article(n, by_id, following):
              '<div class="detail-layout"><article><header class="article-head">',
              f'<div class="date">{n["date"]}</div><h1>{e(n["title"])}</h1>',
              f'<p class="subtitle">{e(n["subtitle"])}</p><p class="lede">{e(n["summary"])}</p></header>']
+    parts.append(guide_html(n))
     for s in n['sections']:
         formula = f'<pre class="formula">{e(s["formula"])}</pre>' if s.get('formula') else ''
         parts.append(f'<section class="body-section"><h2>{e(s["heading"])}</h2><p>{e(s["body"])}</p>{formula}</section>')

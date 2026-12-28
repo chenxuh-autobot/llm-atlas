@@ -1,0 +1,19 @@
+/* The diagram is a standalone, zoomable image. Its reading stays in the text flow. */
+.guide {color:var(--ink);font:16px/1.9 var(--sans);overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:20px 0 25px}
+.guide p {margin:14px 0 0}
+.guide .guide-lead {font-size:18px;line-height:1.8;margin:0}
+.guide figure {margin:22px 0 16px;break-inside:avoid}
+.guide figure a {display:block;cursor:zoom-in}
+.guide img {display:block;width:100%;height:auto}
+.guide figcaption {color:#284d72;font-size:15px;line-height:1.8;margin-top:8px;padding-left:14px;border-left:3px solid #85b3e5}
+.guide-math {background:#f3f7fc;color:#113f76;text-align:center;font:21px/1.7 "Cambria Math","Times New Roman",serif;padding:12px 8px;overflow-wrap:anywhere;break-inside:avoid}
+.guide-math sub,.guide-math sup {font-size:70%}
+@media(max-width:650px) {
+  .guide .guide-lead {font-size:16px}
+  .guide-math {font-size:18px}
+  .guide figure a::after {content:"查看原图 ↗";display:block;text-align:right;color:#1358a2;font-size:13px}
+}
+@media print {
+  .guide figure a::after {display:none}
+  .guide figure img {max-height:50vh;object-fit:contain}
+}

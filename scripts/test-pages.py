@@ -63,3 +63,24 @@ for name in ('README.md', 'CONTRIBUTING.md', 'docs/reading-guide.md'):
         elif not target.startswith(('https://', 'http://localhost:')):
             assert (doc.parent / target).exists(), (name, target)
 print(f'Checked {len(locations)} pages, citations, sitemap, share metadata, fork URLs and documentation links.')
+
+figures = set()
+for n in entries:
+    assert ('guide' in n) == (n['track'] == 'LLM'), n['id']
+    if 'guide' not in n:
+        continue
+    g = n['guide']
+    page = (out / route(n) / 'index.html').read_text(encoding='utf-8')
+    path = f'figures/{n["id"]}.svg'
+    assert page.count(f'src="{path}"') == 1 and f'href="{path}"' in page
+    assert all(e(g[field]) in page for field in ('lead', 'detail', 'reading', 'limit'))
+    assert (root / g['path']).is_file()
+    assert not re.search('[<>_^]', re.sub(r'</?(sub|sup)>', '', g['math'])), n['id']
+    svg = ElementTree.parse(out / path).getroot()
+    assert svg.attrib['viewBox'] == f'0 0 760 {g["height"]}'
+    assert svg.find('{*}title').text == g['heading']
+    assert svg.find('{*}desc').text == g['reading']
+    assert len(svg.findall('{*}text')) >= 5
+    assert g['heading'] not in figures
+    figures.add(g['heading'])
+print(f'Checked {len(figures)} LLM guide illustrations and captions.')

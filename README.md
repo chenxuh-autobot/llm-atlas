@@ -16,6 +16,12 @@
 | Can a policy learn inside a simulated future? | [World Models](https://chenxuh-autobot.github.io/llm-atlas/wm/world-models/) → [Dreamer](https://chenxuh-autobot.github.io/llm-atlas/wm/dreamer/) | [World models](https://chenxuh-autobot.github.io/llm-atlas/#/charts/WM) |
 | How does a model decide when to use a tool? | [ReAct](https://chenxuh-autobot.github.io/llm-atlas/agent/react/) → [Agent harness](https://chenxuh-autobot.github.io/llm-atlas/agent/agent-harness/) | [Agent frameworks](https://chenxuh-autobot.github.io/llm-atlas/#/charts/Agent) |
 
+## Illustrated LLM notes · 中文图解
+
+Each LLM entry opens with a Chinese visual explanation alongside the English summary. Select the figure for a full-resolution SVG. The worked examples and paper references follow the diagram. Search in either language.
+
+To create a searchable, single-file reader after running the build, use `python3 scripts/export-guides.py`. Open `dist/LLM-Atlas.html` in a browser. The diagrams, examples and English notes work offline. Links to papers need an internet connection.
+
 ## Use the atlas
 
 - **Find a starting point.** Press `/` to search by concept or paper. Explore [prerequisites](https://chenxuh-autobot.github.io/llm-atlas/#/map), follow [milestones](https://chenxuh-autobot.github.io/llm-atlas/#/history) or open the [paper index](https://chenxuh-autobot.github.io/llm-atlas/#/papers).
