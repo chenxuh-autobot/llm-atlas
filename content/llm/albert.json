@@ -1,0 +1,34 @@
+{
+  "id": "albert",
+  "title": "ALBERT",
+  "subtitle": "Tying encoder weights and factoring the vocabulary table",
+  "track": "LLM",
+  "date": "2019-09",
+  "summary": "ALBERT reduces the number of stored weights in a bidirectional encoder. It separates the word embedding width from the hidden width and reuses a Transformer layer across depth.",
+  "sections": [
+    {
+      "heading": "Two independent savings",
+      "body": "A V × E lookup table retrieves a short word vector. A learned E × H projection puts it in the hidden space. Keeping H large still lets context change the representation at each step. This factorization constrains the rank of the linear word embedding map to at most E."
+    },
+    {
+      "heading": "One encoder, twelve uses",
+      "body": "The default base encoder reuses attention, feed-forward and normalization parameters. The intermediate activations differ at each depth, and gradients from every use update the same parameters. Table 4 also tests partial sharing. A smaller parameter file does not remove twelve rounds of computation."
+    },
+    {
+      "heading": "A separate pretraining change",
+      "body": "Alongside masked language modeling, sentence order prediction contrasts consecutive segments with the same two segments reversed. Keeping the topic similar makes it harder to win by topic alone. This objective changes the supervision and does not account for the parameter savings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+      "url": "https://arxiv.org/abs/1909.11942",
+      "pdf": "https://arxiv.org/pdf/1909.11942",
+      "locator": "Section 3.1 describes embedding factorization, layer sharing and sentence order prediction. Compare Tables 1, 3 and 4 to separate the effects."
+    }
+  ],
+  "prereqs": [
+    "bert",
+    "universal-transformer"
+  ]
+}

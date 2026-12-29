@@ -16,6 +16,16 @@ for(const [query,expected] of Object.entries({
   'Attention Is All You Need':'transformer','π₀.₅':'pi05','V-JEPA 2':'v-jepa-2',
   'react':'react','OpenVLA OFT':'openvla-oft','DINOv2':'dinov2'
 })) assert.equal(search(query)[0]?.id,expected,query);
+const depth=topics.LLM['recurrent-depth'];
+assert.equal(depth.start,'looped-transformer');
+const depthEntries=depth.entries.map(id=>byId.get(id));
+assert.equal(depthEntries.length,6);
+for(const [query,id] of Object.entries({
+  ACT:'adaptive-computation-time',UT:'universal-transformer',ALBERT:'albert',
+  'loop transformer':'looped-transformer','循环 Transformer':'looped-transformer',
+  '隐空间推理':'huginn',MoR:'mixture-of-recursions'
+})) assert.equal(search(query,depthEntries)[0]?.id,id,query);
+assert.equal(search('ACT')[0]?.id,'act'); // Preserve the existing VLA acronym.
 for(const entry of entries){
   assert.ok(search(entry.id).some(n=>n.id===entry.id),entry.id);
   const path=findPath('transformer',entry.id,byId,next);

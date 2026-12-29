@@ -1,0 +1,34 @@
+{
+  "id": "adaptive-computation-time",
+  "title": "Adaptive Computation Time",
+  "subtitle": "Learning how long to spend on one input",
+  "track": "LLM",
+  "date": "2016-03",
+  "summary": "Graves gives a recurrent network several internal updates per input. A learned scalar controls when to move on, and the training loss charges for extra work.",
+  "sections": [
+    {
+      "heading": "Two clocks",
+      "body": "At outer step t, keep the current input fixed. A binary flag marks the first inner update. Every subsequent update uses the same recurrent parameters and the latest intermediate state. The external sequence advances only after the inner loop stops."
+    },
+    {
+      "heading": "Why the last vote is different",
+      "body": "A sigmoid produces a positive increment at each update. Stop when their sum reaches 1 − ε or a step cap intervenes. Keep earlier increments as weights and replace the final one with the remainder to one. Weighted sums of intermediate states and outputs separately produce the next state and the emitted output."
+    },
+    {
+      "heading": "What the loss can change",
+      "body": "The step count jumps at a threshold. ACT differentiates through the continuous terms while treating the chosen count as locally fixed. Raising the time penalty rewards earlier halting but can sacrifice accuracy. The parity experiment varies how many input bits matter. It does not require a textual reasoning trace."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Adaptive Computation Time for Recurrent Neural Networks",
+      "url": "https://arxiv.org/abs/1603.08983",
+      "pdf": "https://arxiv.org/pdf/1603.08983",
+      "locator": "Section 2, equations 3–9 for the inner loop, remainder and weighted states. Equations 10–12 define the time penalty. Section 3.1 tests parity."
+    }
+  ],
+  "prereqs": [
+    "rnn",
+    "bptt"
+  ]
+}

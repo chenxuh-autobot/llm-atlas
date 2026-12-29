@@ -4,6 +4,11 @@ export const locate = id => '#/focus/' + id;
 export const trackUrl = track => '#/track/' + track;
 export const trackTopicUrl = (track, group) => trackUrl(track) + '/' + group;
 const aliases = {
+  'adaptive-computation-time':'act 自适应计算时间 动态停止',
+  'universal-transformer':'ut 通用变换器 通用 transformer',
+  albert:'轻量 bert 跨层参数共享', 'looped-transformer':'loop transformer 循环 transformer 循环深度',
+  huginn:'隐空间推理 latent reasoning recurrent depth',
+  'mixture-of-recursions':'mor 混合递归 逐词路由',
   'rnn-language-model':'rnn lm rnnlm', 'lstm-language-model':'lstm lm',
   lstm:'long short term memory', 'agent-loop':'agent loop', 'pi0':'pi zero π0 π₀', pi05:'pi0.5 π0.5 π₀.₅',
   'world-models':'world model wm', 'v-jepa-2':'vjepa2 jepa2', 'open-x':'oxe open x embodiment rt x',

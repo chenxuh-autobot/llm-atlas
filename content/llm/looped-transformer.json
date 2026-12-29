@@ -1,0 +1,35 @@
+{
+  "id": "looped-transformer",
+  "title": "Looped Transformer",
+  "subtitle": "Reusing one decoder block to fit a function in context",
+  "track": "LLM",
+  "date": "2023-11",
+  "summary": "Yang and colleagues ask whether a small Transformer can learn an iterative prediction rule. They repeatedly feed one block the current state plus the original examples, then read out a prediction for a new input.",
+  "sections": [
+    {
+      "heading": "What the prompt teaches",
+      "body": "For each task, sample a function and show alternating input and output vectors followed by an unanswered query. A causal mask lets a readout at each input use only earlier pairs and the current input. The target is its function value. During evaluation the examples change and the weights stay fixed."
+    },
+    {
+      "heading": "A persistent copy of the problem",
+      "body": "The hidden matrix starts at zero. Before every application of the same decoder block, add the fixed prompt matrix. After the first pass a merely tied stack and the injected loop have received the same input. From the second pass onward the injected version has a direct path to the original observations."
+    },
+    {
+      "heading": "What the experiment establishes",
+      "body": "The authors supervise multiple prefixes and a window of late iterations with squared error. Their standard comparison uses a single 0.79M-parameter layer against twelve distinct layers with 9.48M parameters. The tests include synthetic regression tasks. Good error curves alone cannot identify the exact algorithm encoded in the state."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Looped Transformers are Better at Learning Learning Algorithms",
+      "url": "https://arxiv.org/abs/2311.12424",
+      "pdf": "https://arxiv.org/pdf/2311.12424",
+      "locator": "Sections 3–4, equation 1 and Figure 3 describe input injection, training across iterations and the comparison with weight tying."
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "universal-transformer",
+    "albert"
+  ]
+}

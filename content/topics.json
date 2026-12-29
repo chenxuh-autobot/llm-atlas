@@ -95,6 +95,19 @@
       "start": "lstm",
       "question": "What did memory gates solve, and why did sequence models still need attention?"
     },
+    "recurrent-depth": {
+      "label": "Recurrent Depth & Latent Reasoning",
+      "entries": [
+        "adaptive-computation-time",
+        "universal-transformer",
+        "albert",
+        "looped-transformer",
+        "huginn",
+        "mixture-of-recursions"
+      ],
+      "start": "looped-transformer",
+      "question": "How can a model think for more steps before writing the next token?"
+    },
     "pretraining": {
       "label": "Pretraining",
       "entries": [

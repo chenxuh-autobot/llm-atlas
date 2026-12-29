@@ -11,7 +11,7 @@ notes = [n for n in data['entries'] if 'guide' in n]
 notes.sort(key=lambda n: n['id'] != 'transformer')
 groups = data['topics']['LLM']
 names = {'basics': '基础概念', 'architecture': '模型架构', 'recurrent-models': '从循环到注意力',
-         'pretraining': '预训练', 'mid-training': '中期训练', 'post-training': '后训练',
+         'recurrent-depth': '循环深度与隐空间推理', 'pretraining': '预训练', 'mid-training': '中期训练', 'post-training': '后训练',
          'inference': '推理与部署', 'reasoning': '推理与验证'}
 options = ''.join(f'<option value="{key}">{e(names.get(key, v["label"]))} · {len(v["entries"])}</option>'
                   for key, v in groups.items())

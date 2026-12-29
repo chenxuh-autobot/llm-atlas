@@ -1,0 +1,35 @@
+{
+  "id": "huginn",
+  "title": "Huginn",
+  "subtitle": "Scaling latent computation before emitting a token",
+  "track": "LLM",
+  "date": "2025-02",
+  "summary": "Huginn spends more compute on the next token by repeating a four-layer core. A fixed representation of the prompt enters every round alongside a changing latent state. The model can vary its depth without writing intermediate reasoning tokens.",
+  "sections": [
+    {
+      "heading": "Two paths enter the core",
+      "body": "Two prelude layers produce a persistent embedding. Initialize a separate latent state with Gaussian noise. Concatenate these two vectors at each position and project their combined 10,560 channels back to 5,280. This allows different learned projections of evidence and state."
+    },
+    {
+      "heading": "What gets reused",
+      "body": "Each pass applies four distinct causal layers with rotary attention, gated SiLU MLPs and RMS normalization. The same set of four layers runs again on the next pass. After the final pass, two coda layers prepare the state for the tied vocabulary projection. One extra pass costs four more layer applications."
+    },
+    {
+      "heading": "How variable depth is trained",
+      "body": "Training samples a heavy-tailed number of recurrences with a target mean of 32. The forward pass runs them all. Gradient propagation through the recurrent chain covers at most the last eight passes. The repeated embedding input retains a short gradient path to the prelude. At inference the depth budget can change while the prompt and model remain fixed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "url": "https://arxiv.org/abs/2502.05171",
+      "pdf": "https://arxiv.org/pdf/2502.05171",
+      "locator": "Figure 2, Sections 3.1–3.3 and 4 describe the core, truncated backpropagation and the 3.5B model. Table 1 compares zero-shot evaluations at different depths."
+    }
+  ],
+  "prereqs": [
+    "looped-transformer",
+    "test-time-compute",
+    "bptt"
+  ]
+}

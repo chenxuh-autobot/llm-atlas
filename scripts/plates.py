@@ -1,5 +1,6 @@
 """Draw the LLM reading plates as self-contained, selectable SVGs."""
 from html import escape
+from depth_plates import DRAW as DEPTH_PLATES
 import re
 from math import cos, sin, pi
 from unicodedata import east_asian_width
@@ -405,7 +406,9 @@ class Plate:
 
     def draw(self, guide):
         layout, rows = guide['layout'], guide['rows']
-        if layout in ('tokens','paths','slots'):
+        if layout in DEPTH_PLATES:
+            h = DEPTH_PLATES[layout](self)
+        elif layout in ('tokens','paths','slots'):
             h = self.rows(rows, layout)
         elif layout == 'mtp':
             h = self.mtp()

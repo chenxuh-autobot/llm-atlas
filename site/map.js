@@ -116,6 +116,28 @@ function focusView(ctx,n,url,scope) {
     ${column(next.get(n.id),'after','Read next')}</div>`;
 }
 
+function depthDemo(main) {
+  main.insertAdjacentHTML('beforeend', `<section class="depth-demo" lang="zh-CN" aria-labelledby="depth-title">
+    <div><h2 id="depth-title">循环深度与隐空间推理</h2>
+      <p>从 <a href="${topic('looped-transformer')}">Looped Transformer</a> 的回路出发，试着调整 <a href="${topic('huginn')}">Huginn</a> 的轮数。每个蓝格代表执行一次相同的四层核心。</p>
+      <label>循环轮数 <input type="range" min="1" max="32" value="8"></label>
+    </div>
+    <div><div class="depth-path" aria-hidden="true"><span>读入<br>2 层</span>
+      <div>${'<i></i>'.repeat(32)}</div><span>读出<br>2 层</span></div>
+      <output aria-live="polite"></output>
+      <p>始终只有 8 个不同的 Transformer 层。想让部分词提前退出？看 <a href="${topic('mixture-of-recursions')}">MoR 的路由图</a>。</p>
+    </div></section>`);
+  const slider=main.querySelector('.depth-demo input');
+  const cells=main.querySelectorAll('.depth-path i');
+  const result=main.querySelector('.depth-demo output');
+  slider.oninput=()=>{
+    const rounds=slider.valueAsNumber;
+    cells.forEach((cell,i)=>cell.classList.toggle('active',i<rounds));
+    result.textContent=`执行层数  2 ＋ 4 × ${rounds} ＋ 2 ＝ ${4*rounds+4}`;
+  };
+  slider.oninput();
+}
+
 export function showMap(main,ctx,track,group,id,full) {
   const {byId,entries,topics,search}=ctx;
   const groups=topics[track];
@@ -143,6 +165,7 @@ export function showMap(main,ctx,track,group,id,full) {
         <div class="index-list"></div></aside>
     </section>
     <div class="track-foot"><p>${full?'Use Focus to inspect direct connections.':'Select a neighbor to follow its connections across all areas.'}</p><a href="#/network">Connected overview →</a></div>`;
+  if(track==='LLM'&&group==='recurrent-depth')depthDemo(main);
   main.querySelector('select').onchange=e=>{
     const key=e.target.value;
     const entry=key?groups[key].start:tracks[track].start;

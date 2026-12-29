@@ -20,3 +20,19 @@
 .guide .guide-trace {margin-top:28px}
 .guide .guide-trace figcaption {color:var(--ink);font-size:16px;line-height:1.9;border-color:#4b91a5}
 .guide .guide-limit {padding-top:14px;border-top:1px solid var(--line)}
+
+.depth-demo {display:grid;grid-template-columns:1fr 1.2fr;gap:32px;padding:24px 0;border-top:1px solid var(--line);font:15px/1.7 var(--sans)}
+.depth-demo h2 {font-size:21px;color:var(--navy)}
+.depth-demo p {margin:8px 0}
+.depth-demo a {color:#1358a2;text-decoration:underline;text-underline-offset:3px}
+.depth-demo label {display:flex;align-items:center;gap:16px}
+.depth-demo input {flex:1;min-width:0;accent-color:#2052b6;min-height:42px}
+.depth-path {display:flex;gap:12px;margin-bottom:8px}
+.depth-path span {display:grid;place-content:center;min-width:56px;background:#ffe0b7;border-radius:5px;text-align:center;color:#172d46}
+.depth-path div {display:grid;grid-template-columns:repeat(8,1fr);gap:4px;flex:1}
+.depth-path i {height:16px;border-radius:3px;background:#eef3f9}
+.depth-path i.active {background:#3273bb}
+.depth-demo output {color:#1358a2;font-size:17px;font-weight:600}
+@media(max-width:800px) {
+  .depth-demo {grid-template-columns:1fr;gap:12px}
+}

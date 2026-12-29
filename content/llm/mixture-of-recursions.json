@@ -1,0 +1,36 @@
+{
+  "id": "mixture-of-recursions",
+  "title": "Mixture of Recursions",
+  "subtitle": "Routing individual tokens through a shared stack",
+  "track": "LLM",
+  "date": "2025-07",
+  "summary": "Mixture-of-Recursions (MoR) lets different positions use different numbers of passes. A router selects which tokens revisit a shared group of layers. The design of the key-value cache then determines which earlier positions remain visible.",
+  "sections": [
+    {
+      "heading": "Reuse across depth",
+      "body": "In Middle-Cycle the first and last layers have their own parameters. A group of interior layers repeats between them. At each round a selected token receives a gated residual update. A skipped token preserves its state on the path to the final layer. Unlike a mixture of experts, the decision here controls how many times a token reuses the shared group."
+    },
+    {
+      "heading": "Who makes the decision",
+      "body": "In expert-choice routing each round keeps a budgeted top subset of the previous active tokens. Competing with future positions during training can leak information. The paper explores auxiliary routing or training to predict selection causally. Token-choice routing instead predicts a total depth per position up front and can yield uneven loads."
+    },
+    {
+      "heading": "What attention can read",
+      "body": "Recursion-wise caching builds separate keys and values for active tokens in each round. Recursive sharing reuses first-round keys and values for later queries. Sharing preserves access to the causal prefix but cannot expose the updated keys and values from a deeper pass. Both choices differ from the decision to skip an update."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation",
+      "url": "https://arxiv.org/abs/2507.10524",
+      "pdf": "https://arxiv.org/pdf/2507.10524",
+      "locator": "Sections 2.1–2.2, Tables 1–2 and Figure 2 compare sharing, routing and KV strategies. Table 3 reports fixed-compute results."
+    }
+  ],
+  "prereqs": [
+    "looped-transformer",
+    "adaptive-computation-time",
+    "kv-cache",
+    "moe"
+  ]
+}

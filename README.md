@@ -2,7 +2,7 @@
 
 **An interactive map of foundation model research.** Start with a question, follow the ideas behind it and jump to the relevant section of the original paper.
 
-**[Explore the live atlas](https://chenxuh-autobot.github.io/llm-atlas/)** · [Browse 266 entries](https://chenxuh-autobot.github.io/llm-atlas/entries/) · [Model timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [Fork your own copy](https://github.com/chenxuh-autobot/llm-atlas/fork)
+**[Explore the live atlas](https://chenxuh-autobot.github.io/llm-atlas/)** · [Browse 272 entries](https://chenxuh-autobot.github.io/llm-atlas/entries/) · [Model timelines](https://chenxuh-autobot.github.io/llm-atlas/#/charts/LLM) · [Fork your own copy](https://github.com/chenxuh-autobot/llm-atlas/fork)
 
 [![Tour of Model Atlas. Open the Transformer on the map, save the entry, locate its sources and filter the model timeline by developer.](docs/tour.gif)](https://chenxuh-autobot.github.io/llm-atlas/)
 
@@ -19,6 +19,8 @@
 ## Illustrated LLM notes · 中文图解
 
 Each LLM entry opens with a Chinese visual explanation alongside the English summary. Follow the first diagram through the mechanism, then use the second to trace a worked example or a controlled comparison. Select either figure for a full-resolution SVG. Search in either language.
+
+Explore [Recurrent Depth & Latent Reasoning · 循环深度与隐空间推理](https://chenxuh-autobot.github.io/llm-atlas/#/track/LLM/recurrent-depth). Start with Looped Transformer, then compare how Huginn and Mixture-of-Recursions spend extra computation before a prediction.
 
 To create a searchable, single-file reader after running the build, use `python3 scripts/export-guides.py`. Open `dist/LLM-Atlas.html` in a browser. The diagrams, examples and English notes work offline. Links to papers need an internet connection.
 

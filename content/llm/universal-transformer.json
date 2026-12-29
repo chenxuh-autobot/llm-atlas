@@ -1,0 +1,34 @@
+{
+  "id": "universal-transformer",
+  "title": "Universal Transformer",
+  "subtitle": "Updating every sequence position with a shared transformation",
+  "track": "LLM",
+  "date": "2018-07",
+  "summary": "Dehghani and colleagues reuse a self-attention and transition block along depth. Each round revises the entire sequence in parallel, with an optional stopping rule for each position.",
+  "sections": [
+    {
+      "heading": "Two coordinates per row",
+      "body": "Represent m input positions by an m × d matrix. Add a sinusoidal code for the row index and another for the round. A shared self-attention module exchanges information across rows. Residual addition and layer normalization wrap both attention and the transition function. The transition may be a position-wise feed-forward network or a separable convolution."
+    },
+    {
+      "heading": "Parallel within a round",
+      "body": "Every query in one round reads the previous matrix. A new binding computed at one position becomes available to the next round. The encoder can read both directions. The decoder masks future targets and also attends to the encoder output. The two stacks have separate parameters."
+    },
+    {
+      "heading": "What can stop early",
+      "body": "With dynamic halting, the model carries a halted position forward unchanged while other positions continue to update. That position can still provide information to other queries. A dense implementation may still execute a full kernel until the last position halts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Universal Transformers",
+      "url": "https://arxiv.org/abs/1807.03819",
+      "pdf": "https://arxiv.org/pdf/1807.03819",
+      "locator": "Figures 1–2 and equations 4–7 in Section 2.1 show the update and coordinate signal. Section 2.2 and Appendix C discuss halting. See Table 1 and Figure 3 for bAbI."
+    }
+  ],
+  "prereqs": [
+    "transformer",
+    "adaptive-computation-time"
+  ]
+}
