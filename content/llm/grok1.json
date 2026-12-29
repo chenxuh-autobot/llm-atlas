@@ -20,6 +20,11 @@
       "title": "Open Release of Grok-1",
       "url": "https://x.ai/news/grok-os",
       "locator": "Model architecture or specifications and the parameter-count discussion."
+    },
+    {
+      "title": "Grok-1 open release",
+      "url": "https://github.com/xai-org/grok-1",
+      "locator": "Model Specifications in the README. See the layer, expert and attention head counts."
     }
   ],
   "prereqs": [

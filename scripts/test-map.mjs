@@ -70,10 +70,11 @@ for (const n of entries) {
     continue;
   }
   assert.ok(n.guide && section.includes('figures/'+n.id+'.svg'), n.id);
+  assert.ok(section.includes('figures/'+n.id+'-trace.svg'),n.id);
   const page=readFileSync(new URL('../dist/llm/'+n.id+'/index.html',import.meta.url),'utf8');
   assert.ok(compactHTML(page).includes(compactHTML(section)), 'Static and map guides differ for '+n.id);
 }
-for (const [q,id] of [['遗忘门','lstm-forget-gate'],['键和值','mqa'],['预填充','prefill-decode']]) {
+for (const [q,id] of [['遗忘门','lstm-forget-gate'],['键和值','mqa'],['预填充','prefill-decode'],['目录和查询','attention'],['四份独立草稿','test-time-compute']]) {
   assert.ok(search(q).some(n=>n.id===id),q);
 }
 console.log('Checked '+guides.length+' static and interactive guides and Chinese search.');

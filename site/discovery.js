@@ -18,7 +18,7 @@ export function makeSearch(entries) {
   const index = entries.map(n=>{
     const title=normalize(n.title), id=normalize(n.id);
     const headings=[id,title,normalize(aliases[n.id] || '')].filter(Boolean);
-    const text=normalize([n.subtitle,n.track,tracks[n.track].name,n.summary,n.guide?.heading,n.guide?.lead,n.guide?.detail,...n.sources.map(s=>s.title),
+    const text=normalize([n.subtitle,n.track,tracks[n.track].name,n.summary,n.guide?.heading,n.guide?.lead,n.guide?.detail,n.guide?.trace?.question,n.guide?.trace?.result,n.guide?.trace?.explain,...n.sources.map(s=>s.title),
       ...n.sections.flatMap(s=>[s.heading,s.body])].join(' '));
     return {n, headings, paper:normalize(n.sources[0].title), text:headings.join(' ')+' '+text};
   });

@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2302.13971",
       "pdf": "https://arxiv.org/pdf/2302.13971",
       "locator": "Introduction, Section 2.2, and Table 2."
+    },
+    {
+      "title": "LLaMA 7B configuration (converted checkpoint)",
+      "url": "https://huggingface.co/huggyllama/llama-7b/blob/main/config.json",
+      "locator": "Check the intermediate size and hidden width against the 7B row of Table 2."
     }
   ],
   "prereqs": [

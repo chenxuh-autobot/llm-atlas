@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2402.00838",
       "pdf": "https://arxiv.org/pdf/2402.00838",
       "locator": "Section 2.2 for Dolma, Section 3 for training, and Section 5 for released artifacts."
+    },
+    {
+      "title": "OLMo-7B original configuration",
+      "url": "https://huggingface.co/allenai/OLMo-7B/blob/main/config.json",
+      "locator": "See d_model and mlp_hidden_size for the combined SwiGLU projection."
     }
   ],
   "prereqs": [

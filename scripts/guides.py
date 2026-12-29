@@ -4,6 +4,7 @@ import re
 from html import escape
 from xml.etree import ElementTree
 from plates import Plate
+from traces import Trace
 
 
 def math_line(value):
@@ -37,7 +38,15 @@ def build_guides(root, entries, out):
             svg = Plate().draw(g)
             box = ElementTree.fromstring(svg).attrib['viewBox'].split()
             (directory / f'{key}.svg').write_text(svg, encoding='utf-8')
-            llm[key]['guide'] = {**{k: g[k] for k in ('heading', 'lead', 'reading', 'detail', 'limit')},
+            trace = g['trace']
+            try:
+                worked = Trace().draw(trace)
+            except ValueError as error:
+                raise ValueError(f'{key}: {error}') from error
+            height = int(ElementTree.fromstring(worked).attrib['viewBox'].split()[-1])
+            (directory / f'{key}-trace.svg').write_text(worked, encoding='utf-8')
+            llm[key]['guide'] = {'trace': {**{k: trace[k] for k in ('question', 'result', 'explain')},
+                                           'height': height},**{k: g[k] for k in ('heading', 'lead', 'reading', 'detail', 'limit')},
                                  'height': int(box[-1]), 'math': math_line(g['formula']),
                                  'path': path.relative_to(root).as_posix()}
     if seen != set(llm):
@@ -49,9 +58,14 @@ def guide_html(n):
         return ''
     g = n['guide']
     src = f'figures/{n["id"]}.svg'
+    t = g['trace']
+    trace = f'figures/{n["id"]}-trace.svg'
     formula = f'<div class="guide-math">{g["math"]}</div>' if g['math'] else ''
     return (f'<section class="guide" lang="zh-CN"><p class="guide-lead">{escape(g["lead"])}</p>'
             f'<figure><a href="{src}" target="_blank" rel="noopener" aria-label="打开矢量原图">'
             f'<img src="{src}" width="760" height="{g["height"]}" alt="{escape(g["heading"])}"></a>'
             f'<figcaption>{escape(g["reading"])}</figcaption></figure>{formula}'
-            f'<p>{escape(g["detail"])}</p><p>{escape(g["limit"])}</p></section>')
+            f'<p>{escape(g["detail"])}</p>'
+            f'<figure class="guide-trace"><a href="{trace}" target="_blank" rel="noopener" aria-label="放大推演图">'
+            f'<img src="{trace}" width="640" height="{t["height"]}" alt="{escape(t["question"])} {escape(t["result"])}"></a>'
+            f'<figcaption>{escape(t["explain"])}</figcaption></figure><p class="guide-limit">{escape(g["limit"])}</p></section>')

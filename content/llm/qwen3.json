@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2505.09388",
       "pdf": "https://arxiv.org/pdf/2505.09388",
       "locator": "Section 2 for architecture and parameter counts. Sections 4.1–4.4 and 4.7 cover post-training and thinking budgets."
+    },
+    {
+      "title": "Qwen3-235B-A22B configuration",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json",
+      "locator": "Attention groups, number of layers, expert intermediate width and top-k."
     }
   ],
   "prereqs": [

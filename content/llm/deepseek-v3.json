@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2412.19437",
       "pdf": "https://arxiv.org/pdf/2412.19437",
       "locator": "Sections 2.1.2 and 2.2, Figure 3, and Sections 4.5.1–4.5.2 for ablations."
+    },
+    {
+      "title": "DeepSeek-V3-Base configuration",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-Base/blob/main/config.json",
+      "locator": "Latent KV and decoupled rotary dimensions, dense prefix and MoE configuration."
     }
   ],
   "prereqs": [

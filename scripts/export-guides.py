@@ -21,10 +21,13 @@ for i, n in enumerate(notes):
     tags = ' '.join(k for k, v in groups.items() if key in v['entries'])
     title = e(n['title'])
     links.append(f'<a href="#{key}" data-groups="{tags}"><small>{i+1:03}</small>{title}</a>')
-    src = f'figures/{key}.svg'
-    uri = 'data:image/svg+xml;base64,' + b64encode((out / src).read_bytes()).decode('ascii')
-    guide = guide_html(n).replace(f'src="{src}"', f'src="{uri}" loading="lazy"')
-    guide = guide.replace(f'<a href="{src}" target="_blank" rel="noopener"', '<button type="button"').replace('</a>', '</button>')
+    guide = guide_html(n)
+    for suffix in ('', '-trace'):
+        src = f'figures/{key}{suffix}.svg'
+        uri = 'data:image/svg+xml;base64,' + b64encode((out / src).read_bytes()).decode('ascii')
+        guide = guide.replace(f'src="{src}"', f'src="{uri}" loading="lazy"')
+        guide = guide.replace(f'<a href="{src}" target="_blank" rel="noopener"', '<button type="button"')
+    guide = guide.replace('</a>', '</button>')
     refs = ''.join(f'<li><a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["title"])}</a>'
                    f'<p>{e(" ".join(c["notes"]))}</p></li>' for c in n['citations'])
     english = ''.join(f'<h3>{e(s["heading"])}</h3><p>{e(s["body"])}</p>' +

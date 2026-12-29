@@ -17,3 +17,6 @@
   .guide figure a::after {display:none}
   .guide figure img {max-height:50vh;object-fit:contain}
 }
+.guide .guide-trace {margin-top:28px}
+.guide .guide-trace figcaption {color:var(--ink);font-size:16px;line-height:1.9;border-color:#4b91a5}
+.guide .guide-limit {padding-top:14px;border-top:1px solid var(--line)}

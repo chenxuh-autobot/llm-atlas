@@ -83,4 +83,19 @@ for n in entries:
     assert len(svg.findall('{*}text')) >= 5
     assert g['heading'] not in figures
     figures.add(g['heading'])
+    t = g['trace']
+    path = f'figures/{n["id"]}-trace.svg'
+    assert page.count(f'src="{path}"') == 1 and f'href="{path}"' in page
+    assert all(e(t[field]) in page for field in ('question', 'result', 'explain'))
+    svg = ElementTree.parse(out / path).getroot()
+    assert svg.attrib['viewBox'] == f'0 0 640 {t["height"]}'
+    assert svg.find('{*}title').text == t['question']
+    assert svg.find('{*}desc').text.endswith(t['result'])
+    assert t['question'] not in figures
+    figures.add(t['question'])
+    for label in svg.findall('{*}text'):
+        assert not re.search(r'![0-5]', ''.join(label.itertext())), path
+        assert float(label.attrib['font-size']) >= 15, path
+        assert 0 < float(label.attrib['x']) < 640
+        assert 0 < float(label.attrib['y']) < t['height']
 print(f'Checked {len(figures)} LLM guide illustrations and captions.')

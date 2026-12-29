@@ -20,6 +20,11 @@
       "title": "Seed-OSS Model Release",
       "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release",
       "locator": "Model architecture or specifications and the parameter-count discussion."
+    },
+    {
+      "title": "Seed-OSS-36B-Base configuration",
+      "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Base/blob/main/config.json",
+      "locator": "Read head_dim separately from hidden_size and num_attention_heads."
     }
   ],
   "prereqs": [

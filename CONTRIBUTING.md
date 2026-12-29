@@ -35,6 +35,8 @@ The optional math line is stored as `formula` (an empty string omits the line). 
 | tree | Input in the first row, then two labels for each path. |
 | bars | A name, a positive numeric string and a display value for each bar. Use the same units throughout. |
 
+Each guide also contains a `trace` with a specific `question`, `rows`, a one-line `result`, and an `explain` paragraph. Work through one example, change an assumption, or trace a tensor through a layer. Label illustrative numbers clearly and link the source of actual configurations. The [second SVG renderer](scripts/traces.py) supports three row kinds. Use `slots` to align columns, `flow` for sequential operations and `parallel` for a shared input, two to four branches and an output. Each row has a `name` (empty for parallel rows) and a `cells` array. Each cell has `text` and an optional numeric `color` from 0 to 5. Keep labels short enough to fit without shrinking below 15 SVG units.
+
 Run the checks below. They verify that every LLM entry has a guide, that each SVG parses and that the static and map readers display the same content.
 
 ## Change a timeline

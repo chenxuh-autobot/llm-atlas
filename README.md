@@ -18,7 +18,7 @@
 
 ## Illustrated LLM notes · 中文图解
 
-Each LLM entry opens with a Chinese visual explanation alongside the English summary. Select the figure for a full-resolution SVG. The worked examples and paper references follow the diagram. Search in either language.
+Each LLM entry opens with a Chinese visual explanation alongside the English summary. Follow the first diagram through the mechanism, then use the second to trace a worked example or a controlled comparison. Select either figure for a full-resolution SVG. Search in either language.
 
 To create a searchable, single-file reader after running the build, use `python3 scripts/export-guides.py`. Open `dist/LLM-Atlas.html` in a browser. The diagrams, examples and English notes work offline. Links to papers need an internet connection.
 

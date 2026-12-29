@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2401.04088",
       "pdf": "https://arxiv.org/pdf/2401.04088",
       "locator": "Rounded parameter counts in the abstract, Section 2.1, Table 1, and Figure 1."
+    },
+    {
+      "title": "Mixtral 8x7B v0.1 configuration",
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/blob/main/config.json",
+      "locator": "See the key/value heads and the hidden and intermediate widths."
     }
   ],
   "prereqs": [

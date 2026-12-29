@@ -21,6 +21,11 @@
       "url": "https://arxiv.org/abs/2507.20534",
       "locator": "Model architecture or specifications and the parameter-count discussion.",
       "pdf": "https://arxiv.org/pdf/2507.20534"
+    },
+    {
+      "title": "Kimi K2 Base configuration",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Base/blob/main/config.json",
+      "locator": "Layer count, dense prefix, attention heads, routed experts and expert width."
     }
   ],
   "prereqs": [

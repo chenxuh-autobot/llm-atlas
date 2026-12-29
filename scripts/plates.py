@@ -9,8 +9,8 @@ BLUE = '#1358a2'
 COLORS = ['#ffaaa2', '#ffe0b7', '#bcd9ff', '#fff2a6', '#bceccc', '#eef3f9']
 
 
-SUBS = '₀₁₂₃₄₅₆₇₈₉₊₋ₜᵢₙₓₕ'
-BASE = str.maketrans(SUBS, '0123456789+−tinxh')
+SUBS = '₀₁₂₃₄₅₆₇₈₉₊₋ₜᵢₙₓₕⱼₖₒ'
+BASE = str.maketrans(SUBS, '0123456789+−tinxhjko')
 
 
 def label_markup(label, size):
@@ -146,18 +146,23 @@ class Plate:
             bottom = 614 if both else 460
             self.text(x, bottom, '目标右移一位' if i else ('源序列' if both else 'Token IDs'), 18, BLUE)
             self.line(f'M{x} {bottom-17}v-18')
-            self.box(x, bottom-58, 266, 'Embedding + Position', 4, 42)
+            self.box(x, bottom-58, 266, 'Embedding + Position' if not enc else '词 + 位置 + 句段向量', 4, 42)
             for j, (name, color) in enumerate(stages):
                 y = bottom-129-j*55
                 self.line(f'M{x} {y+(50 if j==0 else 35)}V{y+22}')
                 if j % 2:
                     self.line(f'M{x} {y+82}H{x+158}V{y}H{x+135}')
+                if both and 'attention' in name:
+                    name = ('因果自注意力' if name.startswith('Masked') else
+                            '交叉注意力' if name.startswith('Cross') else '双向自注意力') + ' · 8 头'
+                if both and name == 'Feed-forward':
+                    name = 'FFN · 512 → 2048 → 512'
                 self.box(x,y,266,name,color,38)
             self.line(f'M{x} {y-19}v-22')
             if both and not i:
                 self.parts.append('<circle cx="174" cy="286" r="4" fill="#1358a2"/>')
             self.text(x,y-63,'H · 编码器输出' if both and not i else
-                      ('h₁  h₂  …  hₙ' if enc else 'LM head → p'), 21, BLUE, 294, True)
+                      ('h₁  h₂  …  hₙ' if enc else '投影 + softmax → p'), 21, BLUE, 294, True)
             if both and not i:
                 self.line('M174 286H365V375H434', BLUE)
                 self.text(396,349,'K, V',18,BLUE)
@@ -260,10 +265,158 @@ class Plate:
         return 380
 
 
+    def decoder_block(self, spec):
+        # The two residuals start at the inputs to their own pre-norm sublayers.
+        # The diagram expands one layer, not the complete network stack.
+        width, norm, heads, operation, hidden, join, notes = spec
+        self.text(224, 93, '层输出  ·  y', 20, BLUE, 400, True)
+        self.text(224, 674, f'输入 x  ·  每个位置 {width} 维', 20, BLUE, 426, True)
+        for y, label, color in [(142,'残差相加  ·  y = u + F',3),
+                                (212,join,1), (346,norm,4),
+                                (416,'残差相加  ·  u = x + A',3),
+                                (486,operation,0),(550,heads,2),(614,norm,4)]:
+            self.box(224,y,388,label,color,42)
+        for a,b in [(655,638),(593,574),(529,510),(465,440),
+                    (395,370),(191,166),(121,109)]:
+            self.line(f'M224 {a}V{b}')
+        for bottom,top in [(646,416),(382,142)]:
+            self.line(f'M224 {bottom}H449V{top}H421')
+            self.parts.append(f'<circle cx="224" cy="{bottom}" r="4" fill="{INK}"/>')
+        for i,branch in enumerate(hidden):
+            x = 123+202*i
+            self.line(f'M224 325V313H{x}V302')
+            self.box(x,279,186,branch,1 if i else 2,40)
+            self.line(f'M{x} 259V247H224V236')
+        self.line('M474 83V679','#ccdbe8',False)
+        for i, (label,a,b) in enumerate(notes):
+            y = 122+i*144
+            self.text(617,y,label,21,BLUE,253,True)
+            self.text(617,y+39,a,18,INK,251)
+            self.text(617,y+69,b,18,INK,251)
+        return 704
+
+    def gates(self, kind):
+        # Two parallel products and their sum. The GRU candidate itself has a reset gate.
+        forget = kind == 'forget'
+        self.text(380,96,'新记忆 cₜ' if forget else '新状态 hₜ',22,BLUE,400,True)
+        self.line('M380 133V113')
+        self.box(380,157,60,'+',3)
+        for i,x in enumerate((190,570)):
+            self.line(f'M{x} 209V157H{347 if not i else 413}')
+            self.box(x,235,62,'⊙',3)
+            self.line(f'M{x-87} 303V278H{x}V262')
+            self.line(f'M{x+87} 303V278H{x}V262')
+        labels = (['旧记忆 cₜ₋₁','遗忘门 fₜ','输入门 iₜ','候选 gₜ'] if forget else
+                  ['旧状态 hₜ₋₁','更新门 zₜ','1 − zₜ','候选 h̃ₜ'])
+        for i,x in enumerate((103,277,483,657)):
+            self.box(x,327,155,labels[i],(2,4,4,1)[i])
+        if forget:
+            self.text(380,396,'fₜ = σ(W(f) [hₜ₋₁, xₜ] + b(f))      iₜ = σ(W(i) [hₜ₋₁, xₜ] + b(i))',19)
+            self.text(380,444,'读出  ·  hₜ = oₜ ⊙ tanh(cₜ)     两条写入路径相互独立',19,BLUE)
+            return 478
+        self.line('M657 383V354')
+        self.box(558,408,365,'tanh(W xₜ + U (rₜ ⊙ hₜ₋₁))',1)
+        self.line('M558 473V435')
+        self.box(558,497,365,'重置门 rₜ ⊙ 旧状态',4)
+        self.text(185,410,'zₜ 控制保留的比例',19,BLUE,320,True)
+        self.text(185,456,'rₜ 控制重写时能看到什么',18,BLUE,330)
+        self.text(185,499,'两个门都读 xₜ 和 hₜ₋₁',18,INK,320)
+        return 550
+
+    def selective(self, rows):
+        self.text(370,94,'层输出  ·  x + 投影后的增量',20,BLUE,570,True)
+        self.line('M370 114V109',arrow=False)
+        self.box(370,170,314,'输出投影',1)
+        self.line('M370 224V197')
+        self.box(370,248,60,'⊙',3)
+        self.line('M212 310V248H337')
+        self.line('M552 310V248H403')
+        self.box(212,334,320,'选择性扫描  ·  状态读写',0)
+        self.box(552,334,216,'SiLU 门控',4)
+        self.line('M212 392V361')
+        self.line('M212 458H28V334H49',BLUE)
+        self.parts.append('<circle cx="212" cy="458" r="4" fill="#1358a2"/>')
+        self.box(212,416,320,'输入决定 Δ、B、C',2)
+        self.line('M212 474V443')
+        self.box(212,498,320,'因果一维卷积 + SiLU',2)
+        self.line('M212 556V525')
+        self.line('M552 556V361')
+        self.box(382,580,555,'归一化后分别投影到两条支路',1)
+        self.line('M382 644V607')
+        self.line('M382 624H706V129H387')
+        self.parts.append(f'<circle cx="370" cy="129" r="15" fill="white" stroke="{INK}" stroke-width="2"/>')
+        self.text(370,129,'+',22)
+        self.text(382,665,'输入 x',20,BLUE)
+        self.text(455,397,'步长 Δ',17,BLUE,130)
+        self.text(455,444,'写入 B',17,BLUE,130)
+        self.text(455,491,'读出 C',17,BLUE,130)
+        return 695
+
+    def mtp(self):
+        self.text(187,93,'主干 · 第 t 位',22,BLUE,316,True)
+        self.text(572,93,'辅助模块 · 深度 1',22,BLUE,336,True)
+        for x,goal in [(187,'天气'),(572,'很好')]:
+            self.text(x,144,'目标「'+goal+'」',21,INK)
+            self.line(f'M{x} 178V162')
+            self.box(x,202,306,'共享词表头 + softmax',3)
+            self.line(f'M{x} 251V229')
+        self.box(187,275,306,'主干表示 hₜ',2)
+        self.box(572,275,306,'额外的 Transformer 块',0)
+        self.line('M572 325V302')
+        self.box(572,349,306,'拼接 → 投影至 7168 维',1)
+        for x in (490,654):
+            self.line(f'M{x} 405V376')
+            self.box(x,429,150,'RMSNorm',4)
+        self.line('M187 326V302')
+        self.line('M340 275H376V480H490V456',BLUE)
+        self.text(425,505,'hₜ',19,BLUE)
+        self.box(187,350,306,'后 58 层 · MLA + MoE',1)
+        self.line('M187 400V377')
+        self.box(187,424,306,'前 3 层 · MLA + 稠密前馈',0)
+        self.line('M187 542V451')
+        self.line('M654 542V456')
+        self.box(187,566,306,'共享嵌入表 · 取「今天」',2)
+        self.box(572,566,306,'共享嵌入表 · 取「天气」',2)
+        self.text(380,628,'左侧只读到「今天」。右侧额外看到真实的下一词「天气」。',19,BLUE)
+        return 662
+
+    def attention_head(self):
+        self.text(380,95,'一个查询，三个可读位置  ·  省略掩码',20,BLUE,700,True)
+        self.box(183,152,303,'查询 q · 1 × dₖ',2)
+        self.box(565,152,305,'键 K · 3 × dₖ',2)
+        self.line('M183 176V197H243V216')
+        self.line('M565 176V197H337V216')
+        self.box(290,243,376,'qKᵀ / √dₖ  ≈  [1.10, 0, 0]',0)
+        self.line('M290 267V295')
+        self.box(290,322,376,'按行 softmax  ·  [0.6, 0.2, 0.2]',3)
+        self.text(610,304,'黄色 · 权重',18,BLUE,185,True)
+        self.text(610,333,'橙色 · 对应的值',18,BLUE,185)
+        for i,(w,v,r) in enumerate([('0.6','2','1.2'),('0.2','4','0.8'),('0.2','8','1.6')]):
+            x = 154 + 226*i
+            self.line(f'M290 346V366H{x-46}V391')
+            self.box(x-46,418,86,w,3)
+            self.box(x+46,418,86,v,1)
+            self.line(f'M{x-46} 442V463H{x}V483')
+            self.line(f'M{x+46} 442V463H{x}V483')
+            self.box(x,510,206,f'{w} × {v} = {r}',4 if i==2 else 5)
+            self.line(f'M{x} 534V582')
+        self.box(380,609,546,'合计  ·  1.2 + 0.8 + 1.6 = 3.6',4)
+        return 652
+
     def draw(self, guide):
         layout, rows = guide['layout'], guide['rows']
         if layout in ('tokens','paths','slots'):
             h = self.rows(rows, layout)
+        elif layout == 'mtp':
+            h = self.mtp()
+        elif layout == 'head':
+            h = self.attention_head()
+        elif layout == 'decoder-block':
+            h = self.decoder_block(rows)
+        elif layout in ('forget','gru'):
+            h = self.gates(layout)
+        elif layout == 'selective':
+            h = self.selective(rows)
         elif layout in ('fork','tree'):
             h = self.fork(rows, layout)
         elif layout in ('transformer','bert','gpt'):
